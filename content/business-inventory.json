@@ -1,0 +1,2271 @@
+{
+  "metadata": {
+    "site": "https://tourlytransfer.com",
+    "observed_on": "2026-12-18",
+    "purpose": "UI-only redesign; content, URLs, pricing sources, booking logic and policies must be retained",
+    "scope": "Public English navigation and linked page inventory, live booking fields/options, public business facts, selected public prices, 88 blog URLs and six alternative language home paths. Not a verbatim website scrape, source-code export, CRM or database backup. Site text/metadata/asset originals must be migrated using authorized live website source or CMS; exact body copy and review text are referenced, not reproduced. No transactions or submissions performed.",
+    "currency": "EUR",
+    "public_core_pages": 38,
+    "blog_label_count": 108,
+    "observed_unique_blog_links": 88,
+    "languages_count": 7
+  },
+  "company": {
+    "name": "TourlyTransfer",
+    "statutory_provider": "Gurwinder Kang, trading as TourlyTransfer",
+    "established_year_claim": 2020,
+    "address": "Rennbahnweg 27/21, 1220 Wien, Austria",
+    "phone": "+43 676 6663733",
+    "phone_link": "tel:+436766663733",
+    "whatsapp": "https://wa.me/436766663733",
+    "email": "booking@tourlytransfer.com",
+    "vat_uid": "ATU79435924",
+    "wko_concession_claim": "443655",
+    "service_area": "Vienna, Austria and Central Europe",
+    "google_rating_claim": 5.0,
+    "google_review_count_display": "90+",
+    "dispatch_claim": "24/7",
+    "contact_response_claim": "under 15 minutes",
+    "corporate_application_response_claim": "within 2 hours",
+    "sources": [
+      "https://tourlytransfer.com/about",
+      "https://tourlytransfer.com/impressum",
+      "https://tourlytransfer.com/contact",
+      "https://tourlytransfer.com/business",
+      "https://tourlytransfer.com/",
+      "https://tourlytransfer.com/services"
+    ]
+  },
+  "navigation": [
+    {
+      "label": "Services",
+      "url": "https://tourlytransfer.com/services",
+      "children": [
+        {
+          "label": "Vienna Airport Transfer",
+          "url": "https://tourlytransfer.com/airport-transfer"
+        },
+        {
+          "label": "Austria Private Transfers",
+          "url": "https://tourlytransfer.com/austria-private-transfers"
+        },
+        {
+          "label": "Hourly Chauffeur Service",
+          "url": "https://tourlytransfer.com/hourly-chauffeur"
+        },
+        {
+          "label": "Corporate Chauffeur",
+          "url": "https://tourlytransfer.com/corporate-chauffeur"
+        },
+        {
+          "label": "Event & Group Transportation",
+          "url": "https://tourlytransfer.com/event-transportation"
+        },
+        {
+          "label": "Luxury Vehicle Fleet",
+          "url": "https://tourlytransfer.com/fleet"
+        }
+      ]
+    },
+    {
+      "label": "Vienna Tours",
+      "url": "https://tourlytransfer.com/vienna-sightseeing-tour",
+      "children": [
+        {
+          "label": "Vienna Sightseeing Tour",
+          "url": "https://tourlytransfer.com/vienna-sightseeing-tour"
+        },
+        {
+          "label": "Custom Private Tours",
+          "url": "https://tourlytransfer.com/custom-private-tours"
+        },
+        {
+          "label": "Hallstatt Day Trip",
+          "url": "https://tourlytransfer.com/hallstatt-day-trip"
+        },
+        {
+          "label": "Salzburg Day Trip",
+          "url": "https://tourlytransfer.com/salzburg-day-trip"
+        },
+        {
+          "label": "Wachau Valley Day Trip",
+          "url": "https://tourlytransfer.com/wachau-valley-day-trip"
+        },
+        {
+          "label": "Bratislava Day Trip",
+          "url": "https://tourlytransfer.com/bratislava-day-trip"
+        },
+        {
+          "label": "Budapest Day Trip",
+          "url": "https://tourlytransfer.com/budapest-day-trip"
+        },
+        {
+          "label": "Prague Day Trip",
+          "url": "https://tourlytransfer.com/prague-day-trip"
+        }
+      ]
+    },
+    {
+      "label": "City Transfers",
+      "url": "https://tourlytransfer.com/austria-private-transfers",
+      "children": [
+        {
+          "label": "Austria Transfers",
+          "url": "https://tourlytransfer.com/austria-private-transfers"
+        },
+        {
+          "label": "Vienna to Salzburg Transfer",
+          "url": "https://tourlytransfer.com/vienna-salzburg-transfer"
+        },
+        {
+          "label": "Vienna to Graz Transfer",
+          "url": "https://tourlytransfer.com/vienna-graz-transfer"
+        },
+        {
+          "label": "Vienna to Linz Transfer",
+          "url": "https://tourlytransfer.com/vienna-linz-transfer"
+        },
+        {
+          "label": "Vienna to Innsbruck Transfer",
+          "url": "https://tourlytransfer.com/vienna-innsbruck-transfer"
+        },
+        {
+          "label": "Vienna to Kitzbühel Transfer",
+          "url": "https://tourlytransfer.com/vienna-kitzbuhel-transfer"
+        },
+        {
+          "label": "Vienna to Zell am See & Kaprun",
+          "url": "https://tourlytransfer.com/vienna-zell-am-see-kaprun-transfer"
+        },
+        {
+          "label": "Vienna to Semmering & Rax",
+          "url": "https://tourlytransfer.com/vienna-semmering-rax-ski-transfer"
+        },
+        {
+          "label": "Vienna to Budapest Transfer",
+          "url": "https://tourlytransfer.com/vienna-budapest-transfer"
+        },
+        {
+          "label": "Vienna to Prague Transfer",
+          "url": "https://tourlytransfer.com/vienna-prague-transfer"
+        },
+        {
+          "label": "Vienna to Bratislava Transfer",
+          "url": "https://tourlytransfer.com/vienna-bratislava-transfer"
+        }
+      ]
+    },
+    {
+      "label": "For Business",
+      "url": "https://tourlytransfer.com/business"
+    },
+    {
+      "label": "About Us",
+      "url": "https://tourlytransfer.com/about",
+      "children": [
+        {
+          "label": "About Us",
+          "url": "https://tourlytransfer.com/about"
+        },
+        {
+          "label": "Blog",
+          "url": "https://tourlytransfer.com/blog"
+        }
+      ]
+    },
+    {
+      "label": "Language selector",
+      "options": [
+        {
+          "code": "en",
+          "label": "English",
+          "url": "https://tourlytransfer.com/",
+          "direction": "ltr"
+        },
+        {
+          "code": "de",
+          "label": "Deutsch",
+          "url": "https://tourlytransfer.com/de/",
+          "direction": "ltr"
+        },
+        {
+          "code": "fr",
+          "label": "Français",
+          "url": "https://tourlytransfer.com/fr/",
+          "direction": "ltr"
+        },
+        {
+          "code": "es",
+          "label": "Español",
+          "url": "https://tourlytransfer.com/es/",
+          "direction": "ltr"
+        },
+        {
+          "code": "it",
+          "label": "Italiano",
+          "url": "https://tourlytransfer.com/it/",
+          "direction": "ltr"
+        },
+        {
+          "code": "zh",
+          "label": "中文",
+          "url": "https://tourlytransfer.com/zh/",
+          "direction": "ltr"
+        },
+        {
+          "code": "ar",
+          "label": "العربية",
+          "url": "https://tourlytransfer.com/ar/",
+          "direction": "rtl"
+        }
+      ]
+    },
+    {
+      "label": "Book Now",
+      "url": "https://tourlytransfer.com/booking"
+    }
+  ],
+  "language_selector": [
+    {
+      "code": "en",
+      "label": "English",
+      "url": "https://tourlytransfer.com/",
+      "direction": "ltr"
+    },
+    {
+      "code": "de",
+      "label": "Deutsch",
+      "url": "https://tourlytransfer.com/de/",
+      "direction": "ltr"
+    },
+    {
+      "code": "fr",
+      "label": "Français",
+      "url": "https://tourlytransfer.com/fr/",
+      "direction": "ltr"
+    },
+    {
+      "code": "es",
+      "label": "Español",
+      "url": "https://tourlytransfer.com/es/",
+      "direction": "ltr"
+    },
+    {
+      "code": "it",
+      "label": "Italiano",
+      "url": "https://tourlytransfer.com/it/",
+      "direction": "ltr"
+    },
+    {
+      "code": "zh",
+      "label": "中文",
+      "url": "https://tourlytransfer.com/zh/",
+      "direction": "ltr"
+    },
+    {
+      "code": "ar",
+      "label": "العربية",
+      "url": "https://tourlytransfer.com/ar/",
+      "direction": "rtl"
+    }
+  ],
+  "homepage_sections": [
+    {
+      "section": "Header",
+      "preserve": "Logo and actual service/tour/transfer dropdowns; business/about/blog; language control; booking CTA"
+    },
+    {
+      "section": "Hero",
+      "preserve": "Original H1, paragraph, existing CTAs and 3-mode quote widget"
+    },
+    {
+      "section": "Benefits",
+      "preserve": [
+        "Pre-fitted child seats",
+        "Fixed pricing",
+        "Licensed and insured chauffeurs",
+        "Luggage capacity",
+        "Comfort breaks",
+        "Wi-Fi and water"
+      ]
+    },
+    {
+      "section": "Popular routes",
+      "preserve": [
+        "Airport – City Center",
+        "Salzburg",
+        "Budapest",
+        "Hallstatt",
+        "Prague",
+        "Bratislava"
+      ]
+    },
+    {
+      "section": "Online booking",
+      "preserve": [
+        "Enter details",
+        "Select vehicle",
+        "Upfront price",
+        "Meet chauffeur"
+      ]
+    },
+    {
+      "section": "Fleet",
+      "preserve": [
+        "Mercedes-Benz E-Class",
+        "Mercedes-Benz S-Class",
+        "Mercedes-Benz EQS",
+        "Mercedes-Benz V-Class"
+      ]
+    },
+    {
+      "section": "Reviews",
+      "preserve": "12 unique selected Google review cards; original copy and names; link to /reviews"
+    },
+    {
+      "section": "Trust and FAQ",
+      "preserve": "WKO partner claim, original badge/asset, six homepage FAQ items"
+    },
+    {
+      "section": "Custom route CTA",
+      "preserve": "Bespoke transfer enquiry links to booking"
+    },
+    {
+      "section": "Footer",
+      "preserve": "Full service, destination and transfer links, company links, address/phone, copyright, VAT ID, legal links and WhatsApp"
+    }
+  ],
+  "fleet": [
+    {
+      "vehicle": "Mercedes-Benz E-Class",
+      "class": "Business Class",
+      "booking_vehicle_id": "sedan_business",
+      "homepage_booking_url": "https://tourlytransfer.com/?vehicle=sedan_business#booking-calculator",
+      "passengers_max": 3,
+      "bags_standard": 2,
+      "airport_from_eur_fleet_page": 65,
+      "hourly_from_eur_fleet_page": 55,
+      "features": [
+        "Wi-Fi",
+        "mineral water",
+        "dual climate control",
+        "acoustic glass"
+      ],
+      "source": [
+        "https://tourlytransfer.com/",
+        "https://tourlytransfer.com/fleet"
+      ]
+    },
+    {
+      "vehicle": "Mercedes-Benz S-Class",
+      "class": "First Class VIP",
+      "booking_vehicle_id": "sedan_first",
+      "homepage_booking_url": "https://tourlytransfer.com/?vehicle=sedan_first#booking-calculator",
+      "passengers_max": 3,
+      "bags_standard": 2,
+      "airport_from_eur_fleet_page": 95,
+      "hourly_from_eur_fleet_page": 85,
+      "features": [
+        "Wi-Fi",
+        "executive reclining seats",
+        "quiet cabin",
+        "Burmester 3D"
+      ],
+      "source": [
+        "https://tourlytransfer.com/",
+        "https://tourlytransfer.com/fleet"
+      ]
+    },
+    {
+      "vehicle": "Mercedes-Benz EQS",
+      "class": "Electric VIP",
+      "booking_vehicle_id": "eqs",
+      "homepage_booking_url": "https://tourlytransfer.com/?vehicle=eqs#booking-calculator",
+      "passengers_max": 3,
+      "bags_standard": 2,
+      "airport_from_eur_fleet_page": 95,
+      "hourly_from_eur_fleet_page": 85,
+      "features": [
+        "Electric powertrain",
+        "ambient lighting",
+        "Wi-Fi",
+        "silent cabin"
+      ],
+      "source": [
+        "https://tourlytransfer.com/",
+        "https://tourlytransfer.com/fleet"
+      ]
+    },
+    {
+      "vehicle": "Mercedes-Benz V-Class",
+      "class": "Executive Van",
+      "booking_vehicle_id": "van_business",
+      "homepage_booking_url": "https://tourlytransfer.com/?vehicle=van_business#booking-calculator",
+      "passengers_max": 7,
+      "bags_standard": 7,
+      "airport_from_eur_fleet_page": 79,
+      "hourly_from_eur_fleet_page": 65,
+      "features": [
+        "Multiple child seats",
+        "dual-zone climate",
+        "face-to-face configuration",
+        "large cargo space"
+      ],
+      "source": [
+        "https://tourlytransfer.com/",
+        "https://tourlytransfer.com/fleet"
+      ]
+    }
+  ],
+  "route_prices": [
+    {
+      "route": "Vienna Airport → City Center",
+      "url": "https://tourlytransfer.com/airport-transfer",
+      "approx_distance_km": 22,
+      "detail_page_duration": "25–30 min",
+      "fare_eur_detail_page": {
+        "E-Class": 65,
+        "S-Class": 95,
+        "V-Class": 79
+      },
+      "home_card_from_eur": 65,
+      "home_card_duration": "~20 min",
+      "austria_overview_from_eur": null,
+      "services_listing_from_eur": null,
+      "corporate_chauffeur_from_eur": null,
+      "notes": "Booking page shows reverse direction City Center → VIE €60 and VIE → City Center €65. Fleet page EQS from €95; airport page V-Class capacity says 7–8."
+    },
+    {
+      "route": "Vienna ↔ Salzburg",
+      "url": "https://tourlytransfer.com/vienna-salzburg-transfer",
+      "approx_distance_km": 300,
+      "detail_page_duration": "~3 h (other page reference)",
+      "fare_eur_detail_page": {
+        "E-Class": 570,
+        "S-Class": 810,
+        "V-Class": 609
+      },
+      "home_card_from_eur": 570,
+      "home_card_duration": "~3h 15m",
+      "austria_overview_from_eur": 570,
+      "services_listing_from_eur": null,
+      "corporate_chauffeur_from_eur": 595,
+      "notes": "Displayed page-specific fares; do not use as a live calculation rule."
+    },
+    {
+      "route": "Vienna → Graz",
+      "url": "https://tourlytransfer.com/vienna-graz-transfer",
+      "approx_distance_km": 200,
+      "detail_page_duration": "~2h 15m",
+      "fare_eur_detail_page": {
+        "E-Class": 380,
+        "S-Class": 540,
+        "V-Class": 406
+      },
+      "home_card_from_eur": null,
+      "home_card_duration": null,
+      "austria_overview_from_eur": 380,
+      "services_listing_from_eur": 360,
+      "corporate_chauffeur_from_eur": 360,
+      "notes": "Detail page round-trip starts €760; booking page €380."
+    },
+    {
+      "route": "Vienna → Linz",
+      "url": "https://tourlytransfer.com/vienna-linz-transfer",
+      "approx_distance_km": 200,
+      "detail_page_duration": "~2h 15m",
+      "fare_eur_detail_page": {
+        "E-Class": 351.5,
+        "S-Class": null,
+        "V-Class": null
+      },
+      "home_card_from_eur": null,
+      "home_card_duration": null,
+      "austria_overview_from_eur": 351.5,
+      "services_listing_from_eur": 390,
+      "corporate_chauffeur_from_eur": 335,
+      "notes": "S/V prices not extracted from live route page."
+    },
+    {
+      "route": "Vienna → Innsbruck",
+      "url": "https://tourlytransfer.com/vienna-innsbruck-transfer",
+      "approx_distance_km": 500,
+      "detail_page_duration": "~5h 15m",
+      "fare_eur_detail_page": {
+        "E-Class": 912,
+        "S-Class": 1296,
+        "V-Class": 974.4
+      },
+      "home_card_from_eur": null,
+      "home_card_duration": null,
+      "austria_overview_from_eur": 912,
+      "services_listing_from_eur": 600,
+      "corporate_chauffeur_from_eur": null,
+      "notes": "FAQ on same page also refers to roughly 480 km / 5h."
+    },
+    {
+      "route": "Vienna → Kitzbühel",
+      "url": "https://tourlytransfer.com/vienna-kitzbuhel-transfer",
+      "approx_distance_km": 390,
+      "detail_page_duration": "~4h 15m",
+      "fare_eur_detail_page": {
+        "E-Class": 722,
+        "S-Class": 1026,
+        "V-Class": 771.4
+      },
+      "home_card_from_eur": null,
+      "home_card_duration": null,
+      "austria_overview_from_eur": 722,
+      "services_listing_from_eur": 600,
+      "corporate_chauffeur_from_eur": null,
+      "notes": "Displayed page-specific fares; do not use as a live calculation rule."
+    },
+    {
+      "route": "Vienna → Zell am See & Kaprun",
+      "url": "https://tourlytransfer.com/vienna-zell-am-see-kaprun-transfer",
+      "approx_distance_km": 395,
+      "detail_page_duration": "~4h 15m",
+      "fare_eur_detail_page": {
+        "E-Class": 750.5,
+        "S-Class": 1066.5,
+        "V-Class": 801.85
+      },
+      "home_card_from_eur": null,
+      "home_card_duration": null,
+      "austria_overview_from_eur": 750.5,
+      "services_listing_from_eur": 600,
+      "corporate_chauffeur_from_eur": null,
+      "notes": "Displayed page-specific fares; do not use as a live calculation rule."
+    },
+    {
+      "route": "Vienna → Semmering & Rax",
+      "url": "https://tourlytransfer.com/vienna-semmering-rax-ski-transfer",
+      "approx_distance_km": 100,
+      "detail_page_duration": "~1h 15m",
+      "fare_eur_detail_page": {
+        "E-Class": 190,
+        "S-Class": 270,
+        "V-Class": 203
+      },
+      "home_card_from_eur": null,
+      "home_card_duration": null,
+      "austria_overview_from_eur": 190,
+      "services_listing_from_eur": 200,
+      "corporate_chauffeur_from_eur": null,
+      "notes": "Displayed page-specific fares; do not use as a live calculation rule."
+    },
+    {
+      "route": "Vienna ↔ Budapest",
+      "url": "https://tourlytransfer.com/vienna-budapest-transfer",
+      "approx_distance_km": 245,
+      "detail_page_duration": "~2h 30m",
+      "fare_eur_detail_page": {
+        "E-Class": 545.5,
+        "S-Class": 741.5,
+        "V-Class": 577.35
+      },
+      "home_card_from_eur": 545.5,
+      "home_card_duration": "~2h 45m",
+      "austria_overview_from_eur": null,
+      "services_listing_from_eur": null,
+      "corporate_chauffeur_from_eur": 432,
+      "notes": "Route page incl. €80 Hungary surcharge; corporate contextual price differs."
+    },
+    {
+      "route": "Vienna ↔ Prague",
+      "url": "https://tourlytransfer.com/vienna-prague-transfer",
+      "approx_distance_km": 330,
+      "detail_page_duration": "~3h 30m",
+      "fare_eur_detail_page": {
+        "E-Class": 590,
+        "S-Class": 849.95,
+        "V-Class": 750
+      },
+      "home_card_from_eur": 642,
+      "home_card_duration": "~3h 50m",
+      "austria_overview_from_eur": null,
+      "services_listing_from_eur": null,
+      "corporate_chauffeur_from_eur": 594,
+      "notes": "Route page price €590 including €15 cross-border surcharge; home card €642."
+    },
+    {
+      "route": "Vienna ↔ Bratislava",
+      "url": "https://tourlytransfer.com/vienna-bratislava-transfer",
+      "approx_distance_km": 80,
+      "detail_page_duration": "~1h",
+      "fare_eur_detail_page": {
+        "E-Class": 120,
+        "S-Class": 390,
+        "V-Class": 320
+      },
+      "home_card_from_eur": 167,
+      "home_card_duration": "~55 min",
+      "austria_overview_from_eur": null,
+      "services_listing_from_eur": null,
+      "corporate_chauffeur_from_eur": 144,
+      "notes": "Route page price €120 including cross-border fee; booking page and home €167."
+    },
+    {
+      "route": "Vienna ↔ Hallstatt",
+      "url": "https://tourlytransfer.com/hallstatt-day-trip",
+      "approx_distance_km": 290,
+      "detail_page_duration": "~3h 20m",
+      "fare_eur_detail_page": {
+        "E-Class": null,
+        "S-Class": null,
+        "V-Class": null
+      },
+      "home_card_from_eur": 595,
+      "home_card_duration": "~3h 30m",
+      "austria_overview_from_eur": null,
+      "services_listing_from_eur": null,
+      "corporate_chauffeur_from_eur": null,
+      "notes": "Home route card links to round-trip day-tour page; keep route vs tour pricing distinct."
+    },
+    {
+      "route": "Vienna ↔ Munich",
+      "url": "https://tourlytransfer.com/corporate-chauffeur",
+      "approx_distance_km": 435,
+      "detail_page_duration": "~4h 30m",
+      "fare_eur_detail_page": {
+        "E-Class": null,
+        "S-Class": null,
+        "V-Class": null
+      },
+      "home_card_from_eur": null,
+      "home_card_duration": null,
+      "austria_overview_from_eur": null,
+      "services_listing_from_eur": null,
+      "corporate_chauffeur_from_eur": 850,
+      "notes": "Example on corporate-chauffeur page; no separate route URL in observed navigation."
+    }
+  ],
+  "day_tours": [
+    {
+      "name": "Hallstatt Day Trip",
+      "url": "https://tourlytransfer.com/hallstatt-day-trip",
+      "distance_km_each_way": 290,
+      "duration_hours": 10,
+      "displayed_roundtrip_from_eur": {
+        "E-Class": 595,
+        "S-Class": 803,
+        "V-Class": 637
+      },
+      "itinerary_summary": [
+        "Hallstatt lakeside village",
+        "salt mine/skywalk",
+        "UNESCO area"
+      ],
+      "notes": ""
+    },
+    {
+      "name": "Salzburg Day Trip",
+      "url": "https://tourlytransfer.com/salzburg-day-trip",
+      "distance_km_each_way": 300,
+      "duration_hours": 12,
+      "displayed_roundtrip_from_eur": {
+        "E-Class": 595,
+        "S-Class": 803,
+        "V-Class": 637
+      },
+      "itinerary_summary": [
+        "Hohensalzburg Fortress",
+        "Mozart / Altstadt",
+        "Mirabell Palace and gardens"
+      ],
+      "notes": ""
+    },
+    {
+      "name": "Wachau Valley Day Trip",
+      "url": "https://tourlytransfer.com/wachau-valley-day-trip",
+      "distance_km_each_way": 90,
+      "duration_hours": 8,
+      "displayed_roundtrip_from_eur": {
+        "E-Class": 416,
+        "S-Class": 580,
+        "V-Class": 490
+      },
+      "itinerary_summary": [
+        "Melk Abbey",
+        "Dürnstein",
+        "Danube wine tasting"
+      ],
+      "notes": "Route prose also refers to ~85 km to beginning of valley."
+    },
+    {
+      "name": "Bratislava Day Trip",
+      "url": "https://tourlytransfer.com/bratislava-day-trip",
+      "distance_km_each_way": 80,
+      "duration_hours": 6,
+      "displayed_roundtrip_from_eur": {
+        "E-Class": 223,
+        "S-Class": 296,
+        "V-Class": 238
+      },
+      "itinerary_summary": [
+        "Private city sightseeing",
+        "Flexible stops",
+        "Return to Vienna"
+      ],
+      "notes": "Slovak fee included."
+    },
+    {
+      "name": "Budapest Day Trip",
+      "url": "https://tourlytransfer.com/budapest-day-trip",
+      "distance_km_each_way": 240,
+      "duration_hours": 10,
+      "displayed_roundtrip_from_eur": {
+        "E-Class": 575,
+        "S-Class": 748,
+        "V-Class": 610
+      },
+      "itinerary_summary": [
+        "Private city sightseeing",
+        "Flexible stops",
+        "Return to Vienna"
+      ],
+      "notes": "Hungary fee included."
+    },
+    {
+      "name": "Prague Day Trip",
+      "url": "https://tourlytransfer.com/prague-day-trip",
+      "distance_km_each_way": 330,
+      "duration_hours": 12,
+      "displayed_roundtrip_from_eur": {
+        "E-Class": 528,
+        "S-Class": 708,
+        "V-Class": 564
+      },
+      "itinerary_summary": [
+        "Private city sightseeing",
+        "Flexible stops",
+        "Return to Vienna"
+      ],
+      "notes": "Czech fee included."
+    },
+    {
+      "name": "Vienna Sightseeing Tour",
+      "url": "https://tourlytransfer.com/vienna-sightseeing-tour",
+      "distance_km_each_way": null,
+      "duration_hours": 4,
+      "displayed_roundtrip_from_eur": {
+        "E-Class": 208,
+        "S-Class": null,
+        "V-Class": null
+      },
+      "itinerary_summary": [
+        "Ringstraße",
+        "Schönbrunn",
+        "Belvedere",
+        "custom city itinerary"
+      ],
+      "notes": "Page header and booking selector show from €208; class cards show 4h E €220, S €340, V €260 at hourly €55/€85/€65. Preserve both pending confirmation."
+    },
+    {
+      "name": "Custom Private Tours",
+      "url": "https://tourlytransfer.com/custom-private-tours",
+      "distance_km_each_way": null,
+      "duration_hours": null,
+      "displayed_roundtrip_from_eur": {
+        "E-Class": null,
+        "S-Class": null,
+        "V-Class": null
+      },
+      "itinerary_summary": [
+        "Multi-day alpine itineraries",
+        "Cross-border circuits",
+        "Bespoke family and VIP travel"
+      ],
+      "notes": "Custom quote; class cards display hourly E €55, S €85, V €65 (four-hour city tour €220/€340/€260)."
+    }
+  ],
+  "booking": {
+    "page": "https://tourlytransfer.com/booking",
+    "homepage_widget": {
+      "modes": [
+        "Transfer",
+        "Hourly",
+        "Day Trip"
+      ],
+      "field_ids": {
+        "pickup_date": "vdt-hw-d",
+        "pickup_time": "vdt-hw-t",
+        "pickup_location": "vdt-hw-pu",
+        "dropoff_location": "vdt-hw-dr",
+        "transfer_type": "vdt-hw-ty",
+        "hourly_duration": "vdt-hw-hr",
+        "day_trip": "vdt-hw-tr",
+        "extra_time": "vdt-hw-ex",
+        "swap": "vdt-hw-swap",
+        "submit": "vdt-hw-submit"
+      },
+      "initial_pickup_location_seen": "Vienna International Airport (VIE), Schwechat",
+      "date_and_time_defaults": "Generated by live system; do not hardcode snapshot dates/times."
+    },
+    "step_1": {
+      "name": "Enter Ride Details",
+      "modes": [
+        "Transfer",
+        "Hourly",
+        "Day Trip"
+      ],
+      "fields": [
+        "Pickup date",
+        "Pickup time",
+        "Pickup location with place suggestions",
+        "Drop-off location with place suggestions",
+        "Reverse locations",
+        "Transfer type (conditional)",
+        "Hours of service (conditional)",
+        "Day trip (conditional)",
+        "Extra time"
+      ],
+      "transfer_type_options": [
+        {
+          "label": "One Way",
+          "value": "oneway"
+        },
+        {
+          "label": "Return",
+          "value": "return"
+        }
+      ],
+      "hourly_duration_options": [
+        {
+          "hours": 2,
+          "business_sedan_price_eur": 110
+        },
+        {
+          "hours": 3,
+          "business_sedan_price_eur": 165
+        },
+        {
+          "hours": 4,
+          "business_sedan_price_eur": 220
+        },
+        {
+          "hours": 5,
+          "business_sedan_price_eur": 275
+        },
+        {
+          "hours": 6,
+          "business_sedan_price_eur": 330
+        },
+        {
+          "hours": 8,
+          "business_sedan_price_eur": 440
+        },
+        {
+          "hours": 10,
+          "business_sedan_price_eur": 550
+        },
+        {
+          "hours": 12,
+          "business_sedan_price_eur": 660
+        }
+      ],
+      "day_trip_options": [
+        {
+          "value": 0,
+          "label": "Hallstatt Day Trip",
+          "from_eur": 595
+        },
+        {
+          "value": 1,
+          "label": "Salzburg Day Trip",
+          "from_eur": 595
+        },
+        {
+          "value": 2,
+          "label": "Wachau Valley Day Trip",
+          "from_eur": 416
+        },
+        {
+          "value": 3,
+          "label": "Bratislava Day Trip",
+          "from_eur": 223
+        },
+        {
+          "value": 4,
+          "label": "Budapest Day Trip",
+          "from_eur": 575
+        },
+        {
+          "value": 5,
+          "label": "Prague Day Trip",
+          "from_eur": 528
+        },
+        {
+          "value": 6,
+          "label": "Vienna Sightseeing Tour",
+          "from_eur": 208
+        }
+      ],
+      "extra_time_minutes": [
+        0,
+        15,
+        30,
+        45,
+        60,
+        75,
+        90,
+        105,
+        120
+      ],
+      "route_preview": [
+        "Map or fallback visual",
+        "Distance km",
+        "Total duration"
+      ],
+      "field_ids": {
+        "date": "vdt-d",
+        "time": "vdt-t",
+        "pickup": "vdt-pu",
+        "dropoff": "vdt-dr",
+        "type": "vdt-ty",
+        "hours": "vdt-hr",
+        "tour": "vdt-tr",
+        "extra": "vdt-ex",
+        "swap": "vdt-swap-btn"
+      },
+      "next": "Choose a vehicle"
+    },
+    "step_2": {
+      "name": "Choose a Vehicle",
+      "existing_vehicle_ids": [
+        "sedan_business",
+        "sedan_first",
+        "eqs",
+        "van_business"
+      ],
+      "preserve": [
+        "Existing class/availability eligibility",
+        "Real quote returned by existing pricing engine",
+        "Passenger and luggage compatibility",
+        "Back CTA"
+      ],
+      "next": "Enter contact details",
+      "note": "Dynamic price outputs for each actual journey were not tested."
+    },
+    "step_3": {
+      "name": "Enter Contact Details",
+      "fields": [
+        {
+          "name": "First name",
+          "id": "vdt-fn"
+        },
+        {
+          "name": "Last name",
+          "id": "vdt-ln"
+        },
+        {
+          "name": "Email",
+          "id": "vdt-em",
+          "type": "email"
+        },
+        {
+          "name": "Phone (with country code)",
+          "id": "vdt-ph",
+          "type": "tel"
+        },
+        {
+          "name": "Passengers",
+          "id": "vdt-px",
+          "options": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            10,
+            12,
+            16
+          ]
+        },
+        {
+          "name": "Suitcases",
+          "id": "vdt-bg",
+          "options": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            10,
+            14
+          ]
+        },
+        {
+          "name": "Child seats",
+          "id": "vdt-cs",
+          "options": [
+            {
+              "count": 0,
+              "displayed_additional_eur": 0
+            },
+            {
+              "count": 1,
+              "displayed_additional_eur": 10
+            },
+            {
+              "count": 2,
+              "displayed_additional_eur": 20
+            },
+            {
+              "count": 3,
+              "displayed_additional_eur": 30
+            },
+            {
+              "count": 4,
+              "displayed_additional_eur": 40
+            }
+          ]
+        },
+        {
+          "name": "Flight number (optional)",
+          "id": "vdt-fl"
+        },
+        {
+          "name": "Water preference",
+          "id": "vdt-wt",
+          "options": [
+            "Still Water",
+            "Sparkling Water",
+            "No Water"
+          ]
+        },
+        {
+          "name": "Notes (optional)",
+          "id": "vdt-nt",
+          "description": "Special requests, child seat ages, luggage sizes or pickup instructions"
+        }
+      ],
+      "next": "Booking summary"
+    },
+    "step_4": {
+      "name": "Booking Summary",
+      "preserve": [
+        "Editable ride details",
+        "Editable vehicle selection",
+        "Editable contact details",
+        "Calculated charges",
+        "Payment choice",
+        "Discount code",
+        "Required Terms and Cancellation consent",
+        "Waiting-time acknowledgement",
+        "Back navigation"
+      ],
+      "payment_options": [
+        {
+          "name": "Pay Online (Stripe)",
+          "methods": [
+            "Visa",
+            "Mastercard",
+            "AMEX",
+            "Apple Pay",
+            "Klarna",
+            "EPS",
+            "iDEAL"
+          ],
+          "currency": "EUR"
+        },
+        {
+          "name": "Request only",
+          "description": "Request submitted; team confirms reservation and payment details by email"
+        }
+      ],
+      "discount_input_id": "vdt-cd",
+      "discount_code": "WELCOME10",
+      "advertised_discount_percent": 10,
+      "terms_checkbox_id": "vdt-a1",
+      "waiting_consent_checkbox_id": "vdt-a2",
+      "payment_submit_id": "vdt-send",
+      "waiting_consent_observed": "15 min complimentary city/non-airport waiting; 60 min at VIE; additional waiting may cost extra."
+    },
+    "booking_page_display_prices_eur": {
+      "Hourly chauffeur E-Class/EQE per hour": 55,
+      "Vienna City point-to-point": 55,
+      "City Center → VIE": 60,
+      "VIE → City Center": 65,
+      "Vienna → Bratislava transfer": 167,
+      "Vienna → Graz transfer": 380,
+      "Budapest day trip": 575,
+      "Prague day trip": 528,
+      "Vienna Sightseeing Tour": 208,
+      "Bratislava Day Trip": 223,
+      "Wachau Valley Day Trip": 416,
+      "Hallstatt Day Trip": 595,
+      "Salzburg Day Trip": 595
+    },
+    "functional_scope": "Existing production maps/geocoding, quote calculation, capacity validation, dispatch, Stripe, confirmation, request-only, webhooks, and database must stay intact. Public inspection cannot verify private code, credentials, backend implementation or all conditional outputs. No booking, payment, request, or external message was submitted."
+  },
+  "fees_and_policies": {
+    "source_urls": [
+      "https://tourlytransfer.com/services",
+      "https://tourlytransfer.com/cancellation-policy",
+      "https://tourlytransfer.com/faq",
+      "https://tourlytransfer.com/booking",
+      "https://tourlytransfer.com/privacy-policy",
+      "https://tourlytransfer.com/terms"
+    ],
+    "bookings_price_basis": "Per vehicle; confirmed route, vehicle and options determine price; use existing quote logic, not hard-coded figures.",
+    "service_page_extras": {
+      "hungary_cross_border_eur": 80,
+      "central_europe_cross_border_eur": 15,
+      "central_europe_countries_listed": [
+        "Slovakia",
+        "Czechia",
+        "Germany",
+        "Slovenia",
+        "Italy"
+      ],
+      "child_seat_per_eur": 10,
+      "airport_wait_min": 60,
+      "city_wait_min": 15,
+      "standby_hourly_eur_services_page": {
+        "E-Class": 55,
+        "V-Class": 60,
+        "S-Class": 80
+      },
+      "promo_code": "WELCOME10",
+      "promo_percent": 10
+    },
+    "cancellation_policy_as_displayed": {
+      "last_updated": "2026-07-14",
+      "refund_48h_plus_percent": 100,
+      "refund_24_to_48h_percent": 50,
+      "refund_under_24h_or_no_show_percent": 0,
+      "airport_wait_min": 60,
+      "city_wait_min": 15,
+      "no_show_airport_min": 60,
+      "no_show_city_or_hourly_min": 30,
+      "modifications_free_up_to_hours_before": 12,
+      "refund_posting_business_days": "5–10",
+      "standby_hourly_eur": {
+        "E-Class": 55,
+        "V-Class": 65,
+        "S-Class": 85
+      }
+    },
+    "privacy_policy_claims": {
+      "invoice_and_booking_records_years": 7,
+      "unconverted_enquiry_retention_months": 6,
+      "privacy_contact": "booking@tourlytransfer.com",
+      "note": "Retain original exact approved legal text from website or CMS, not this summary."
+    }
+  },
+  "company_forms": {
+    "corporate_application": {
+      "url": "https://tourlytransfer.com/business",
+      "fields": [
+        "Company Name",
+        "Contact Person",
+        "Corporate Email",
+        "Estimated Monthly Travel Spend (Optional)"
+      ],
+      "cta": "Submit Application",
+      "response_within_hours_claim": 2
+    },
+    "contact_enquiry": {
+      "url": "https://tourlytransfer.com/contact",
+      "fields": [
+        "Full Name *",
+        "Email Address *",
+        "Telephone / WhatsApp",
+        "Service Needed",
+        "Journey Details & Special Requests *"
+      ],
+      "cta": "Send Priority Request",
+      "response_minutes_claim": 15
+    },
+    "corporate_chauffeur_widget": {
+      "url": "https://tourlytransfer.com/corporate-chauffeur",
+      "modes": [
+        "Airport Transfer",
+        "City to City",
+        "Hourly Chauffeur"
+      ],
+      "fields": [
+        "Pickup Location",
+        "Drop-off Location",
+        "Popular Route",
+        "Hours of Service",
+        "Pickup Date",
+        "Pickup Time"
+      ]
+    }
+  },
+  "home_faq_topics": [
+    "Airport pickup and 60-minute airport waiting",
+    "Fixed all-inclusive rates and traffic/luggage fees",
+    "Cancellation and modification",
+    "Fleet and child safety seats",
+    "Private day trips",
+    "Payments and VAT invoices"
+  ],
+  "faq_page_topics": [
+    "Fixed rate",
+    "Flight delay",
+    "Airport meeting location",
+    "Waiting time",
+    "Child seats",
+    "Multiple child seats",
+    "Pre-installed seats",
+    "Luggage/strollers",
+    "Comfort stops",
+    "Chauffeur licensing",
+    "Insurance",
+    "European routes",
+    "Hourly hire",
+    "Wi-Fi and amenities"
+  ],
+  "homepage_reviews": {
+    "source": "https://tourlytransfer.com/",
+    "review_page_link": "https://tourlytransfer.com/reviews",
+    "rating_display": "5.0 · 90+ Google reviews",
+    "review_count_unique_cards": 12,
+    "review_references": [
+      {
+        "reviewer": "Jess",
+        "stars": 5,
+        "topic_summary": "Delayed flight, luggage, child seat"
+      },
+      {
+        "reviewer": "Dan Gross",
+        "stars": 5,
+        "topic_summary": "Driver Harmeet, helpful sightseeing"
+      },
+      {
+        "reviewer": "Christopher Kollmann",
+        "stars": 5,
+        "topic_summary": "Clean vehicle and Budapest transfer"
+      },
+      {
+        "reviewer": "russel guion",
+        "stars": 5,
+        "topic_summary": "Baby seat and bags/stroller"
+      },
+      {
+        "reviewer": "David Floyd",
+        "stars": 5,
+        "topic_summary": "Hotel-to-airport ride"
+      },
+      {
+        "reviewer": "W Shen",
+        "stars": 5,
+        "topic_summary": "Baby seat and clean car"
+      },
+      {
+        "reviewer": "Huy Tran",
+        "stars": 5,
+        "topic_summary": "Family needs and regional knowledge"
+      },
+      {
+        "reviewer": "Amir dagash",
+        "stars": 5,
+        "topic_summary": "Vienna to Prague journey"
+      },
+      {
+        "reviewer": "Zulfiia Iskuzhina",
+        "stars": 5,
+        "topic_summary": "Driver Harry, punctual and organized"
+      },
+      {
+        "reviewer": "Kevin Busse",
+        "stars": 5,
+        "topic_summary": "Driver Kang, long journey"
+      },
+      {
+        "reviewer": "Stuart Gardner",
+        "stars": 5,
+        "topic_summary": "Punctual and comfortable"
+      },
+      {
+        "reviewer": "Tajudin Taraki",
+        "stars": 5,
+        "topic_summary": "Timely service and clean vehicles"
+      }
+    ],
+    "migration_note": "Copy the exact original review strings from authorized website source/CMS. Do not generate testimonials or repurpose these topic summaries as quotes."
+  },
+  "blog": {
+    "index_url": "https://tourlytransfer.com/blog",
+    "index_claim": 108,
+    "observed_links": 88,
+    "article_links": [
+      {
+        "path": "/blog-vienna-airport-to-city-center.html",
+        "url": "https://tourlytransfer.com/blog-vienna-airport-to-city-center.html",
+        "slug": "vienna-airport-to-city-center",
+        "status": "Linked from live blog index; article body not individually fetched"
+      },
+      {
+        "path": "/blog-salzburg-to-vienna-via-hallstatt-private-transfer.html",
+        "url": "https://tourlytransfer.com/blog-salzburg-to-vienna-via-hallstatt-private-transfer.html",
+        "slug": "salzburg-to-vienna-via-hallstatt-private-transfer",
+        "status": "Linked from live blog index; article body not individually fetched"
+      },
+      {
+        "path": "/blog-salzburg-to-hallstatt-private-driver.html",
+        "url": "https://tourlytransfer.com/blog-salzburg-to-hallstatt-private-driver.html",
+        "slug": "salzburg-to-hallstatt-private-driver",
+        "status": "Linked from live blog index; article body not individually fetched"
+      },
+      {
+        "path": "/blog-vienna-airport-to-schladming-obertauern-ski-transfer.html",
+        "url": "https://tourlytransfer.com/blog-vienna-airport-to-schladming-obertauern-ski-transfer.html",
+        "slug": "vienna-airport-to-schladming-obertauern-ski-transfer",
+        "status": "Linked from live blog index; article body not individually fetched"
+      },
+      {
+        "path": "/blog-silent-night-chapel-oberndorf.html",
+        "url": "https://tourlytransfer.com/blog-silent-night-chapel-oberndorf.html",
+        "slug": "silent-night-chapel-oberndorf",
+        "status": "Linked from live blog index; article body not individually fetched"
+      },
+      {
+        "path": "/blog-vienna-new-years-eve-2026-getting-around.html",
+        "url": "https://tourlytransfer.com/blog-vienna-new-years-eve-2026-getting-around.html",
+        "slug": "vienna-new-years-eve-2026-getting-around",
+        "status": "Linked from live blog index; article body not individually fetched"
+      },
+      {
+        "path": "/blog-vienna-to-mauthausen-memorial-train-bus-car.html",
+        "url": "https://tourlytransfer.com/blog-vienna-to-mauthausen-memorial-train-bus-car.html",
+        "slug": "vienna-to-mauthausen-memorial-train-bus-car",
+        "status": "Linked from live blog index; article body not individually fetched"
+      },
+      {
+        "path": "/blog-vienna-to-linz-train-car-private-transfer.html",
+        "url": "https://tourlytransfer.com/blog-vienna-to-linz-train-car-private-transfer.html",
+        "slug": "vienna-to-linz-train-car-private-transfer",
+        "status": "Linked from live blog index; article body not individually fetched"
+      },
+      {
+        "path": "/blog-can-you-leave-vienna-airport-during-layover.html",
+        "url": "https://tourlytransfer.com/blog-can-you-leave-vienna-airport-during-layover.html",
+        "slug": "can-you-leave-vienna-airport-during-layover",
+        "status": "Linked from live blog index; article body not individually fetched"
+      },
+      {
+        "path": "/blog-vienna-to-munich-by-car.html",
+        "url": "https://tourlytransfer.com/blog-vienna-to-munich-by-car.html",
+        "slug": "vienna-to-munich-by-car",
+        "status": "Linked from live blog index; article body not individually fetched"
+      },
+      {
+        "path": "/blog-graz-christmas-market-2026-from-vienna.html",
+        "url": "https://tourlytransfer.com/blog-graz-christmas-market-2026-from-vienna.html",
+        "slug": "graz-christmas-market-2026-from-vienna",
+        "status": "Linked from live blog index; article body not individually fetched"
+      },
+      {
+        "path": "/blog-brno-christmas-markets-2026-from-vienna.html",
+        "url": "https://tourlytransfer.com/blog-brno-christmas-markets-2026-from-vienna.html",
+        "slug": "brno-christmas-markets-2026-from-vienna",
+        "status": "Linked from live blog index; article body not individually fetched"
+      },
+      {
+        "path": "/blog-mariazell-advent-2026-from-vienna.html",
+        "url": "https://tourlytransfer.com/blog-mariazell-advent-2026-from-vienna.html",
+        "slug": "mariazell-advent-2026-from-vienna",
+        "status": "Linked from live blog index; article body not individually fetched"
+      },
+      {
+        "path": "/blog-vienna-to-sopron-by-car.html",
+        "url": "https://tourlytransfer.com/blog-vienna-to-sopron-by-car.html",
+        "slug": "vienna-to-sopron-by-car",
+        "status": "Linked from live blog index; article body not individually fetched"
+      },
+      {
+        "path": "/blog-vienna-woods-in-winter.html",
+        "url": "https://tourlytransfer.com/blog-vienna-woods-in-winter.html",
+        "slug": "vienna-woods-in-winter",
+        "status": "Linked from live blog index; article body not individually fetched"
+      },
+      {
+        "path": "/blog-vienna-airport-vip-terminal-private-jet-transfers.html",
+        "url": "https://tourlytransfer.com/blog-vienna-airport-vip-terminal-private-jet-transfers.html",
+        "slug": "vienna-airport-vip-terminal-private-jet-transfers",
+        "status": "Linked from live blog index; article body not individually fetched"
+      },
+      {
+        "path": "/blog-prague-christmas-markets-2026-from-vienna.html",
+        "url": "https://tourlytransfer.com/blog-prague-christmas-markets-2026-from-vienna.html",
+        "slug": "prague-christmas-markets-2026-from-vienna",
+        "status": "Linked from live blog index; article body not individually fetched"
+      },
+      {
+        "path": "/blog-wachau-valley-wine-tasting-from-vienna.html",
+        "url": "https://tourlytransfer.com/blog-wachau-valley-wine-tasting-from-vienna.html",
+        "slug": "wachau-valley-wine-tasting-from-vienna",
+        "status": "Linked from live blog index; article body not individually fetched"
+      },
+      {
+        "path": "/blog-vienna-to-bratislava-christmas-markets-2026-private-chauffeur.html",
+        "url": "https://tourlytransfer.com/blog-vienna-to-bratislava-christmas-markets-2026-private-chauffeur.html",
+        "slug": "vienna-to-bratislava-christmas-markets-2026-private-chauffeur",
+        "status": "Linked from live blog index; article body not individually fetched"
+      },
+      {
+        "path": "/blog-is-vienna-to-prague-day-trip-worth-it.html",
+        "url": "https://tourlytransfer.com/blog-is-vienna-to-prague-day-trip-worth-it.html",
+        "slug": "is-vienna-to-prague-day-trip-worth-it",
+        "status": "Linked from live blog index; article body not individually fetched"
+      },
+      {
+        "path": "/blog-vienna-to-prague-via-cesky-krumlov-one-day.html",
+        "url": "https://tourlytransfer.com/blog-vienna-to-prague-via-cesky-krumlov-one-day.html",
+        "slug": "vienna-to-prague-via-cesky-krumlov-one-day",
+        "status": "Linked from live blog index; article body not individually fetched"
+      },
+      {
+        "path": "/blog-vienna-to-prague-train-bus-car-or-private-transfer.html",
+        "url": "https://tourlytransfer.com/blog-vienna-to-prague-train-bus-car-or-private-transfer.html",
+        "slug": "vienna-to-prague-train-bus-car-or-private-transfer",
+        "status": "Linked from live blog index; article body not individually fetched"
+      },
+      {
+        "path": "/blog-vienna-to-bratislava-by-uber-or-bolt.html",
+        "url": "https://tourlytransfer.com/blog-vienna-to-bratislava-by-uber-or-bolt.html",
+        "slug": "vienna-to-bratislava-by-uber-or-bolt",
+        "status": "Linked from live blog index; article body not individually fetched"
+      },
+      {
+        "path": "/blog-vienna-to-carnuntum-train-car-taxi.html",
+        "url": "https://tourlytransfer.com/blog-vienna-to-carnuntum-train-car-taxi.html",
+        "slug": "vienna-to-carnuntum-train-car-taxi",
+        "status": "Linked from live blog index; article body not individually fetched"
+      },
+      {
+        "path": "/blog-vienna-airport-mobility-service-desk.html",
+        "url": "https://tourlytransfer.com/blog-vienna-airport-mobility-service-desk.html",
+        "slug": "vienna-airport-mobility-service-desk",
+        "status": "Linked from live blog index; article body not individually fetched"
+      },
+      {
+        "path": "/blog-carnuntum-schloss-hof-day-trip-vienna.html",
+        "url": "https://tourlytransfer.com/blog-carnuntum-schloss-hof-day-trip-vienna.html",
+        "slug": "carnuntum-schloss-hof-day-trip-vienna",
+        "status": "Linked from live blog index; article body not individually fetched"
+      },
+      {
+        "path": "/blog-von-trapp-family-klosterneuburg.html",
+        "url": "https://tourlytransfer.com/blog-von-trapp-family-klosterneuburg.html",
+        "slug": "von-trapp-family-klosterneuburg",
+        "status": "Linked from live blog index; article body not individually fetched"
+      },
+      {
+        "path": "/blog-vienna-international-centre-gate-1-visitor-access-guide.html",
+        "url": "https://tourlytransfer.com/blog-vienna-international-centre-gate-1-visitor-access-guide.html",
+        "slug": "vienna-international-centre-gate-1-visitor-access-guide",
+        "status": "Linked from live blog index; article body not individually fetched"
+      },
+      {
+        "path": "/blog-ernst-happel-stadium-chauffeur-drop-off-pickup-guide.html",
+        "url": "https://tourlytransfer.com/blog-ernst-happel-stadium-chauffeur-drop-off-pickup-guide.html",
+        "slug": "ernst-happel-stadium-chauffeur-drop-off-pickup-guide",
+        "status": "Linked from live blog index; article body not individually fetched"
+      },
+      {
+        "path": "/blog-private-chauffeur-messe-wien-austria-center-vienna.html",
+        "url": "https://tourlytransfer.com/blog-private-chauffeur-messe-wien-austria-center-vienna.html",
+        "slug": "private-chauffeur-messe-wien-austria-center-vienna",
+        "status": "Linked from live blog index; article body not individually fetched"
+      },
+      {
+        "path": "/blog-how-to-book-a-vienna-airport-transfer-for-someone-else.html",
+        "url": "https://tourlytransfer.com/blog-how-to-book-a-vienna-airport-transfer-for-someone-else.html",
+        "slug": "how-to-book-a-vienna-airport-transfer-for-someone-else",
+        "status": "Linked from live blog index; article body not individually fetched"
+      },
+      {
+        "path": "/blog-vienna-christmas-market-itinerary-2026.html",
+        "url": "https://tourlytransfer.com/blog-vienna-christmas-market-itinerary-2026.html",
+        "slug": "vienna-christmas-market-itinerary-2026",
+        "status": "Linked from live blog index; article body not individually fetched"
+      },
+      {
+        "path": "/blog-vienna-christmas-market-2026-all-15-markets-dates-hours.html",
+        "url": "https://tourlytransfer.com/blog-vienna-christmas-market-2026-all-15-markets-dates-hours.html",
+        "slug": "vienna-christmas-market-2026-all-15-markets-dates-hours",
+        "status": "Linked from live blog index; article body not individually fetched"
+      },
+      {
+        "path": "/blog-closest-city-to-vienna-austria.html",
+        "url": "https://tourlytransfer.com/blog-closest-city-to-vienna-austria.html",
+        "slug": "closest-city-to-vienna-austria",
+        "status": "Linked from live blog index; article body not individually fetched"
+      },
+      {
+        "path": "/blog-vienna-airport-to-austrian-ski-resorts.html",
+        "url": "https://tourlytransfer.com/blog-vienna-airport-to-austrian-ski-resorts.html",
+        "slug": "vienna-airport-to-austrian-ski-resorts",
+        "status": "Linked from live blog index; article body not individually fetched"
+      },
+      {
+        "path": "/blog-budapest-in-5-hours-from-vienna.html",
+        "url": "https://tourlytransfer.com/blog-budapest-in-5-hours-from-vienna.html",
+        "slug": "budapest-in-5-hours-from-vienna",
+        "status": "Linked from live blog index; article body not individually fetched"
+      },
+      {
+        "path": "/blog-prague-in-4-5-hours-from-vienna.html",
+        "url": "https://tourlytransfer.com/blog-prague-in-4-5-hours-from-vienna.html",
+        "slug": "prague-in-4-5-hours-from-vienna",
+        "status": "Linked from live blog index; article body not individually fetched"
+      },
+      {
+        "path": "/blog-erste-bank-open-vienna-2026.html",
+        "url": "https://tourlytransfer.com/blog-erste-bank-open-vienna-2026.html",
+        "slug": "erste-bank-open-vienna-2026",
+        "status": "Linked from live blog index; article body not individually fetched"
+      },
+      {
+        "path": "/blog-vienna-to-lake-neusiedl.html",
+        "url": "https://tourlytransfer.com/blog-vienna-to-lake-neusiedl.html",
+        "slug": "vienna-to-lake-neusiedl",
+        "status": "Linked from live blog index; article body not individually fetched"
+      },
+      {
+        "path": "/blog-vienna-to-bratislava-train-bus-car-or-private-transfer.html",
+        "url": "https://tourlytransfer.com/blog-vienna-to-bratislava-train-bus-car-or-private-transfer.html",
+        "slug": "vienna-to-bratislava-train-bus-car-or-private-transfer",
+        "status": "Linked from live blog index; article body not individually fetched"
+      },
+      {
+        "path": "/blog-vienna-to-semmering-train-car-day-trip-guide.html",
+        "url": "https://tourlytransfer.com/blog-vienna-to-semmering-train-car-day-trip-guide.html",
+        "slug": "vienna-to-semmering-train-car-day-trip-guide",
+        "status": "Linked from live blog index; article body not individually fetched"
+      },
+      {
+        "path": "/blog-vienna-airport-to-bratislava-bus-train-or-private-transfer.html",
+        "url": "https://tourlytransfer.com/blog-vienna-airport-to-bratislava-bus-train-or-private-transfer.html",
+        "slug": "vienna-airport-to-bratislava-bus-train-or-private-transfer",
+        "status": "Linked from live blog index; article body not individually fetched"
+      },
+      {
+        "path": "/blog-bratislava-to-vienna-airport-how-early-should-you-leave.html",
+        "url": "https://tourlytransfer.com/blog-bratislava-to-vienna-airport-how-early-should-you-leave.html",
+        "slug": "bratislava-to-vienna-airport-how-early-should-you-leave",
+        "status": "Linked from live blog index; article body not individually fetched"
+      },
+      {
+        "path": "/blog-vienna-to-graz-day-trip-itinerary.html",
+        "url": "https://tourlytransfer.com/blog-vienna-to-graz-day-trip-itinerary.html",
+        "slug": "vienna-to-graz-day-trip-itinerary",
+        "status": "Linked from live blog index; article body not individually fetched"
+      },
+      {
+        "path": "/blog-graz-to-vienna-airport-train-bus-or-private-transfer.html",
+        "url": "https://tourlytransfer.com/blog-graz-to-vienna-airport-train-bus-or-private-transfer.html",
+        "slug": "graz-to-vienna-airport-train-bus-or-private-transfer",
+        "status": "Linked from live blog index; article body not individually fetched"
+      },
+      {
+        "path": "/blog-how-to-get-from-vienna-to-graz-by-car.html",
+        "url": "https://tourlytransfer.com/blog-how-to-get-from-vienna-to-graz-by-car.html",
+        "slug": "how-to-get-from-vienna-to-graz-by-car",
+        "status": "Linked from live blog index; article body not individually fetched"
+      },
+      {
+        "path": "/blog-top-10-things-to-do-in-vienna-attractions-tips.html",
+        "url": "https://tourlytransfer.com/blog-top-10-things-to-do-in-vienna-attractions-tips.html",
+        "slug": "top-10-things-to-do-in-vienna-attractions-tips",
+        "status": "Linked from live blog index; article body not individually fetched"
+      },
+      {
+        "path": "/blog-7-best-cities-to-visit-in-austria-complete-travel-guide.html",
+        "url": "https://tourlytransfer.com/blog-7-best-cities-to-visit-in-austria-complete-travel-guide.html",
+        "slug": "7-best-cities-to-visit-in-austria-complete-travel-guide",
+        "status": "Linked from live blog index; article body not individually fetched"
+      },
+      {
+        "path": "/blog-how-to-get-to-melk-from-vienna-a-2026-executive-travel-guide.html",
+        "url": "https://tourlytransfer.com/blog-how-to-get-to-melk-from-vienna-a-2026-executive-travel-guide.html",
+        "slug": "how-to-get-to-melk-from-vienna-a-2026-executive-travel-guide",
+        "status": "Linked from live blog index; article body not individually fetched"
+      },
+      {
+        "path": "/blog-chauffeur-hire-cost-prices-factors-booking-tips.html",
+        "url": "https://tourlytransfer.com/blog-chauffeur-hire-cost-prices-factors-booking-tips.html",
+        "slug": "chauffeur-hire-cost-prices-factors-booking-tips",
+        "status": "Linked from live blog index; article body not individually fetched"
+      },
+      {
+        "path": "/blog-vienna-limousine-service-for-business-travel-airport-pickups-vip-rides.html",
+        "url": "https://tourlytransfer.com/blog-vienna-limousine-service-for-business-travel-airport-pickups-vip-rides.html",
+        "slug": "vienna-limousine-service-for-business-travel-airport-pickups-vip-rides",
+        "status": "Linked from live blog index; article body not individually fetched"
+      },
+      {
+        "path": "/blog-10-best-road-trips-from-vienna-scenic-drives-in-austria-central-europe.html",
+        "url": "https://tourlytransfer.com/blog-10-best-road-trips-from-vienna-scenic-drives-in-austria-central-europe.html",
+        "slug": "10-best-road-trips-from-vienna-scenic-drives-in-austria-central-europe",
+        "status": "Linked from live blog index; article body not individually fetched"
+      },
+      {
+        "path": "/blog-wedding-chauffeur-hire-in-vienna-make-your-wedding-day-special.html",
+        "url": "https://tourlytransfer.com/blog-wedding-chauffeur-hire-in-vienna-make-your-wedding-day-special.html",
+        "slug": "wedding-chauffeur-hire-in-vienna-make-your-wedding-day-special",
+        "status": "Linked from live blog index; article body not individually fetched"
+      },
+      {
+        "path": "/blog-how-early-to-arrive-at-vienna-airport.html",
+        "url": "https://tourlytransfer.com/blog-how-early-to-arrive-at-vienna-airport.html",
+        "slug": "how-early-to-arrive-at-vienna-airport",
+        "status": "Linked from live blog index; article body not individually fetched"
+      },
+      {
+        "path": "/blog-private-tour-guide-vienna.html",
+        "url": "https://tourlytransfer.com/blog-private-tour-guide-vienna.html",
+        "slug": "private-tour-guide-vienna",
+        "status": "Linked from live blog index; article body not individually fetched"
+      },
+      {
+        "path": "/blog-2-day-salzkammergut-itinerary-from-vienna-hallstatt-lakes.html",
+        "url": "https://tourlytransfer.com/blog-2-day-salzkammergut-itinerary-from-vienna-hallstatt-lakes.html",
+        "slug": "2-day-salzkammergut-itinerary-from-vienna-hallstatt-lakes",
+        "status": "Linked from live blog index; article body not individually fetched"
+      },
+      {
+        "path": "/blog-salzburg-card-from-vienna-is-it-worth-it-for-a-day-trip.html",
+        "url": "https://tourlytransfer.com/blog-salzburg-card-from-vienna-is-it-worth-it-for-a-day-trip.html",
+        "slug": "salzburg-card-from-vienna-is-it-worth-it-for-a-day-trip",
+        "status": "Linked from live blog index; article body not individually fetched"
+      },
+      {
+        "path": "/blog-best-multi-day-chauffeur-service-in-vienna-guide.html",
+        "url": "https://tourlytransfer.com/blog-best-multi-day-chauffeur-service-in-vienna-guide.html",
+        "slug": "best-multi-day-chauffeur-service-in-vienna-guide",
+        "status": "Linked from live blog index; article body not individually fetched"
+      },
+      {
+        "path": "/blog-vienna-cruise-port-transfer.html",
+        "url": "https://tourlytransfer.com/blog-vienna-cruise-port-transfer.html",
+        "slug": "vienna-cruise-port-transfer",
+        "status": "Linked from live blog index; article body not individually fetched"
+      },
+      {
+        "path": "/blog-vienna-to-bratislava-airport-private-transfer-guide.html",
+        "url": "https://tourlytransfer.com/blog-vienna-to-bratislava-airport-private-transfer-guide.html",
+        "slug": "vienna-to-bratislava-airport-private-transfer-guide",
+        "status": "Linked from live blog index; article body not individually fetched"
+      },
+      {
+        "path": "/blog-one-day-in-salzburg-itinerary.html",
+        "url": "https://tourlytransfer.com/blog-one-day-in-salzburg-itinerary.html",
+        "slug": "one-day-in-salzburg-itinerary",
+        "status": "Linked from live blog index; article body not individually fetched"
+      },
+      {
+        "path": "/blog-24-hour-chauffeur-service-vienna.html",
+        "url": "https://tourlytransfer.com/blog-24-hour-chauffeur-service-vienna.html",
+        "slug": "24-hour-chauffeur-service-vienna",
+        "status": "Linked from live blog index; article body not individually fetched"
+      },
+      {
+        "path": "/blog-hallstatt-vs-salzburg-vs-budapest.html",
+        "url": "https://tourlytransfer.com/blog-hallstatt-vs-salzburg-vs-budapest.html",
+        "slug": "hallstatt-vs-salzburg-vs-budapest",
+        "status": "Linked from live blog index; article body not individually fetched"
+      },
+      {
+        "path": "/blog-how-long-does-it-take-to-drive-from-vienna-to-salzburg.html",
+        "url": "https://tourlytransfer.com/blog-how-long-does-it-take-to-drive-from-vienna-to-salzburg.html",
+        "slug": "how-long-does-it-take-to-drive-from-vienna-to-salzburg",
+        "status": "Linked from live blog index; article body not individually fetched"
+      },
+      {
+        "path": "/blog-vienna-to-hallstatt-without-a-car.html",
+        "url": "https://tourlytransfer.com/blog-vienna-to-hallstatt-without-a-car.html",
+        "slug": "vienna-to-hallstatt-without-a-car",
+        "status": "Linked from live blog index; article body not individually fetched"
+      },
+      {
+        "path": "/blog-vienna-tipping-guide.html",
+        "url": "https://tourlytransfer.com/blog-vienna-tipping-guide.html",
+        "slug": "vienna-tipping-guide",
+        "status": "Linked from live blog index; article body not individually fetched"
+      },
+      {
+        "path": "/blog-custom-day-trip-vs-fixed-route-day-trip-from-vienna.html",
+        "url": "https://tourlytransfer.com/blog-custom-day-trip-vs-fixed-route-day-trip-from-vienna.html",
+        "slug": "custom-day-trip-vs-fixed-route-day-trip-from-vienna",
+        "status": "Linked from live blog index; article body not individually fetched"
+      },
+      {
+        "path": "/blog-vienna-to-budapest-by-car-or-private-driver-time-price-and-stops.html",
+        "url": "https://tourlytransfer.com/blog-vienna-to-budapest-by-car-or-private-driver-time-price-and-stops.html",
+        "slug": "vienna-to-budapest-by-car-or-private-driver-time-price-and-stops",
+        "status": "Linked from live blog index; article body not individually fetched"
+      },
+      {
+        "path": "/blog-best-thermal-baths-in-budapest-to-visit-on-a-day-trip-from-vienna.html",
+        "url": "https://tourlytransfer.com/blog-best-thermal-baths-in-budapest-to-visit-on-a-day-trip-from-vienna.html",
+        "slug": "best-thermal-baths-in-budapest-to-visit-on-a-day-trip-from-vienna",
+        "status": "Linked from live blog index; article body not individually fetched"
+      },
+      {
+        "path": "/blog-limousine-mieten-wien-preise-cost-booking-guide.html",
+        "url": "https://tourlytransfer.com/blog-limousine-mieten-wien-preise-cost-booking-guide.html",
+        "slug": "limousine-mieten-wien-preise-cost-booking-guide",
+        "status": "Linked from live blog index; article body not individually fetched"
+      },
+      {
+        "path": "/blog-hourly-chauffeur-service-vienna-worth-it-2026.html",
+        "url": "https://tourlytransfer.com/blog-hourly-chauffeur-service-vienna-worth-it-2026.html",
+        "slug": "hourly-chauffeur-service-vienna-worth-it-2026",
+        "status": "Linked from live blog index; article body not individually fetched"
+      },
+      {
+        "path": "/blog-vienna-to-red-bull-ring-private-transfer-motogp-f1.html",
+        "url": "https://tourlytransfer.com/blog-vienna-to-red-bull-ring-private-transfer-motogp-f1.html",
+        "slug": "vienna-to-red-bull-ring-private-transfer-motogp-f1",
+        "status": "Linked from live blog index; article body not individually fetched"
+      },
+      {
+        "path": "/blog-vienna-salzburg-christmas-markets-private-transfer-vs-group-bus-tour.html",
+        "url": "https://tourlytransfer.com/blog-vienna-salzburg-christmas-markets-private-transfer-vs-group-bus-tour.html",
+        "slug": "vienna-salzburg-christmas-markets-private-transfer-vs-group-bus-tour",
+        "status": "Linked from live blog index; article body not individually fetched"
+      },
+      {
+        "path": "/blog-how-does-an-airport-chauffeur-service-in-vienna-actually-work.html",
+        "url": "https://tourlytransfer.com/blog-how-does-an-airport-chauffeur-service-in-vienna-actually-work.html",
+        "slug": "how-does-an-airport-chauffeur-service-in-vienna-actually-work",
+        "status": "Linked from live blog index; article body not individually fetched"
+      },
+      {
+        "path": "/blog-rental-car-vs-private-transfer-in-vienna.html",
+        "url": "https://tourlytransfer.com/blog-rental-car-vs-private-transfer-in-vienna.html",
+        "slug": "rental-car-vs-private-transfer-in-vienna",
+        "status": "Linked from live blog index; article body not individually fetched"
+      },
+      {
+        "path": "/blog-hallstatt-salt-mine-tour-worth-it.html",
+        "url": "https://tourlytransfer.com/blog-hallstatt-salt-mine-tour-worth-it.html",
+        "slug": "hallstatt-salt-mine-tour-worth-it",
+        "status": "Linked from live blog index; article body not individually fetched"
+      },
+      {
+        "path": "/blog-private-driver-vs-group-tour-vienna.html",
+        "url": "https://tourlytransfer.com/blog-private-driver-vs-group-tour-vienna.html",
+        "slug": "private-driver-vs-group-tour-vienna",
+        "status": "Linked from live blog index; article body not individually fetched"
+      },
+      {
+        "path": "/blog-hallstatt-day-trip-from-vienna-times-costs-a-realistic-itinerary.html",
+        "url": "https://tourlytransfer.com/blog-hallstatt-day-trip-from-vienna-times-costs-a-realistic-itinerary.html",
+        "slug": "hallstatt-day-trip-from-vienna-times-costs-a-realistic-itinerary",
+        "status": "Linked from live blog index; article body not individually fetched"
+      },
+      {
+        "path": "/blog-best-time-to-visit-hallstatt-avoid-crowds.html",
+        "url": "https://tourlytransfer.com/blog-best-time-to-visit-hallstatt-avoid-crowds.html",
+        "slug": "best-time-to-visit-hallstatt-avoid-crowds",
+        "status": "Linked from live blog index; article body not individually fetched"
+      },
+      {
+        "path": "/blog-a-practical-guide-to-booking-a-private-chauffeur-in-vienna.html",
+        "url": "https://tourlytransfer.com/blog-a-practical-guide-to-booking-a-private-chauffeur-in-vienna.html",
+        "slug": "a-practical-guide-to-booking-a-private-chauffeur-in-vienna",
+        "status": "Linked from live blog index; article body not individually fetched"
+      },
+      {
+        "path": "/blog-airport-taxi-vs-uber-cost-comparison-which-terminal-ride-is-cheaper.html",
+        "url": "https://tourlytransfer.com/blog-airport-taxi-vs-uber-cost-comparison-which-terminal-ride-is-cheaper.html",
+        "slug": "airport-taxi-vs-uber-cost-comparison-which-terminal-ride-is-cheaper",
+        "status": "Linked from live blog index; article body not individually fetched"
+      },
+      {
+        "path": "/blog-vienna-private-day-trips-companies-prices-routes.html",
+        "url": "https://tourlytransfer.com/blog-vienna-private-day-trips-companies-prices-routes.html",
+        "slug": "vienna-private-day-trips-companies-prices-routes",
+        "status": "Linked from live blog index; article body not individually fetched"
+      },
+      {
+        "path": "/blog-luxury-travel-in-vienna-the-complete-vip-private-travel-guide.html",
+        "url": "https://tourlytransfer.com/blog-luxury-travel-in-vienna-the-complete-vip-private-travel-guide.html",
+        "slug": "luxury-travel-in-vienna-the-complete-vip-private-travel-guide",
+        "status": "Linked from live blog index; article body not individually fetched"
+      },
+      {
+        "path": "/blog-wachau-valley-day-trip-from-vienna-how-to-see-melk-d-rnstein-and-krems-without-rushing.html",
+        "url": "https://tourlytransfer.com/blog-wachau-valley-day-trip-from-vienna-how-to-see-melk-d-rnstein-and-krems-without-rushing.html",
+        "slug": "wachau-valley-day-trip-from-vienna-how-to-see-melk-d-rnstein-and-krems-without-rushing",
+        "status": "Linked from live blog index; article body not individually fetched"
+      },
+      {
+        "path": "/blog-vienna-airport-guide-terminals-transport-2026.html",
+        "url": "https://tourlytransfer.com/blog-vienna-airport-guide-terminals-transport-2026.html",
+        "slug": "vienna-airport-guide-terminals-transport-2026",
+        "status": "Linked from live blog index; article body not individually fetched"
+      },
+      {
+        "path": "/blog-chauffeur-vs-taxi-vs-uber-in-vienna-which-to-book-2026-prices-and-rules.html",
+        "url": "https://tourlytransfer.com/blog-chauffeur-vs-taxi-vs-uber-in-vienna-which-to-book-2026-prices-and-rules.html",
+        "slug": "chauffeur-vs-taxi-vs-uber-in-vienna-which-to-book-2026-prices-and-rules",
+        "status": "Linked from live blog index; article body not individually fetched"
+      },
+      {
+        "path": "/blog-vienna-airport-transfer-with-child-seat-what-families-should-know.html",
+        "url": "https://tourlytransfer.com/blog-vienna-airport-transfer-with-child-seat-what-families-should-know.html",
+        "slug": "vienna-airport-transfer-with-child-seat-what-families-should-know",
+        "status": "Linked from live blog index; article body not individually fetched"
+      },
+      {
+        "path": "/blog-vienna-airport-taxi-at-night-fare-pickup-guide.html",
+        "url": "https://tourlytransfer.com/blog-vienna-airport-taxi-at-night-fare-pickup-guide.html",
+        "slug": "vienna-airport-taxi-at-night-fare-pickup-guide",
+        "status": "Linked from live blog index; article body not individually fetched"
+      }
+    ],
+    "preserve_per_article": [
+      "Exact URL (.html slug)",
+      "Title",
+      "Body",
+      "Cover image and alt text",
+      "Author, published date and updated date",
+      "Category, excerpt, reading time",
+      "Metadata, schema, canonical, hreflang and internal links"
+    ],
+    "note": "Only linked article URLs inventoried; not all bodies or additional claimed 20 articles."
+  },
+  "pages": [
+    {
+      "path": "/",
+      "url": "https://tourlytransfer.com/",
+      "label": "Home",
+      "category": "Core",
+      "content_inventory": "Hero, 3-mode quotation widget, 6 benefits, 6 popular routes, 4-step booking process, 4 fleet cards, 12 unique review cards, WKO trust block, 6 FAQs, bespoke transfer CTA, navigation and footer",
+      "verification": "Live browser + web"
+    },
+    {
+      "path": "/services",
+      "url": "https://tourlytransfer.com/services",
+      "label": "Services",
+      "category": "Services",
+      "content_inventory": "Service catalogue, Austria routes, inclusions, extras and surcharges, operational promises and reviews",
+      "verification": "Public page reviewed"
+    },
+    {
+      "path": "/airport-transfer",
+      "url": "https://tourlytransfer.com/airport-transfer",
+      "label": "Vienna Airport Transfer",
+      "category": "Services",
+      "content_inventory": "Airport arrivals and departures, booking widget, location and journey details, vehicle-specific prices and capacities, flight tracking, FAQs",
+      "verification": "Public page reviewed"
+    },
+    {
+      "path": "/austria-private-transfers",
+      "url": "https://tourlytransfer.com/austria-private-transfers",
+      "label": "Austria Private Transfers",
+      "category": "Services",
+      "content_inventory": "Overview of domestic city transfers and ski resorts, route cards with per-vehicle starting fares, airport pickup, fleet, booking, FAQ",
+      "verification": "Public page reviewed"
+    },
+    {
+      "path": "/hourly-chauffeur",
+      "url": "https://tourlytransfer.com/hourly-chauffeur",
+      "label": "Hourly Chauffeur Service",
+      "category": "Services",
+      "content_inventory": "As-directed hire, minimum duration, use cases, E/S/V rates, vehicle options, included amenities, FAQs",
+      "verification": "Public page reviewed"
+    },
+    {
+      "path": "/chauffeur-service",
+      "url": "https://tourlytransfer.com/chauffeur-service",
+      "label": "Vienna Chauffeur Service",
+      "category": "Services",
+      "content_inventory": "VIP personal-driver service, distinct hourly rate cards, minimum duration, scenarios, FAQs",
+      "verification": "Public page reviewed"
+    },
+    {
+      "path": "/corporate-chauffeur",
+      "url": "https://tourlytransfer.com/corporate-chauffeur",
+      "label": "Corporate Chauffeur",
+      "category": "Services",
+      "content_inventory": "Business booking widget, corporate use cases, corporate standards, commercial rates and route examples",
+      "verification": "Public page reviewed"
+    },
+    {
+      "path": "/event-transportation",
+      "url": "https://tourlytransfer.com/event-transportation",
+      "label": "Event & Group Transportation",
+      "category": "Services",
+      "content_inventory": "Guest coordination, fleet planning, corporate summits, fairs, weddings, diplomatic events, logistics, minibus option",
+      "verification": "Public page reviewed"
+    },
+    {
+      "path": "/fleet",
+      "url": "https://tourlytransfer.com/fleet",
+      "label": "Luxury Vehicle Fleet",
+      "category": "Services",
+      "content_inventory": "4 vehicle cards, price/capacity/specification matrix, amenities, safety and booking widget",
+      "verification": "Public page reviewed"
+    },
+    {
+      "path": "/vienna-sightseeing-tour",
+      "url": "https://tourlytransfer.com/vienna-sightseeing-tour",
+      "label": "Vienna Sightseeing Tour",
+      "category": "Tours",
+      "content_inventory": "Private city tour, 4+ hours, sights, itinerary, hourly rates by vehicle, booking and FAQ",
+      "verification": "Public page reviewed"
+    },
+    {
+      "path": "/custom-private-tours",
+      "url": "https://tourlytransfer.com/custom-private-tours",
+      "label": "Custom Private Tours",
+      "category": "Tours",
+      "content_inventory": "Tailored routes, multi-day alpine tours, cross-border circuits, family/VIP journeys, quotation and vehicle rates",
+      "verification": "Public page reviewed"
+    },
+    {
+      "path": "/hallstatt-day-trip",
+      "url": "https://tourlytransfer.com/hallstatt-day-trip",
+      "label": "Hallstatt Day Trip",
+      "category": "Tours",
+      "content_inventory": "10-hour excursion, ~290 km each way, lakeside village, salt mine/skywalk and UNESCO itinerary, 3 class prices",
+      "verification": "Public page reviewed"
+    },
+    {
+      "path": "/salzburg-day-trip",
+      "url": "https://tourlytransfer.com/salzburg-day-trip",
+      "label": "Salzburg Day Trip",
+      "category": "Tours",
+      "content_inventory": "12-hour excursion, ~300 km each way, fortress, Altstadt/Mozart, Mirabell Palace, 3 class prices",
+      "verification": "Public page reviewed"
+    },
+    {
+      "path": "/wachau-valley-day-trip",
+      "url": "https://tourlytransfer.com/wachau-valley-day-trip",
+      "label": "Wachau Valley Day Trip",
+      "category": "Tours",
+      "content_inventory": "8-hour excursion, ~90 km each way, Melk Abbey, Dürnstein, wine tasting, three classes",
+      "verification": "Public page reviewed"
+    },
+    {
+      "path": "/bratislava-day-trip",
+      "url": "https://tourlytransfer.com/bratislava-day-trip",
+      "label": "Bratislava Day Trip",
+      "category": "Tours",
+      "content_inventory": "6-hour excursion, ~80 km each way, round-trip pricing including Slovak fee",
+      "verification": "Public page reviewed"
+    },
+    {
+      "path": "/budapest-day-trip",
+      "url": "https://tourlytransfer.com/budapest-day-trip",
+      "label": "Budapest Day Trip",
+      "category": "Tours",
+      "content_inventory": "10-hour excursion, ~240 km each way, Hungarian surcharge included, vehicle pricing",
+      "verification": "Public page reviewed"
+    },
+    {
+      "path": "/prague-day-trip",
+      "url": "https://tourlytransfer.com/prague-day-trip",
+      "label": "Prague Day Trip",
+      "category": "Tours",
+      "content_inventory": "12-hour excursion, ~330 km each way, Czech fee included, vehicle pricing",
+      "verification": "Public page reviewed"
+    },
+    {
+      "path": "/vienna-salzburg-transfer",
+      "url": "https://tourlytransfer.com/vienna-salzburg-transfer",
+      "label": "Vienna to Salzburg Transfer",
+      "category": "Intercity",
+      "content_inventory": "Private one-way transfer, vehicle table, route and price, alternate tour link",
+      "verification": "Public page reviewed"
+    },
+    {
+      "path": "/vienna-graz-transfer",
+      "url": "https://tourlytransfer.com/vienna-graz-transfer",
+      "label": "Vienna to Graz Transfer",
+      "category": "Intercity",
+      "content_inventory": "200 km, ~2h 15min, E/S/V vehicle pricing, roundtrip, airport pickup and FAQs",
+      "verification": "Public page reviewed"
+    },
+    {
+      "path": "/vienna-linz-transfer",
+      "url": "https://tourlytransfer.com/vienna-linz-transfer",
+      "label": "Vienna to Linz Transfer",
+      "category": "Intercity",
+      "content_inventory": "200 km, ~2h 15min, E-Class starting quote, pickup/drop-off, return journey, FAQ",
+      "verification": "Public page reviewed"
+    },
+    {
+      "path": "/vienna-innsbruck-transfer",
+      "url": "https://tourlytransfer.com/vienna-innsbruck-transfer",
+      "label": "Vienna to Innsbruck Transfer",
+      "category": "Intercity",
+      "content_inventory": "Long-distance Alpine transfer, approx 500 km/~5h 15min, E/S/V rates, winter luggage and airport pickup",
+      "verification": "Public page reviewed"
+    },
+    {
+      "path": "/vienna-kitzbuhel-transfer",
+      "url": "https://tourlytransfer.com/vienna-kitzbuhel-transfer",
+      "label": "Vienna to Kitzbühel Transfer",
+      "category": "Intercity",
+      "content_inventory": "390 km/~4h 15min referenced in Austria overview, ski luggage, pickup and E/S/V prices",
+      "verification": "Public page reviewed"
+    },
+    {
+      "path": "/vienna-zell-am-see-kaprun-transfer",
+      "url": "https://tourlytransfer.com/vienna-zell-am-see-kaprun-transfer",
+      "label": "Vienna to Zell am See & Kaprun",
+      "category": "Intercity",
+      "content_inventory": "395 km/~4h 15min referenced in Austria overview, ski/glacier route, E/S/V prices",
+      "verification": "Public page reviewed"
+    },
+    {
+      "path": "/vienna-semmering-rax-ski-transfer",
+      "url": "https://tourlytransfer.com/vienna-semmering-rax-ski-transfer",
+      "label": "Vienna to Semmering & Rax",
+      "category": "Intercity",
+      "content_inventory": "100 km/~1h 15min, ski/hiking equipment, E/S/V price table",
+      "verification": "Public page reviewed"
+    },
+    {
+      "path": "/vienna-budapest-transfer",
+      "url": "https://tourlytransfer.com/vienna-budapest-transfer",
+      "label": "Vienna to Budapest Transfer",
+      "category": "Intercity",
+      "content_inventory": "245 km reference, approx 2h 30min route page, class prices including Hungary fee",
+      "verification": "Public page reviewed"
+    },
+    {
+      "path": "/vienna-prague-transfer",
+      "url": "https://tourlytransfer.com/vienna-prague-transfer",
+      "label": "Vienna to Prague Transfer",
+      "category": "Intercity",
+      "content_inventory": "330 km/~3h 30min, current page-specific fare table, Czech fee",
+      "verification": "Public page reviewed"
+    },
+    {
+      "path": "/vienna-bratislava-transfer",
+      "url": "https://tourlytransfer.com/vienna-bratislava-transfer",
+      "label": "Vienna to Bratislava Transfer",
+      "category": "Intercity",
+      "content_inventory": "80 km/~1h, page-specific class rates and Slovakia fee",
+      "verification": "Public page reviewed"
+    },
+    {
+      "path": "/business",
+      "url": "https://tourlytransfer.com/business",
+      "label": "For Business",
+      "category": "Corporate",
+      "content_inventory": "Corporate account application, monthly billing, executive office, delegates, dedicated account liaison, response time",
+      "verification": "Public page reviewed"
+    },
+    {
+      "path": "/about",
+      "url": "https://tourlytransfer.com/about",
+      "label": "About Us",
+      "category": "Company",
+      "content_inventory": "Company background, 2020 establishment claim, in-house operations, license, contact, operational values",
+      "verification": "Public page reviewed"
+    },
+    {
+      "path": "/blog",
+      "url": "https://tourlytransfer.com/blog",
+      "label": "Blog",
+      "category": "Content",
+      "content_inventory": "Blog listing, guide count label, category, publication date, reading time, article cover and link; 88 observed article URLs",
+      "verification": "Live browser + web"
+    },
+    {
+      "path": "/reviews",
+      "url": "https://tourlytransfer.com/reviews",
+      "label": "Reviews",
+      "category": "Company",
+      "content_inventory": "Existing reviews destination, preserve all existing reviews/rating source and linkage",
+      "verification": "Linked from live homepage; detail not verified"
+    },
+    {
+      "path": "/faq",
+      "url": "https://tourlytransfer.com/faq",
+      "label": "FAQ",
+      "category": "Company",
+      "content_inventory": "14 questions, topic filtering, pricing, airport, vehicle, child seat, insurance and intercity topics",
+      "verification": "Public page reviewed"
+    },
+    {
+      "path": "/contact",
+      "url": "https://tourlytransfer.com/contact",
+      "label": "Contact",
+      "category": "Company",
+      "content_inventory": "24/7 dispatch, phone, WhatsApp, email, address, enquiry form",
+      "verification": "Public page reviewed"
+    },
+    {
+      "path": "/booking",
+      "url": "https://tourlytransfer.com/booking",
+      "label": "Booking",
+      "category": "Core",
+      "content_inventory": "4-step reservation workflow, pricing table, route preview, payment or request-only option, terms and cancellation consent",
+      "verification": "Live browser"
+    },
+    {
+      "path": "/privacy-policy",
+      "url": "https://tourlytransfer.com/privacy-policy",
+      "label": "Privacy Policy",
+      "category": "Legal",
+      "content_inventory": "Original privacy terms, personal-data processing, disclosure and retention",
+      "verification": "Public page reviewed"
+    },
+    {
+      "path": "/terms",
+      "url": "https://tourlytransfer.com/terms",
+      "label": "Terms of Service",
+      "category": "Legal",
+      "content_inventory": "Original service descriptions, pricing, cancellations, conduct, liability, business terms, governing law",
+      "verification": "Public page reviewed"
+    },
+    {
+      "path": "/cancellation-policy",
+      "url": "https://tourlytransfer.com/cancellation-policy",
+      "label": "Cancellation Policy",
+      "category": "Legal",
+      "content_inventory": "Original refund/time windows, waiting fees, no-show, modification and processing policy",
+      "verification": "Public page reviewed"
+    },
+    {
+      "path": "/impressum",
+      "url": "https://tourlytransfer.com/impressum",
+      "label": "Impressum",
+      "category": "Legal",
+      "content_inventory": "Statutory business disclosure, provider, registered address, chamber, VAT and law",
+      "verification": "Public page reviewed"
+    }
+  ],
+  "conflicts_requiring_owner_confirmation": [
+    {
+      "id": "C01",
+      "topic": "Child-seat price",
+      "sources": {
+        "/": "Free in homepage FAQ",
+        "/faq": "Free of charge",
+        "/services": "€10 per seat; up to 3 seats per vehicle",
+        "/booking": "€10 each; 0–4 seats selectable"
+      },
+      "action": "Retain each existing occurrence in audit; obtain approved business-wide price and validate frontend against actual checkout before harmonization."
+    },
+    {
+      "id": "C02",
+      "topic": "Hourly rates and minimum",
+      "sources": {
+        "/hourly-chauffeur": "2h min; E €55, S €85, V €65 per hour",
+        "/fleet": "E €55, S €85, EQS €85, V €65/hour",
+        "/booking": "2h to 12h, E-Class €55/hour",
+        "/chauffeur-service": "3h min; E €52, S €74, V €69/hour"
+      },
+      "action": "Confirm whether separate service tariffs or stale content. Do not average."
+    },
+    {
+      "id": "C03",
+      "topic": "Cancellation badge",
+      "sources": {
+        "/booking": "Hero states free 24h cancellation",
+        "/": "Free cancellation 48h+; 24–48h gives 50% refund",
+        "/cancellation-policy": "48h+ 100%; 24–48h 50%; <24h/no-show non-refundable"
+      },
+      "action": "Do not modify legal text or checkout consent. Obtain policy owner approval."
+    },
+    {
+      "id": "C04",
+      "topic": "Prague transfer",
+      "sources": {
+        "/": "€642",
+        "/vienna-prague-transfer": "€590",
+        "/corporate-chauffeur": "€594"
+      },
+      "action": "Keep contextual values/page sources; confirm current rate master."
+    },
+    {
+      "id": "C05",
+      "topic": "Bratislava transfer",
+      "sources": {
+        "/": "€167",
+        "/booking": "€167",
+        "/vienna-bratislava-transfer": "€120",
+        "/corporate-chauffeur": "€144"
+      },
+      "action": "Confirm route vs contractual rate, and quote engine master."
+    },
+    {
+      "id": "C06",
+      "topic": "Domestic route rates",
+      "sources": {
+        "/services": "Graz 360, Linz 390, Semmering 200, Innsbruck 600, Kitzbühel 600, Zell am See 600",
+        "/austria-private-transfers": "Graz 380, Linz 351.50, Semmering 190, Innsbruck 912, Kitzbühel 722, Zell am See 750.50"
+      },
+      "action": "Retain page-specific values until approved; synchronize only with rate owner."
+    },
+    {
+      "id": "C07",
+      "topic": "Waiting-time tariff",
+      "sources": {
+        "/services": "E €55, V €60, S €80/hour",
+        "/cancellation-policy": "E €55, V €65, S €85/hour"
+      },
+      "action": "Confirm live waiting-fee logic; keep free 15m city and 60m airport rule distinct."
+    },
+    {
+      "id": "C08",
+      "topic": "Vienna Sightseeing from price",
+      "sources": {
+        "/booking": "From €208",
+        "/vienna-sightseeing-tour": "Hero €208; E four-hour card €220, S €340, V €260"
+      },
+      "action": "Verify advertised package price vs hourly products."
+    },
+    {
+      "id": "C09",
+      "topic": "Vehicle naming/size",
+      "sources": {
+        "/": "EQS electric; V-Class 7 passengers/7 bags",
+        "/fleet": "EQS electric; V-Class 7 passengers/7 bags",
+        "/booking": "Price table title E-Class / EQE; passenger select up to 16",
+        "/airport-transfer": "V-Class 7–8 guests/bags",
+        "/event-transportation": "VIP minibus max 16–20 guests"
+      },
+      "action": "Map large parties separately rather than assuming the 7-seat V-Class carries 16."
+    },
+    {
+      "id": "C10",
+      "topic": "Blog count",
+      "sources": {
+        "/blog": "Label 108 in-depth guides; 88 unique article links in live listing"
+      },
+      "action": "Export actual article records from CMS/source and preserve any unlisted pages; no presumed extra URLs."
+    },
+    {
+      "id": "C11",
+      "topic": "Corporate example rates",
+      "sources": {
+        "/corporate-chauffeur": "Salzburg €595; Budapest €432; Graz €360; Linz €335",
+        "/vienna-salzburg-transfer": "€570",
+        "/vienna-budapest-transfer": "€545.50",
+        "/vienna-graz-transfer": "€380",
+        "/vienna-linz-transfer": "€351.50"
+      },
+      "action": "Business and public tariffs may legitimately differ; keep contexts and confirm."
+    }
+  ],
+  "technical_preservation": [
+    "Maintain established path and .html URLs where applicable; preserve locale URLs and canonical/hreflang metadata; avoid 404 or redirect chains.",
+    "Reuse original copy, content IDs, image assets and alt text from authorized website repository or CMS.",
+    "Reuse production backend and pricing engine; preserve request fields, route calculations, discount validation, Stripe and request-only workflow, webhook and confirmation flows.",
+    "Preserve existing Terms, Privacy, Cancellation and Impressum links and legal consent behavior.",
+    "Preserve contact forms, corporate account form, WhatsApp, phone, email, map, cookie preferences and analytics consent behavior.",
+    "Preserve title tags, meta descriptions, structured data and internal links; build and compare sitemap before deployment.",
+    "Do not change live data values, create new testimonials, invent fares or claim unwitnessed integrations."
+  ]
+}

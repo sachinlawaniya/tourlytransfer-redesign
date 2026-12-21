@@ -18,7 +18,6 @@ npm run typecheck
 npm run build
 npm run start
 ```
-
 ## Project structure
 
 - `app/layout.tsx`: shared application layout and preview metadata.
