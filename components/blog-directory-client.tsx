@@ -1,0 +1,79 @@
+"use client";
+
+import { useMemo, useState } from "react";
+import type { PublicBlogSummary } from "@/lib/public-blogs";
+
+export function BlogDirectoryClient({
+  blogs,
+  categories,
+}: {
+  blogs: PublicBlogSummary[];
+  categories: string[];
+}) {
+  const [search, setSearch] = useState("");
+  const [activeCategory, setActiveCategory] = useState("All");
+
+  const filterButtons = useMemo(() => ["All", ...categories], [categories]);
+
+  const filtered = useMemo(() => {
+    const q = search.trim().toLowerCase();
+    return blogs.filter((blog) => {
+      const catOk = activeCategory === "All" || blog.category === activeCategory;
+      if (!catOk) return false;
+      if (!q) return true;
+      const hay = `${blog.title} ${blog.category} ${blog.meta_desc}`.toLowerCase();
+      return hay.includes(q);
+    });
+  }, [blogs, search, activeCategory]);
+
+  return (
+    <>
+      <div className="blog-controls">
+        <label className="input-area">
+          <span>Search guides</span>
+          <input
+            type="search"
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+            placeholder="Vienna, airport, Salzburg..."
+          />
+        </label>
+        <div className="filterbar">
+          {filterButtons.map((cat) => (
+            <button
+              key={cat}
+              type="button"
+              className={`filter-button${activeCategory === cat ? " active" : ""}`}
+              onClick={() => setActiveCategory(cat)}
+            >
+              {cat}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <p className="muted">
+        {filtered.length} guide{filtered.length === 1 ? "" : "s"}
+      </p>
+
+      <div className="blog-grid">
+        {filtered.map((blog) => (
+          <article key={blog.slug} className="blog-card">
+            <img loading="lazy" src={blog.image} alt={blog.image_alt || blog.title} />
+            <div>
+              <span className="detail-card-kicker">{blog.category}</span>
+              <h3>{blog.title}</h3>
+              <a href={`/${blog.slug}.html/`} className="text-link">
+                Read guide
+              </a>
+            </div>
+          </article>
+        ))}
+      </div>
+
+      {filtered.length === 0 && (
+        <p className="muted">No matching guides. Try another destination.</p>
+      )}
+    </>
+  );
+}

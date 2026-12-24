@@ -1,0 +1,1011 @@
+import crypto from "node:crypto";
+import fs from "node:fs";
+import path from "node:path";
+import { CACHE_DIR, ensureDataDirs } from "./db";
+
+export type VehicleKey =
+  | "sedan_business"
+  | "eqe"
+  | "sedan_first"
+  | "eqs"
+  | "van_business"
+  | "sprinter_vip";
+
+export type BookingTab = "airport" | "intercity" | "hourly";
+export type TripType = "oneway" | "return";
+
+export interface FleetRate {
+  name: string;
+  base: number;
+  perKm: number | null;
+  perHour: number | null;
+  maxPassengers: number;
+  maxLuggage: number;
+}
+
+export const FLEET_RATES: Record<VehicleKey, FleetRate> = {
+  sedan_business: {
+    name: "Business Sedan (E-Class)",
+    base: 0,
+    perKm: 1.9,
+    perHour: 55.0,
+    maxPassengers: 3,
+    maxLuggage: 2,
+  },
+  eqe: {
+    name: "Electric Business Sedan (EQE)",
+    base: 0,
+    perKm: 1.9,
+    perHour: 55.0,
+    maxPassengers: 3,
+    maxLuggage: 2,
+  },
+  sedan_first: {
+    name: "First Class Sedan (S-Class)",
+    base: 0,
+    perKm: 2.7,
+    perHour: 85.0,
+    maxPassengers: 3,
+    maxLuggage: 2,
+  },
+  eqs: {
+    name: "Electric First Class VIP (EQS)",
+    base: 0,
+    perKm: 2.7,
+    perHour: 85.0,
+    maxPassengers: 3,
+    maxLuggage: 2,
+  },
+  van_business: {
+    name: "VIP Executive Van (V-Class)",
+    base: 0,
+    perKm: 2.03,
+    perHour: 65.0,
+    maxPassengers: 7,
+    maxLuggage: 7,
+  },
+  sprinter_vip: {
+    name: "VIP Group Minibus (Sprinter)",
+    base: 0,
+    perKm: null,
+    perHour: null,
+    maxPassengers: 16,
+    maxLuggage: 14,
+  },
+};
+
+export function mapUiVehicleKey(input: string | number | undefined | null): VehicleKey {
+  const s = String(input ?? "").trim().toLowerCase();
+  if (s === "0" || s === "e-class" || s === "sedan_business" || s === "mercedes-benz e-class") return "sedan_business";
+  if (s === "eqe" || s === "mercedes-benz eqe") return "eqe";
+  if (s === "1" || s === "s-class" || s === "sedan_first" || s === "mercedes-benz s-class") return "sedan_first";
+  if (s === "2" || s === "eqs" || s === "mercedes-benz eqs") return "eqs";
+  if (s === "3" || s === "v-class" || s === "van_business" || s === "mercedes-benz v-class") return "van_business";
+  if (s === "sprinter" || s === "sprinter_vip" || s === "mercedes-benz sprinter") return "sprinter_vip";
+  return "sedan_business";
+}
+
+export function canonicalVehicleKey(vehicle: string): VehicleKey {
+  if (vehicle === "eqe") return "sedan_business";
+  if (vehicle === "eqs") return "sedan_first";
+  if (vehicle in FLEET_RATES) return vehicle as VehicleKey;
+  return mapUiVehicleKey(vehicle);
+}
+
+const ROUTE_REVERSE_MAP: Record<string, string> = {
+  innsbruck_vienna: "vienna_innsbruck",
+  innsbruck_to_vienna: "vienna_innsbruck",
+  budapest_vienna: "vienna_budapest",
+  budapest_to_vienna: "vienna_budapest",
+  prague_vienna: "vienna_prague",
+  prague_to_vienna: "vienna_prague",
+  bratislava_vienna: "vienna_bratislava",
+  bratislava_to_vienna: "vienna_bratislava",
+  munich_vienna: "vienna_munich",
+  munich_to_vienna: "vienna_munich",
+  graz_vienna: "vienna_graz",
+  graz_to_vienna: "vienna_graz",
+  mariazell_vienna: "vienna_mariazell",
+  mariazell_to_vienna: "vienna_mariazell",
+  mauthausen_vienna: "vienna_mauthausen",
+  mauthausen_to_vienna: "vienna_mauthausen",
+  sonnentherme_vienna: "vienna_sonnentherme",
+  sonnentherme_to_vienna: "vienna_sonnentherme",
+  salzburg_vienna: "vienna_salzburg",
+  salzburg_to_vienna: "vienna_salzburg",
+  hallstatt_vienna: "vienna_hallstatt",
+  hallstatt_to_vienna: "vienna_hallstatt",
+  linz_vienna: "vienna_linz",
+  linz_to_vienna: "vienna_linz",
+  zell_am_see_vienna: "vienna_zell_am_see",
+  zell_am_see_to_vienna: "vienna_zell_am_see",
+  kitzbuhel_vienna: "vienna_kitzbuhel",
+  kitzbuhel_to_vienna: "vienna_kitzbuhel",
+  semmering_vienna: "vienna_semmering",
+  semmering_to_vienna: "vienna_semmering",
+  wachau_vienna: "vienna_wachau",
+  wachau_to_vienna: "vienna_wachau",
+};
+
+export function normalizeRouteKey(route: string): string {
+  const key = route.trim().toLowerCase();
+  return ROUTE_REVERSE_MAP[key] ?? key;
+}
+
+export const DAY_TOUR_INDEX_TO_ROUTE = [
+  "vienna_hallstatt",
+  "vienna_salzburg",
+  "vienna_wachau",
+  "vienna_bratislava",
+  "vienna_budapest",
+  "vienna_prague",
+  "vienna_sightseeing",
+] as const;
+
+export const ROUTE_KM: Record<string, number> = {
+  vienna_salzburg: 300,
+  vienna_hallstatt: 290,
+  vienna_budapest: 245,
+  vienna_prague: 330,
+  vienna_bratislava: 80,
+  vienna_graz: 200,
+  vienna_innsbruck: 480,
+  vienna_munich: 435,
+  vienna_mariazell: 135,
+  vienna_mauthausen: 165,
+  vienna_sonnentherme: 105,
+  vienna_linz: 185,
+  vienna_zell_am_see: 395,
+  vienna_kitzbuhel: 380,
+  vienna_semmering: 100,
+  vienna_wachau: 90,
+  vienna_sightseeing: 25,
+};
+
+export const CANONICAL_BOOKING_LOCATIONS = [
+  "Vienna International Airport (VIE), Schwechat",
+  "Vienna Airport (VIE)",
+  "Vienna City Center (Innere Stadt / Stephansplatz)",
+  "Vienna City Center",
+  "Vienna",
+  "Hotel Sacher Vienna, Philharmoniker Str. 4",
+  "Hotel Bristol, Kärntner Ring 1, Vienna",
+  "Hotel Imperial, Kärntner Ring 16, Vienna",
+  "The Ritz-Carlton, Schubertring 5-7, Vienna",
+  "Palais Coburg, Coburgbastei 4, Vienna",
+  "Vienna Central Station (Wien Hauptbahnhof)",
+  "Vienna West Station (Westbahnhof)",
+  "Schönbrunn Palace, Schloßstraße 47, Vienna",
+  "Parndorf Designer Outlet, Austria",
+  "Baden bei Wien, Austria",
+  "Bratislava, Slovakia",
+  "Bratislava",
+  "Budapest, Hungary",
+  "Budapest",
+  "Salzburg, Austria",
+  "Salzburg",
+  "Hallstatt, Austria",
+  "Hallstatt",
+  "Prague, Czech Republic",
+  "Prague",
+  "Graz, Austria",
+  "Graz",
+  "Innsbruck, Austria",
+  "Innsbruck",
+  "Linz, Austria",
+  "Linz",
+  "Kitzbühel",
+  "Zell am See & Kaprun",
+  "Semmering & Rax",
+  "Munich, Germany",
+];
+
+export interface GeoPoint {
+  lat: number;
+  lon: number;
+  country: string;
+}
+
+export const KNOWN_LOCATIONS: Record<string, GeoPoint> = {
+  "vienna international airport (vie), schwechat": { lat: 48.1103, lon: 16.5697, country: "at" },
+  "vienna airport (vie)": { lat: 48.1103, lon: 16.5697, country: "at" },
+  "vienna international airport": { lat: 48.1103, lon: 16.5697, country: "at" },
+  "vienna airport": { lat: 48.1103, lon: 16.5697, country: "at" },
+  vie: { lat: 48.1103, lon: 16.5697, country: "at" },
+  "flughafen wien": { lat: 48.1103, lon: 16.5697, country: "at" },
+  "vienna city center (innere stadt / stephansplatz)": { lat: 48.2085, lon: 16.3731, country: "at" },
+  "vienna city centre": { lat: 48.2082, lon: 16.3738, country: "at" },
+  "vienna city center": { lat: 48.2082, lon: 16.3738, country: "at" },
+  vienna: { lat: 48.2082, lon: 16.3738, country: "at" },
+  wien: { lat: 48.2082, lon: 16.3738, country: "at" },
+  "hotel sacher vienna, philharmoniker str. 4": { lat: 48.2038, lon: 16.3695, country: "at" },
+  "hotel bristol, kärntner ring 1, vienna": { lat: 48.2029, lon: 16.3708, country: "at" },
+  "hotel imperial, kärntner ring 16, vienna": { lat: 48.2017, lon: 16.3745, country: "at" },
+  "the ritz-carlton, schubertring 5-7, vienna": { lat: 48.2027, lon: 16.3761, country: "at" },
+  "palais coburg, coburgbastei 4, vienna": { lat: 48.2077, lon: 16.3792, country: "at" },
+  "vienna central station (wien hauptbahnhof)": { lat: 48.1851, lon: 16.3764, country: "at" },
+  "vienna west station (westbahnhof)": { lat: 48.1969, lon: 16.3373, country: "at" },
+  "schönbrunn palace, schloßstraße 47, vienna": { lat: 48.1858, lon: 16.3128, country: "at" },
+  "parndorf designer outlet, austria": { lat: 47.9839, lon: 16.8583, country: "at" },
+  "baden bei wien, austria": { lat: 48.0069, lon: 16.2308, country: "at" },
+  "wien mitte": { lat: 48.2065, lon: 16.3852, country: "at" },
+  "wien hauptbahnhof": { lat: 48.1851, lon: 16.3764, country: "at" },
+  stephansplatz: { lat: 48.2085, lon: 16.3731, country: "at" },
+  "schönbrunn": { lat: 48.1858, lon: 16.3128, country: "at" },
+  schoenbrunn: { lat: 48.1858, lon: 16.3128, country: "at" },
+  "salzburg, austria": { lat: 47.8095, lon: 13.055, country: "at" },
+  salzburg: { lat: 47.8095, lon: 13.055, country: "at" },
+  "hallstatt, austria": { lat: 47.5622, lon: 13.6493, country: "at" },
+  hallstatt: { lat: 47.5622, lon: 13.6493, country: "at" },
+  "graz, austria": { lat: 47.0707, lon: 15.4395, country: "at" },
+  graz: { lat: 47.0707, lon: 15.4395, country: "at" },
+  "linz, austria": { lat: 48.3069, lon: 14.2858, country: "at" },
+  linz: { lat: 48.3069, lon: 14.2858, country: "at" },
+  "innsbruck, austria": { lat: 47.2692, lon: 11.4041, country: "at" },
+  innsbruck: { lat: 47.2692, lon: 11.4041, country: "at" },
+  "kitzbühel": { lat: 47.4492, lon: 12.3919, country: "at" },
+  kitzbuhel: { lat: 47.4492, lon: 12.3919, country: "at" },
+  "zell am see & kaprun": { lat: 47.3235, lon: 12.7969, country: "at" },
+  "zell am see": { lat: 47.3235, lon: 12.7969, country: "at" },
+  "semmering & rax": { lat: 47.6383, lon: 15.83, country: "at" },
+  semmering: { lat: 47.6383, lon: 15.83, country: "at" },
+  klagenfurt: { lat: 46.6247, lon: 14.3053, country: "at" },
+  villach: { lat: 46.6111, lon: 13.8558, country: "at" },
+  baden: { lat: 48.0069, lon: 16.2308, country: "at" },
+  "wiener neustadt": { lat: 47.8132, lon: 16.2443, country: "at" },
+  "st poelten": { lat: 48.2044, lon: 15.6229, country: "at" },
+  "st. pölten": { lat: 48.2044, lon: 15.6229, country: "at" },
+  eisenstadt: { lat: 47.8457, lon: 16.5233, country: "at" },
+  parndorf: { lat: 47.9839, lon: 16.8583, country: "at" },
+  mariazell: { lat: 47.7736, lon: 15.3186, country: "at" },
+  mauthausen: { lat: 48.2411, lon: 14.5161, country: "at" },
+  sonnentherme: { lat: 47.5003, lon: 16.5978, country: "at" },
+  lutzmannsburg: { lat: 47.5003, lon: 16.5978, country: "at" },
+  melk: { lat: 48.2274, lon: 15.3324, country: "at" },
+  wachau: { lat: 48.3962, lon: 15.5204, country: "at" },
+  duernstein: { lat: 48.3962, lon: 15.5204, country: "at" },
+  "dürnstein": { lat: 48.3962, lon: 15.5204, country: "at" },
+  krems: { lat: 48.4092, lon: 15.6142, country: "at" },
+  budapest: { lat: 47.4979, lon: 19.0402, country: "hu" },
+  "budapest, hungary": { lat: 47.4979, lon: 19.0402, country: "hu" },
+  gyor: { lat: 47.6875, lon: 17.6504, country: "hu" },
+  "győr": { lat: 47.6875, lon: 17.6504, country: "hu" },
+  "győr, hungary": { lat: 47.6875, lon: 17.6504, country: "hu" },
+  sopron: { lat: 47.6859, lon: 16.5905, country: "hu" },
+  "sopron, hungary": { lat: 47.6859, lon: 16.5905, country: "hu" },
+  balaton: { lat: 46.9069, lon: 18.0559, country: "hu" },
+  siofok: { lat: 46.9069, lon: 18.0559, country: "hu" },
+  debrecen: { lat: 47.5316, lon: 21.6273, country: "hu" },
+  szeged: { lat: 46.253, lon: 20.1414, country: "hu" },
+  pecs: { lat: 46.0727, lon: 18.2323, country: "hu" },
+  "pécs": { lat: 46.0727, lon: 18.2323, country: "hu" },
+  bratislava: { lat: 48.1486, lon: 17.1077, country: "sk" },
+  "bratislava, slovakia": { lat: 48.1486, lon: 17.1077, country: "sk" },
+  trnava: { lat: 48.3774, lon: 17.5872, country: "sk" },
+  nitra: { lat: 48.3061, lon: 18.0764, country: "sk" },
+  kosice: { lat: 48.7164, lon: 21.2611, country: "sk" },
+  prague: { lat: 50.0755, lon: 14.4378, country: "cz" },
+  "prague, czechia": { lat: 50.0755, lon: 14.4378, country: "cz" },
+  "prague, czech republic": { lat: 50.0755, lon: 14.4378, country: "cz" },
+  brno: { lat: 49.1951, lon: 16.6068, country: "cz" },
+  "cesky krumlov": { lat: 48.8127, lon: 14.3175, country: "cz" },
+  "český krumlov": { lat: 48.8127, lon: 14.3175, country: "cz" },
+  ostrava: { lat: 49.8209, lon: 18.2625, country: "cz" },
+  plzen: { lat: 49.7384, lon: 13.3736, country: "cz" },
+  pilsen: { lat: 49.7384, lon: 13.3736, country: "cz" },
+  "munich, germany": { lat: 48.1351, lon: 11.582, country: "de" },
+  munich: { lat: 48.1351, lon: 11.582, country: "de" },
+  "münchen": { lat: 48.1351, lon: 11.582, country: "de" },
+  passau: { lat: 48.5667, lon: 13.4319, country: "de" },
+  nuremberg: { lat: 49.4521, lon: 11.0767, country: "de" },
+  "nürnberg": { lat: 49.4521, lon: 11.0767, country: "de" },
+  frankfurt: { lat: 50.1109, lon: 8.6821, country: "de" },
+  berlin: { lat: 52.52, lon: 13.405, country: "de" },
+  ljubljana: { lat: 46.0569, lon: 14.5058, country: "si" },
+  maribor: { lat: 46.5547, lon: 15.6459, country: "si" },
+  bled: { lat: 46.3683, lon: 14.1146, country: "si" },
+  venice: { lat: 45.4408, lon: 12.3155, country: "it" },
+  venezia: { lat: 45.4408, lon: 12.3155, country: "it" },
+  trieste: { lat: 45.6495, lon: 13.7768, country: "it" },
+  udine: { lat: 46.0711, lon: 13.2346, country: "it" },
+  bolzano: { lat: 46.4983, lon: 11.3548, country: "it" },
+  bozen: { lat: 46.4983, lon: 11.3548, country: "it" },
+};
+
+const KNOWN_PAIR_FALLBACK_KM: Record<string, { km: number; minutes: number }> = {
+  salzburg: { km: 300, minutes: 185 },
+  hallstatt: { km: 290, minutes: 200 },
+  budapest: { km: 245, minutes: 155 },
+  prague: { km: 330, minutes: 215 },
+  bratislava: { km: 80, minutes: 55 },
+  graz: { km: 200, minutes: 135 },
+  linz: { km: 185, minutes: 120 },
+  innsbruck: { km: 480, minutes: 300 },
+  "kitzbühel": { km: 380, minutes: 255 },
+  kitzbuhel: { km: 380, minutes: 255 },
+  "zell am see": { km: 395, minutes: 255 },
+  semmering: { km: 100, minutes: 75 },
+  munich: { km: 435, minutes: 270 },
+};
+
+export const VIE_KM = 22;
+
+export const AIRPORT_FIXED_PRICES: Record<string, Record<string, number | null>> = {
+  sedan_business: {
+    city_to_airport: 60.0,
+    airport_to_city: 65.0,
+    city_point_to_point: 55.0,
+    airport_zone_1: 65.0,
+    airport_to_baden: 80.0,
+    airport_to_wiener_neustadt: 95.0,
+    airport_to_st_poelten_eisenstadt: 125.0,
+    airport_to_parndorf: 95.0,
+  },
+  van_business: {
+    city_to_airport: 74.0,
+    airport_to_city: 79.0,
+    city_point_to_point: 60.0,
+    airport_zone_1: 79.0,
+    airport_to_baden: 84.0,
+    airport_to_wiener_neustadt: 99.0,
+    airport_to_st_poelten_eisenstadt: 160.0,
+    airport_to_parndorf: 99.0,
+  },
+  sprinter_vip: {
+    city_to_airport: null,
+    airport_to_city: null,
+    city_point_to_point: null,
+    airport_zone_1: null,
+    airport_to_baden: null,
+    airport_to_wiener_neustadt: null,
+    airport_to_st_poelten_eisenstadt: null,
+    airport_to_parndorf: null,
+  },
+  sedan_first: {
+    city_to_airport: 90.0,
+    airport_to_city: 95.0,
+    city_point_to_point: 75.0,
+    airport_zone_1: 95.0,
+    airport_to_baden: 110.0,
+    airport_to_wiener_neustadt: 125.0,
+    airport_to_st_poelten_eisenstadt: 199.0,
+    airport_to_parndorf: 125.0,
+  },
+};
+
+export const PER_KM_RATES: Record<string, number | null> = {
+  sedan_business: 1.9,
+  van_business: 2.03,
+  sedan_first: 2.7,
+  sprinter_vip: null,
+};
+
+export const DAY_TRIP_PRICES: Record<string, Record<string, number | null>> = {
+  vienna_hallstatt: { sedan_business: 595.0, van_business: 637.0, sedan_first: 803.0, sprinter_vip: null },
+  vienna_salzburg: { sedan_business: 595.0, van_business: 637.0, sedan_first: 803.0, sprinter_vip: null },
+  vienna_wachau: { sedan_business: 416.0, van_business: 445.0, sedan_first: 562.0, sprinter_vip: null },
+  vienna_bratislava: { sedan_business: 208.0, van_business: 223.0, sedan_first: 281.0, sprinter_vip: null },
+  vienna_budapest: { sedan_business: 495.0, van_business: 530.0, sedan_first: 668.0, sprinter_vip: null },
+  vienna_prague: { sedan_business: 513.0, van_business: 549.0, sedan_first: 693.0, sprinter_vip: null },
+  vienna_sightseeing: { sedan_business: 208.0, van_business: 223.0, sedan_first: 281.0, sprinter_vip: null },
+};
+
+export const HOURLY_PACKAGES: Record<string, Record<number, number>> = {
+  sedan_business: { 2: 110, 3: 165, 4: 220, 5: 275, 6: 330, 8: 440, 10: 550, 12: 660 },
+  van_business: { 2: 130, 3: 195, 4: 260, 5: 325, 6: 390, 8: 520, 10: 650, 12: 780 },
+  sedan_first: { 2: 170, 3: 255, 4: 340, 5: 425, 6: 510, 8: 680, 10: 850, 12: 1020 },
+};
+
+export const CHILD_SEAT_PRICE = 10.0;
+export const HUNGARY_SURCHARGE = 80.0;
+export const INTERNATIONAL_SURCHARGE = 15.0;
+
+export const VIE_AIRPORT_LAT = 48.1103;
+export const VIE_AIRPORT_LON = 16.5697;
+
+export interface SurchargeInfo {
+  type: "hungary" | "international";
+  amount: number;
+  name: string;
+  details: string;
+  included: boolean;
+}
+
+export interface AirportQuoteResult {
+  local: boolean;
+  direction: string;
+  km: number;
+  minutes: number;
+  pickup: string;
+  dropoff: string;
+  surcharge: SurchargeInfo | null;
+}
+
+export interface FareBreakdown {
+  vehicle: string;
+  basePrice: number;
+  extraTimeTotal: number;
+  surcharge: SurchargeInfo | null;
+  extraSurcharge: number;
+  childSeatPrice: number;
+  childSeatCount: number;
+  childSeatTotal: number;
+  promoCode: string;
+  promoDiscount: number;
+  totalPrice: number;
+}
+
+export function normalizedBookingLocation(location: string): string {
+  return location.trim().replace(/\s+/g, " ").toLowerCase();
+}
+
+export function canonicalBookingLocation(location: string): string | null {
+  const norm = normalizedBookingLocation(location);
+  for (const canonical of CANONICAL_BOOKING_LOCATIONS) {
+    if (normalizedBookingLocation(canonical) === norm) {
+      return canonical;
+    }
+  }
+  return null;
+}
+
+export function isAirportText(s: string): boolean {
+  return /airport|flughafen|\bvie\b/i.test(s);
+}
+
+export function isViennaCityText(address: string): boolean {
+  return /\b(1[0-2]\d{2}|vienna|wien|stephansplatz|sch[oö]nbrunn|belvedere|prater|wien\s*mitte|karlsplatz|innere\s*stadt|leopoldstadt|landstra[sß]e|wieden|margareten|mariahilf|neubau|josefstadt|alsergrund|favoriten|simmering|meidling|hietzing|penzing|rudolfsheim|ottakring|hernals|w[aä]hring|d[oö]bling|brigittenau|floridsdorf|donaustadt|liesing)\b/iu.test(
+    address
+  );
+}
+
+export function isSupportedDayTripRoute(pickup: string, route: string): boolean {
+  const canon = canonicalBookingLocation(pickup);
+  const normRoute = normalizeRouteKey(route);
+  return (
+    canon !== null &&
+    !isAirportText(canon) &&
+    isViennaCityText(canon) &&
+    Object.prototype.hasOwnProperty.call(DAY_TRIP_PRICES, normRoute)
+  );
+}
+
+export function detectCrossBorderSurcharge(
+  pickup: string,
+  dropoff: string,
+  route = ""
+): SurchargeInfo | null {
+  const text = `${pickup} ${dropoff} ${route}`.trim().toLowerCase();
+
+  if (
+    route.includes("budapest") ||
+    route.includes("hungary") ||
+    /\b(budapest|hungary|ungarn|magyarorsz|gyor|győr|sopron|balaton|debrecen|szeged|pecs|pécs)\b/iu.test(text)
+  ) {
+    return {
+      type: "hungary",
+      amount: HUNGARY_SURCHARGE,
+      name: "Hungary Cross-Border Surcharge",
+      details: "Covers Hungarian national electronic highway toll (Matrica), border compliance & vignette",
+      included: false,
+    };
+  }
+
+  if (
+    route.includes("prague") ||
+    route.includes("bratislava") ||
+    route.includes("czech") ||
+    route.includes("slovakia") ||
+    route.includes("germany") ||
+    route.includes("munich") ||
+    route.includes("switzerland") ||
+    route.includes("croatia") ||
+    /\b(bratislava|slovakia|slowakei|slovensko|trnava|nitra|kosice)\b/iu.test(text) ||
+    /\b(prague|prag|praha|czech|tschech|cesk|česk|brno|ostrava|krumlov|plzen)\b/iu.test(text) ||
+    /\b(germany|deutschland|munich|münchen|passau|nuremberg|nürnberg|frankfurt|berlin)\b/iu.test(text) ||
+    /\b(switzerland|schweiz|suisse|zurich|zürich|geneva|basel)\b/iu.test(text) ||
+    /\b(slovenia|slowenien|slovenija|ljubljana|maribor|bled)\b/iu.test(text) ||
+    /\b(croatia|kroatien|hrvatska|zagreb|split|dubrovnik|rijeka|pula|zadar)\b/iu.test(text) ||
+    /\b(italy|italien|italia|venice|venezia|trieste|udine|bolzano|bozen|milan|milano)\b/iu.test(text)
+  ) {
+    let country = "Central Europe";
+    if (/(bratislava|slovakia|slowakei|slovensko)/i.test(text)) country = "Slovakia";
+    else if (/(prague|prag|praha|czech|tschech|cesk|česk|brno|krumlov)/i.test(text)) country = "Czechia";
+    else if (/(germany|deutschland|munich|münchen)/i.test(text)) country = "Germany";
+    else if (/(switzerland|schweiz|zurich|zürich)/i.test(text)) country = "Switzerland";
+    else if (/(slovenia|slowenien|ljubljana)/i.test(text)) country = "Slovenia";
+    else if (/(croatia|kroatien|zagreb)/i.test(text)) country = "Croatia";
+    else if (/(italy|italien|venice|venezia)/i.test(text)) country = "Italy";
+
+    return {
+      type: "international",
+      amount: INTERNATIONAL_SURCHARGE,
+      name: "Central Europe Cross-Border Fee",
+      details: `Applies to ${country} border crossing (highway vignettes included)`,
+      included: false,
+    };
+  }
+
+  return null;
+}
+
+export function getRouteSurchargeInfo(
+  tab: BookingTab,
+  route: string,
+  airportQuoteData: AirportQuoteResult | null = null
+): SurchargeInfo | null {
+  if (tab === "intercity") {
+    const r = normalizeRouteKey(route);
+    if (r === "vienna_budapest") {
+      return {
+        type: "hungary",
+        amount: HUNGARY_SURCHARGE,
+        name: "Hungary Cross-Border Fee",
+        details: "Mandatory highway vignette, border transit permit & Hungarian road taxes",
+        included: false,
+      };
+    }
+    if (r === "vienna_prague" || r === "vienna_bratislava") {
+      const country = r === "vienna_prague" ? "Czechia" : "Slovakia";
+      const vignette = r === "vienna_prague" ? "Czech highway vignette" : "Slovak highway vignette";
+      return {
+        type: "international",
+        amount: INTERNATIONAL_SURCHARGE,
+        name: "Central Europe Cross-Border Fee",
+        details: `Applies to ${country} border crossing (${vignette} included)`,
+        included: false,
+      };
+    }
+    return detectCrossBorderSurcharge("", "", r);
+  }
+  if (tab === "airport" && airportQuoteData) {
+    if (airportQuoteData.surcharge) return airportQuoteData.surcharge;
+    return detectCrossBorderSurcharge(airportQuoteData.pickup, airportQuoteData.dropoff);
+  }
+  return null;
+}
+
+function haversineKm(lat1: number, lon1: number, lat2: number, lon2: number): number {
+  const R = 6371;
+  const toRad = (deg: number) => (deg * Math.PI) / 180;
+  const dLat = toRad(lat2 - lat1);
+  const dLon = toRad(lon2 - lon1);
+  const a =
+    Math.sin(dLat / 2) ** 2 +
+    Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLon / 2) ** 2;
+  return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+}
+
+async function pricingCache<T>(key: string, compute: () => Promise<T | null>): Promise<T | null> {
+  ensureDataDirs();
+  const hash = crypto.createHash("md5").update(key).digest("hex");
+  const filePath = path.join(CACHE_DIR, `${hash}.json`);
+  try {
+    if (fs.existsSync(filePath)) {
+      const stat = fs.statSync(filePath);
+      if (stat.mtimeMs > Date.now() - 7 * 86400 * 1000) {
+        return JSON.parse(fs.readFileSync(filePath, "utf8")) as T;
+      }
+    }
+  } catch {
+    // ignore stale cache read error
+  }
+  const value = await compute();
+  if (value !== null) {
+    try {
+      fs.writeFileSync(filePath, JSON.stringify(value), "utf8");
+    } catch {
+      // ignore cache write error
+    }
+  }
+  return value;
+}
+
+async function fetchJsonWithTimeout(url: string): Promise<unknown | null> {
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), 7000);
+  try {
+    const res = await fetch(url, {
+      signal: ctrl.signal,
+      headers: {
+        "User-Agent": "TourlyTransfer/1.0 (booking@tourlytransfer.com)",
+        "Accept-Language": "en,de",
+      },
+    });
+    if (!res.ok) return null;
+    return await res.json();
+  } catch {
+    return null;
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+export async function geocodeNominatim(query: string): Promise<GeoPoint | null> {
+  const key = normalizedBookingLocation(query);
+  if (KNOWN_LOCATIONS[key]) {
+    return KNOWN_LOCATIONS[key];
+  }
+  return pricingCache<GeoPoint>(`geo:${key}`, async () => {
+    let q = query.trim();
+    const parts = q.split(",").map((p) => p.trim());
+    if (parts.length > 1 && !/\d/u.test(parts[0]) && /\d/u.test(parts[1])) {
+      q = parts.slice(1).join(", ");
+    }
+    if (
+      !/austria|österreich|vienna|wien|salzburg|budapest|prague|prag|bratislava|graz|linz|germany|deutschland|hungary|czech|italy|italien|italia|switzerland|schweiz|croatia|hrvatska|slovenia|slovenija/iu.test(
+        q
+      )
+    ) {
+      q += ", Austria";
+    }
+    const url =
+      "https://nominatim.openstreetmap.org/search?" +
+      new URLSearchParams({
+        q,
+        format: "json",
+        limit: "1",
+        countrycodes: "at,de,hu,cz,sk,it,si,ch,hr",
+        addressdetails: "1",
+      }).toString();
+
+    const results = (await fetchJsonWithTimeout(url)) as Array<{
+      lat?: string;
+      lon?: string;
+      address?: { country_code?: string };
+    }> | null;
+    if (results && results[0]?.lat && results[0]?.lon) {
+      const country = (results[0].address?.country_code || "at").toLowerCase();
+      return {
+        lat: Number(results[0].lat),
+        lon: Number(results[0].lon),
+        country,
+      };
+    }
+    return null;
+  });
+}
+
+export async function roadRoute(
+  from: GeoPoint,
+  to: GeoPoint,
+  pickupText = "",
+  dropoffText = ""
+): Promise<{ km: number; minutes: number } | null> {
+  const coords = `${from.lon.toFixed(5)},${from.lat.toFixed(5)};${to.lon.toFixed(5)},${to.lat.toFixed(5)}`;
+  const cached = await pricingCache<{ km: number; minutes: number }>(`route:${coords}`, async () => {
+    const data = (await fetchJsonWithTimeout(
+      `https://router.project-osrm.org/route/v1/driving/${coords}?overview=false`
+    )) as { routes?: Array<{ distance?: number; duration?: number }> } | null;
+    const r = data?.routes?.[0];
+    if (!r || typeof r.distance !== "number" || typeof r.duration !== "number" || r.distance <= 0) {
+      return null;
+    }
+    return {
+      km: Math.max(1, Math.round(r.distance / 1000)),
+      minutes: Math.max(1, Math.round(r.duration / 60)),
+    };
+  });
+  if (cached) return cached;
+
+  // Known catalog route fallback when external OSRM router is unreachable
+  const puKnown = Boolean(KNOWN_LOCATIONS[normalizedBookingLocation(pickupText)]);
+  const drKnown = Boolean(KNOWN_LOCATIONS[normalizedBookingLocation(dropoffText)]);
+  if (puKnown && drKnown) {
+    const combined = `${pickupText} ${dropoffText}`.toLowerCase();
+    for (const [needle, info] of Object.entries(KNOWN_PAIR_FALLBACK_KM)) {
+      if (combined.includes(needle)) return info;
+    }
+    const straight = haversineKm(from.lat, from.lon, to.lat, to.lon);
+    return {
+      km: Math.max(5, Math.round(straight * 1.25)),
+      minutes: Math.max(15, Math.round(straight * 1.15)),
+    };
+  }
+  return null;
+}
+
+function airportFixedRoute(address: string): string | null {
+  const rules: Array<[string, string]> = [
+    ["baden", "airport_to_baden"],
+    ["wiener neustadt", "airport_to_wiener_neustadt"],
+    ["st polten", "airport_to_st_poelten_eisenstadt"],
+    ["st. polten", "airport_to_st_poelten_eisenstadt"],
+    ["sankt polten", "airport_to_st_poelten_eisenstadt"],
+    ["eisenstadt", "airport_to_st_poelten_eisenstadt"],
+    ["parndorf", "airport_to_parndorf"],
+  ];
+  const norm = address
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase();
+  for (const [needle, route] of rules) {
+    if (norm.includes(needle)) return route;
+  }
+  return null;
+}
+
+function airportDistanceZoneDirection(km: number): string | null {
+  if (km <= 20) return "airport_zone_1";
+  if (km <= 35) return "airport_to_baden";
+  if (km <= 50) return "airport_to_wiener_neustadt";
+  if (km <= 65) return "airport_to_st_poelten_eisenstadt";
+  return null;
+}
+
+function surchargeForCountryCode(country: string): SurchargeInfo | null {
+  if (country === "hu") {
+    return {
+      type: "hungary",
+      amount: HUNGARY_SURCHARGE,
+      name: "Hungary Cross-Border Fee",
+      details: "Mandatory highway vignette, border transit permit & Hungarian road taxes",
+      included: false,
+    };
+  }
+  const names: Record<string, string> = {
+    cz: "Czechia",
+    sk: "Slovakia",
+    de: "Germany",
+    si: "Slovenia",
+    it: "Italy",
+    ch: "Switzerland",
+    hr: "Croatia",
+  };
+  if (country in names) {
+    return {
+      type: "international",
+      amount: INTERNATIONAL_SURCHARGE,
+      name: "Central Europe Cross-Border Fee",
+      details: `Applies to ${names[country]} border crossing (highway vignettes included)`,
+      included: false,
+    };
+  }
+  return null;
+}
+
+export async function airportQuote(pickup: string, dropoff: string): Promise<AirportQuoteResult | null> {
+  const airport: GeoPoint = { lat: VIE_AIRPORT_LAT, lon: VIE_AIRPORT_LON, country: "at" };
+  const pickupIsAirport = isAirportText(pickup);
+  const dropoffIsAirport = isAirportText(dropoff);
+  let crossSurcharge = detectCrossBorderSurcharge(pickup, dropoff);
+
+  if (pickupIsAirport !== dropoffIsAirport) {
+    const direction = pickupIsAirport ? "airport_to_city" : "city_to_airport";
+    const cityAddress = pickupIsAirport ? dropoff : pickup;
+    const namedRoute = canonicalBookingLocation(cityAddress) !== null ? airportFixedRoute(cityAddress) : null;
+    if (namedRoute !== null) {
+      return {
+        local: true,
+        direction: namedRoute,
+        km: VIE_KM,
+        minutes: 30,
+        pickup,
+        dropoff,
+        surcharge: null,
+      };
+    }
+
+    const point = await geocodeNominatim(cityAddress);
+    if (!point) return null;
+
+    const country = (point.country || "at").toLowerCase();
+    if (!crossSurcharge && country && country !== "at") {
+      crossSurcharge = surchargeForCountryCode(country);
+    }
+
+    const cityCenter = { lat: 48.2082, lon: 16.3738 };
+    if (
+      country === "at" &&
+      !crossSurcharge &&
+      haversineKm(cityCenter.lat, cityCenter.lon, point.lat, point.lon) <= 13
+    ) {
+      return {
+        local: true,
+        direction,
+        km: VIE_KM,
+        minutes: 25,
+        pickup,
+        dropoff,
+        surcharge: null,
+      };
+    }
+
+    const route = pickupIsAirport
+      ? await roadRoute(airport, point, pickup, dropoff)
+      : await roadRoute(point, airport, pickup, dropoff);
+    if (!route) return null;
+
+    if (country === "at" && !crossSurcharge) {
+      const zoneDir = airportDistanceZoneDirection(route.km);
+      if (zoneDir !== null) {
+        return {
+          local: true,
+          direction: zoneDir,
+          km: route.km,
+          minutes: route.minutes,
+          pickup,
+          dropoff,
+          surcharge: null,
+        };
+      }
+    }
+
+    return {
+      local: false,
+      direction,
+      pickup,
+      dropoff,
+      surcharge: crossSurcharge,
+      km: route.km,
+      minutes: route.minutes,
+    };
+  }
+
+  const from = await geocodeNominatim(pickup);
+  const to = await geocodeNominatim(dropoff);
+  if (!from || !to) return null;
+
+  const route = await roadRoute(from, to, pickup, dropoff);
+  if (!route) return null;
+
+  if (!crossSurcharge) {
+    const codes = [from.country.toLowerCase(), to.country.toLowerCase()].filter(Boolean);
+    if (codes.includes("hu")) {
+      crossSurcharge = surchargeForCountryCode("hu");
+    } else {
+      for (const cc of codes) {
+        const sc = surchargeForCountryCode(cc);
+        if (sc) {
+          crossSurcharge = sc;
+          break;
+        }
+      }
+    }
+  }
+
+  const cityCenter = { lat: 48.2082, lon: 16.3738 };
+  if (
+    !crossSurcharge &&
+    from.country.toLowerCase() === "at" &&
+    to.country.toLowerCase() === "at" &&
+    haversineKm(cityCenter.lat, cityCenter.lon, from.lat, from.lon) <= 13 &&
+    haversineKm(cityCenter.lat, cityCenter.lon, to.lat, to.lon) <= 13 &&
+    route.km <= 25
+  ) {
+    return {
+      local: true,
+      direction: "city_point_to_point",
+      pickup,
+      dropoff,
+      surcharge: null,
+      km: route.km,
+      minutes: route.minutes,
+    };
+  }
+
+  return {
+    local: false,
+    direction: "",
+    pickup,
+    dropoff,
+    surcharge: crossSurcharge,
+    km: route.km,
+    minutes: route.minutes,
+  };
+}
+
+export function bookingFareBreakdown(
+  tab: BookingTab,
+  vehicle: VehicleKey,
+  route: string,
+  hours: number,
+  quoteData: Partial<AirportQuoteResult> | null,
+  babySeat = false,
+  promoCode = "",
+  childSeatCount = 1,
+  tripType: TripType = "oneway",
+  extraMinutes = 0
+): FareBreakdown | null {
+  const canonVehicle = canonicalVehicleKey(vehicle);
+  let surcharge: SurchargeInfo | null = null;
+  let basePrice = 0;
+
+  if (tab === "hourly") {
+    const rate = FLEET_RATES[canonVehicle]?.perHour;
+    if (!HOURLY_PACKAGES[canonVehicle] || rate === null || rate === undefined) {
+      return null;
+    }
+    if (hours < 2 || hours > 12) {
+      throw new Error("Hourly bookings must be between 2 and 12 hours.");
+    }
+    basePrice = hours * rate;
+    surcharge = null;
+  } else if (tab === "intercity") {
+    const normRoute = normalizeRouteKey(route);
+    if (Object.prototype.hasOwnProperty.call(DAY_TRIP_PRICES, normRoute)) {
+      const dayTripFare = DAY_TRIP_PRICES[normRoute]?.[canonVehicle] ?? null;
+      if (dayTripFare === null) return null;
+      basePrice = dayTripFare;
+      surcharge = getRouteSurchargeInfo("intercity", normRoute);
+      if (surcharge) surcharge = { ...surcharge, included: false };
+    } else {
+      const kmRate = PER_KM_RATES[canonVehicle];
+      const kmDist = ROUTE_KM[normRoute];
+      if (kmRate === null || kmRate === undefined || !kmDist) return null;
+      const oneWayPrice = Math.round(kmDist * kmRate * 100) / 100;
+      basePrice = tripType === "return" ? Math.round(oneWayPrice * 2 * 100) / 100 : oneWayPrice;
+      surcharge = detectCrossBorderSurcharge("", "", normRoute);
+      if (surcharge) surcharge = { ...surcharge, included: false };
+    }
+  } else if (quoteData?.local) {
+    const dir = quoteData.direction || "";
+    const fixed = AIRPORT_FIXED_PRICES[canonVehicle]?.[dir] ?? null;
+    if (fixed === null) return null;
+    if (tripType === "return") {
+      const returnDir =
+        dir === "airport_to_city"
+          ? "city_to_airport"
+          : dir === "city_to_airport"
+            ? "airport_to_city"
+            : dir;
+      const inbound = AIRPORT_FIXED_PRICES[canonVehicle]?.[returnDir] ?? fixed;
+      basePrice = fixed + (inbound ?? fixed);
+    } else {
+      basePrice = fixed;
+    }
+    surcharge = getRouteSurchargeInfo("airport", "", quoteData as AirportQuoteResult);
+    if (surcharge) surcharge = { ...surcharge, included: false };
+  } else {
+    const kmRate = PER_KM_RATES[canonVehicle];
+    if (!quoteData || kmRate === null || kmRate === undefined) return null;
+    const kmPrice = (quoteData.km || 0) * kmRate;
+    const oneWayPrice =
+      kmPrice > 0
+        ? Math.round(kmPrice * 100) / 100
+        : (AIRPORT_FIXED_PRICES[canonVehicle]?.airport_to_city ?? 65.0);
+    basePrice = tripType === "return" ? Math.round(oneWayPrice * 2 * 100) / 100 : oneWayPrice;
+    surcharge =
+      quoteData.surcharge ??
+      detectCrossBorderSurcharge(quoteData.pickup ?? "", quoteData.dropoff ?? "");
+    if (surcharge) surcharge = { ...surcharge, included: false };
+  }
+
+  const extraMins = Math.max(0, Math.min(240, extraMinutes));
+  const perHour = FLEET_RATES[canonVehicle]?.perHour ?? 0;
+  const extraTimeTotal =
+    extraMins > 0 && perHour > 0 ? Math.round((extraMins / 60) * perHour * 100) / 100 : 0;
+
+  basePrice = Math.round(basePrice * 100) / 100;
+  const extraSurcharge = surcharge && !surcharge.included ? surcharge.amount : 0;
+  const normalizedSeatCount = Math.max(1, Math.min(16, childSeatCount));
+  const childSeatTotal = babySeat ? Math.round(CHILD_SEAT_PRICE * normalizedSeatCount * 100) / 100 : 0;
+
+  const vehiclePlusExtra = Math.round((basePrice + extraTimeTotal) * 100) / 100;
+  const subtotal = Math.round((vehiclePlusExtra + extraSurcharge + childSeatTotal) * 100) / 100;
+
+  let promoDiscount = 0;
+  const normalizedPromo = promoCode.trim().toLowerCase();
+  if (normalizedPromo !== "") {
+    if (normalizedPromo !== "welcome10") {
+      throw new Error("Invalid promotional code.");
+    }
+    promoDiscount = Math.round(vehiclePlusExtra * 0.1 * 100) / 100;
+  }
+
+  const totalPrice = Math.round(Math.max(35.0, subtotal - promoDiscount) * 100) / 100;
+
+  return {
+    vehicle,
+    basePrice,
+    extraTimeTotal,
+    surcharge,
+    extraSurcharge,
+    childSeatPrice: CHILD_SEAT_PRICE,
+    childSeatCount: babySeat ? normalizedSeatCount : 0,
+    childSeatTotal,
+    promoCode: normalizedPromo,
+    promoDiscount,
+    totalPrice,
+  };
+}

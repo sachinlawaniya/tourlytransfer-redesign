@@ -1,23 +1,149 @@
 import type { Metadata } from "next";
+import type { CSSProperties } from "react";
 import { notFound } from "next/navigation";
 import { TourPage } from "@/components/tour-page";
-import { pageForSlug, routes } from "@/content/routes";
+import { Markup } from "@/components/markup";
+import { LegacyInteractions } from "@/components/legacy-interactions";
+import { pageForSlug, routes, trees } from "@/content/routes";
+import { getPublishedPublicBlog, parseValidJsonLd } from "@/lib/public-blogs";
+import "@/components/blog-article.css";
 
 type Props = { params: Promise<{ slug: string[] }> };
 
-export const dynamicParams = false;
+export const dynamicParams = true;
+
+function isBlogArticleSlug(slug: string[]): boolean {
+  return slug.length === 1 && /^blog-[a-z0-9-]+(?:\.html)?$/i.test(slug[0]);
+}
 
 export function generateStaticParams() {
-  return Object.keys(routes).filter(path => path !== "/").map(path => ({
-    slug: path.split("/").filter(Boolean)
-  }));
+  return Object.keys(routes)
+    .filter((p) => p !== "/" && p !== "/blog/" && p !== "/reviews/" && !p.startsWith("/blog-"))
+    .map((p) => ({
+      slug: p.split("/").filter(Boolean),
+    }));
 }
+
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const page = pageForSlug((await params).slug);
+  const { slug } = await params;
+  if (isBlogArticleSlug(slug)) {
+    const { post, dbOnline } = await getPublishedPublicBlog(slug[0]);
+    if (post) {
+      return {
+        title: post.meta_title || `${post.title} | TourlyTransfer`,
+        description: post.meta_desc || post.title,
+      };
+    }
+    if (dbOnline) return {};
+  }
+  const page = pageForSlug(slug);
   return page ? { title: page.title, description: page.description } : {};
 }
+
 export default async function SiteRoute({ params }: Props) {
-  const page = pageForSlug((await params).slug);
+  const { slug } = await params;
+
+  if (isBlogArticleSlug(slug)) {
+    const { post, dbOnline } = await getPublishedPublicBlog(slug[0]);
+    if (post) {
+      const schemaJson = parseValidJsonLd(post.schema_json);
+      return (
+        <>
+          {schemaJson && (
+            <script
+              type="application/ld+json"
+              dangerouslySetInnerHTML={{ __html: schemaJson }}
+            />
+          )}
+          <Markup tree={trees["35d7cdf31b1976ee0cd7"]} />
+          <Markup tree={trees["38aeb547d855d427204c"]} />
+          <main className="inner-main">
+            <section
+              className="page-hero compact"
+              style={{ "--page-image": `url(${post.image})` } as CSSProperties}
+            >
+              <div className="wrap page-hero-content">
+                <div className="breadcrumbs">
+                  <a href="/">Home</a>
+                  <span>/</span>
+                  <a href="/blog/">Blog</a>
+                  <span>/</span>
+                  <span>{post.title}</span>
+                </div>
+                <p className="eyebrow hero-eyebrow">
+                  <span></span>
+                  {post.category.toUpperCase()}
+                </p>
+                <h1>{post.title}</h1>
+                {post.meta_desc && <p>{post.meta_desc}</p>}
+                <div className="page-hero-actions">
+                  <a className="btn gold" href="/booking/">
+                    Book your chauffeur
+                  </a>
+                  <a className="btn outline-white" href="/blog/">
+                    All travel guides
+                  </a>
+                </div>
+              </div>
+            </section>
+
+            <section className="section inner-section ">
+              <div className="wrap">
+                <div className="article-preview blog-article-body">
+                  <div className="blog-article-meta">
+                    <span>By {post.author}</span>
+                    {post.date && <span>Published {post.date}</span>}
+                    <span>{post.read_time}</span>
+                    <span>{post.category}</span>
+                  </div>
+                  <figure className="blog-featured-media">
+                    <img src={post.image} alt={post.image_alt || post.title} />
+                  </figure>
+                  {post.content ? (
+                    <div dangerouslySetInnerHTML={{ __html: post.content }} />
+                  ) : (
+                    <p>Full guide details are being updated. Contact our concierge for route advice.</p>
+                  )}
+                </div>
+
+                <div className="page-section-head">
+                  <h2>Continue exploring</h2>
+                </div>
+                <div className="detail-card-grid">
+                  <a className="detail-card" href="/airport-transfer/">
+                    <span className="detail-card-kicker">Airport</span>
+                    <h3>Airport transfers</h3>
+                    <p>Vienna International Airport.</p>
+                    <span className="text-link">View details</span>
+                  </a>
+                  <a className="detail-card" href="/austria-private-transfers/">
+                    <span className="detail-card-kicker">Transfers</span>
+                    <h3>City transfers</h3>
+                    <p>Private journeys across Central Europe.</p>
+                    <span className="text-link">View details</span>
+                  </a>
+                  <a className="detail-card" href="/blog/">
+                    <span className="detail-card-kicker">Journal</span>
+                    <h3>All travel guides</h3>
+                    <p>Return to the travel journal.</p>
+                    <span className="text-link">View details</span>
+                  </a>
+                </div>
+              </div>
+            </section>
+          </main>
+          <Markup tree={trees["1642ad044cef9d114ceb"]} />
+          <LegacyInteractions scripts={["site.js"]} />
+        </>
+      );
+    }
+
+    if (dbOnline) {
+      notFound();
+    }
+  }
+
+  const page = pageForSlug(slug);
   if (!page) notFound();
   return <TourPage page={page} />;
 }

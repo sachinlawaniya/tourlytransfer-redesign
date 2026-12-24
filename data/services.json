@@ -1,0 +1,36 @@
+[
+    {
+        "id": "airport-transfer",
+        "name": "Vienna Airport Chauffeur Transfer (VIE)",
+        "slug": "airport-transfer.html",
+        "category": "AIRPORT",
+        "base_price": "€65.00",
+        "pricing_type": "Fixed Price All-Inclusive",
+        "summary": "Direct VIP airport transfers between Vienna International Airport (Schwechat) and any hotel or residence with flight tracking and 60 minutes free wait time.",
+        "inclusions": [
+            "Meet & Greet with Nameboard",
+            "Live Flight Tracking",
+            "60 Min Free Waiting Time",
+            "Bottled Mineral Water",
+            "Child Seats Upon Request"
+        ],
+        "status": "PUBLISHED"
+    },
+    {
+        "id": "intercity-transfers",
+        "name": "Central Europe Intercity Transfers",
+        "slug": "austria-private-transfers.html",
+        "category": "INTERCITY",
+        "base_price": "€120.00",
+        "pricing_type": "Fixed Intercity Rate",
+        "summary": "Cross-border and domestic private transfers between Vienna, Budapest (€450), Prague (€590), Salzburg (€595), Innsbruck (€650), Graz (€370), Munich (€650), Bratislava (€120), Linz (€390), Zell am See (€600), and Semmering (€200) in premium Mercedes-Benz vehicles.",
+        "inclusions": [
+            "Door-to-Door Private Chauffeur",
+            "Highway Vignettes & Tolls Included",
+            "Free Sightseeing Rest Stops",
+            "Refreshments & Wi-Fi",
+            "Flexible Departure Time"
+        ],
+        "status": "PUBLISHED"
+    }
+]

@@ -1,8 +1,12 @@
 /node_modules
 /.next
+/.next-verify
 /out
 /coverage
 *.tsbuildinfo
 .env*
 !.env.example
+/data/logs
+/data/cache
+/data/backups
 .DS_Store

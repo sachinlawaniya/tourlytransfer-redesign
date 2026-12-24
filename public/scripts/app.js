@@ -1,11 +1,15 @@
 'use strict';
 const data=window.TOUR_DATA, $=id=>document.getElementById(id), q=(s,el=document)=>el.querySelector(s), qa=(s,el=document)=>Array.from(el.querySelectorAll(s));
 const esc=x=>String(x??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
-const euro=n=>n==null?'On request':'€'+Number(n).toLocaleString('en-IE',{minimumFractionDigits:Number.isInteger(n)?0:2,maximumFractionDigits:2});
+const euro=n=>n==null?'On request':'€'+Number(n).toLocaleString('en-IE',{minimumFractionDigits:Number.isInteger(Number(n))?0:2,maximumFractionDigits:2});
 const images=['e-class','s-class','eqs','v-class'];
 const names=['E-Class','S-Class','EQS','V-Class'];
+const vehicleIds=['sedan_business','sedan_first','eqs','van_business'];
+const tourRouteKeys=['vienna_hallstatt','vienna_salzburg','vienna_wachau','vienna_bratislava','vienna_budapest','vienna_prague','vienna_sightseeing'];
 const fmtDate=s=>s?new Date(s+'T12:00:00').toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'}):'';
 let mode='transfer', routeTab='transfer', selected=0, preferred=null, step=2, trip={}, contact={}, savedTransfer=null;
+let serverQuote=null, quoteLoading=false, quoteError='', requiresEnquiry=false, appliedPromo='', promoMessage='', promoValid=false, submitting=false, bookingResult=null;
+
 const services=[
  {icon:'✈',title:'Vienna Airport Transfer',body:'Flight-tracked meet & greet at VIE, luggage assistance and 60 minutes of free waiting.',url:'airport-transfer',mode:'transfer'},
  {icon:'◷',title:'Hourly Chauffeur',body:'Your dedicated vehicle and chauffeur for meetings, shopping and flexible plans.',url:'hourly-chauffeur',mode:'hourly'},
@@ -15,8 +19,8 @@ const services=[
  {icon:'◎',title:'Private Tours & Day Trips',body:'Discover Vienna, Hallstatt, Salzburg, Wachau and destinations across Central Europe.',url:'custom-private-tours',mode:'tour'}
 ];
 const benefits=[
- ['◇','Child safety seats','Pre-fitted child seats available for family travel. Check the original booking system for availability and fee.'],
- ['€','Fixed pricing','Know the fare before you travel, with an upfront price confirmed by the booking system.'],
+ ['◇','Child safety seats','Pre-fitted child seats available for family travel (€10 per seat).'],
+ ['€','Fixed pricing','Know the fare before you travel, with an upfront price confirmed in real time.'],
  ['✓','Licensed & insured','Professional chauffeurs and licensed Austrian passenger transport.'],
  ['▤','Luggage capacity','Choose from executive sedans and the spacious V-Class van.'],
  ['◷','Comfort breaks','A private journey with the flexibility to stop for a break.'],
@@ -24,63 +28,386 @@ const benefits=[
 ];
 const faqs=[
  ['How does airport pick-up work?','Your chauffeur meets you at Vienna International Airport with flight monitoring and up to 60 minutes of free airport waiting time.'],
- ['Is the fare fixed?','The published service uses fixed, all-inclusive fares. Confirm your exact journey and any extras through the live booking system.'],
- ['Can I cancel or modify my ride?','The published cancellation policy lists a full refund 48 hours or more before pickup, 50% at 24–48 hours, and no refund below 24 hours. Please consult the current cancellation policy for the full terms.'],
- ['Are child seats and larger vehicles available?','Child seats are available and the V-Class accommodates up to seven passengers and seven bags according to the fleet page. Confirm child-seat requirements and any charges on the live booking page.'],
+ ['Is the fare fixed?','All published airport, city-to-city, hourly and day-trip fares are fixed and all-inclusive, confirmed upfront before you book.'],
+ ['Can I cancel or modify my ride?','Full refund 48 hours or more before pickup, 50% at 24–48 hours, and no refund below 24 hours. Please consult the current cancellation policy for full terms.'],
+ ['Are child seats and larger vehicles available?','Child seats are available (€10 per seat) and the V-Class accommodates up to seven passengers and seven bags.'],
  ['Can I book a private day trip?','Yes. Private trips include Hallstatt, Salzburg, Wachau Valley, Bratislava, Budapest, Prague and Vienna sightseeing. Custom itineraries are also available.'],
- ['Which payments and invoices are available?','The live booking flow offers online payment and a request-only option. Business accounts can arrange consolidated VAT invoicing.']
+ ['Which payments and invoices are available?','You can pay securely online by card via Stripe or choose request-only booking. Business accounts can arrange consolidated VAT invoicing.']
 ];
+
 if($('serviceList'))$('serviceList').innerHTML=services.map((s,i)=>'<button class="service-card" data-service="'+i+'"><span class="service-icon" aria-hidden="true">'+s.icon+'</span><h3>'+s.title+'</h3><p>'+s.body+'</p><span class="text-link">Explore service</span></button>').join('');
 if($('benefitList'))$('benefitList').innerHTML=benefits.map(b=>'<article class="benefit"><span class="service-icon" aria-hidden="true">'+b[0]+'</span><h3>'+b[1]+'</h3><p>'+b[2]+'</p></article>').join('');
 if($('faqList'))$('faqList').innerHTML=faqs.map(f=>'<details><summary>'+f[0]+'</summary><p>'+f[1]+'</p></details>').join('');
-if($('fleetList'))$('fleetList').innerHTML=data.fleet.map((f,i)=>'<article class="fleet-card"><img loading="lazy" class="fleet-photo" src="/assets/'+images[i]+'.webp" alt="Illustrative Mercedes-Benz '+names[i]+'"><div class="fleet-data"><span class="vehicle-type">'+f.class+'</span><h3>'+names[i]+'</h3><div class="vehicle-cap"><span>'+f.passengers_max+' passengers</span><span>·</span><span>'+f.bags_standard+' bags</span></div><p class="features">'+esc(f.features.slice(0,2).join(' · '))+'</p><p class="fleet-fare">Airport from <strong>'+euro(f.airport_from_eur_fleet_page)+'</strong></p><button class="btn outline-white" data-fleet="'+i+'">Select vehicle</button></div></article>').join('');
+if($('fleetList'))$('fleetList').innerHTML=data.fleet.map((f,i)=>'<article class="fleet-card"><img loading="lazy" class="fleet-photo" src="/assets/'+images[i]+'.webp" alt="Mercedes-Benz '+names[i]+'"><div class="fleet-data"><span class="vehicle-type">'+f.class+'</span><h3>'+names[i]+'</h3><div class="vehicle-cap"><span>'+f.passengers_max+' passengers</span><span>·</span><span>'+f.bags_standard+' bags</span></div><p class="features">'+esc(f.features.slice(0,2).join(' · '))+'</p><p class="fleet-fare">Airport from <strong>'+euro(f.airport_from_eur_fleet_page)+'</strong></p><button class="btn outline-white" data-fleet="'+i+'">Select vehicle</button></div></article>').join('');
+
 $('duration').innerHTML=[2,3,4,5,6,8,10,12].map(h=>'<option value="'+h+'">'+h+' hours</option>').join('');
 $('tour').innerHTML=data.day_tours.slice(0,7).map((t,i)=>'<option value="'+i+'">'+esc(t.name)+' · '+euro(t.displayed_roundtrip_from_eur['E-Class'])+'</option>').join('');
+
 function dateStr(d){return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')}
-const tomorrow=new Date();tomorrow.setDate(tomorrow.getDate()+1);$('date').min=dateStr(new Date());$('date').value=dateStr(tomorrow);$('returnDate').min=$('date').value;$('returnDate').value=$('date').value;
+const tomorrow=new Date();tomorrow.setDate(tomorrow.getDate()+1);
+$('date').min=dateStr(new Date());$('date').value=dateStr(tomorrow);
+$('returnDate').min=$('date').value;$('returnDate').value=$('date').value;
 $('date').addEventListener('change',()=>{$('returnDate').min=$('date').value;if($('returnDate').value<$('date').value)$('returnDate').value=$('date').value});
-function setMode(m){if(m!=='transfer'&&mode==='transfer')savedTransfer={pickup:$('pickup').value,drop:$('dropoff').value};if(m==='transfer'&&mode!=='transfer'&&savedTransfer){$('pickup').value=savedTransfer.pickup;$('dropoff').value=savedTransfer.drop;$('dropoff').setCustomValidity('')}mode=m;qa('.mode').forEach(b=>{b.classList.toggle('active',b.dataset.mode===m);b.setAttribute('aria-selected',b.dataset.mode===m?'true':'false')});$('tripType').hidden=m!=='transfer';$('dropField').hidden=m!=='transfer';$('dropoff').disabled=m!=='transfer';$('swap').hidden=m!=='transfer';$('durationField').hidden=m!=='hourly';$('duration').disabled=m!=='hourly';$('tourField').hidden=m!=='tour';$('tour').disabled=m!=='tour';q('.booking-fields').classList.toggle('no-swap',m!=='transfer');updateReturn();if(m!=='transfer'&&$('pickup').value==='Vienna Airport (VIE)')$('pickup').value='Vienna City Center'}
-function updateReturn(){const show=mode==='transfer'&&q('[name=direction]:checked').value==='return';$('returnFields').hidden=!show;$('returnDate').required=show;$('returnTime').required=show;$('returnDate').disabled=!show;$('returnTime').disabled=!show}
+
+function setMode(m){
+  if(m!=='transfer'&&mode==='transfer')savedTransfer={pickup:$('pickup').value,drop:$('dropoff').value};
+  if(m==='transfer'&&mode!=='transfer'&&savedTransfer){$('pickup').value=savedTransfer.pickup;$('dropoff').value=savedTransfer.drop;$('dropoff').setCustomValidity('')}
+  mode=m;
+  qa('.mode').forEach(b=>{b.classList.toggle('active',b.dataset.mode===m);b.setAttribute('aria-selected',b.dataset.mode===m?'true':'false')});
+  $('tripType').hidden=m!=='transfer';$('dropField').hidden=m!=='transfer';$('dropoff').disabled=m!=='transfer';$('swap').hidden=m!=='transfer';
+  $('durationField').hidden=m!=='hourly';$('duration').disabled=m!=='hourly';$('tourField').hidden=m!=='tour';$('tour').disabled=m!=='tour';
+  q('.booking-fields').classList.toggle('no-swap',m!=='transfer');
+  updateReturn();
+  if(m!=='transfer'&&$('pickup').value==='Vienna Airport (VIE)')$('pickup').value='Vienna City Center';
+}
+function updateReturn(){
+  const show=mode==='transfer'&&q('[name=direction]:checked').value==='return';
+  $('returnFields').hidden=!show;$('returnDate').required=show;$('returnTime').required=show;$('returnDate').disabled=!show;$('returnTime').disabled=!show;
+}
 qa('.mode').forEach(b=>b.addEventListener('click',()=>setMode(b.dataset.mode)));
 qa('[name=direction]').forEach(b=>b.addEventListener('change',updateReturn));
 $('swap').addEventListener('click',()=>{const v=$('pickup').value;$('pickup').value=$('dropoff').value;$('dropoff').value=v;$('dropoff').setCustomValidity('')});
 function goBooking(){ $('booking').scrollIntoView({behavior:'smooth',block:'start'});setTimeout(()=>$('pickup').focus({preventScroll:true}),400)}
-function routeRender(){qa('.route-tabs button').forEach(b=>{b.classList.toggle('active',b.dataset.routeTab===routeTab);b.setAttribute('aria-selected',b.dataset.routeTab===routeTab?'true':'false')});if(routeTab==='transfer'){
- const records=data.route_prices.filter(r=>r.home_card_from_eur!=null);
- $('routeList').innerHTML=records.map(r=>{const i=data.route_prices.indexOf(r);return '<div class="route-row"><div><h3><a href="'+esc(r.url.replace('https://tourlytransfer.com',''))+'/">'+esc(r.route)+'</a></h3><small>'+esc(r.home_card_duration)+' · '+(r.route.includes('Hallstatt')?'Day trip':'Private transfer')+'</small></div><div class="route-price"><small>From</small>'+euro(r.home_card_from_eur)+'</div><button type="button" data-route="'+i+'">Book</button></div>'}).join('');
- }else{$('routeList').innerHTML=data.day_tours.slice(0,7).map((t,i)=>'<div class="route-row"><div><h3><a href="'+esc(t.url.replace('https://tourlytransfer.com',''))+'/">'+esc(t.name)+'</a></h3><small>'+t.duration_hours+'h · Private excursion</small></div><div class="route-price"><small>From</small>'+euro(t.displayed_roundtrip_from_eur['E-Class'])+'</div><button type="button" data-tour="'+i+'">Book</button></div>').join('')}
+
+function routeRender(){
+  qa('.route-tabs button').forEach(b=>{b.classList.toggle('active',b.dataset.routeTab===routeTab);b.setAttribute('aria-selected',b.dataset.routeTab===routeTab?'true':'false')});
+  if(routeTab==='transfer'){
+    const records=data.route_prices.filter(r=>r.home_card_from_eur!=null);
+    $('routeList').innerHTML=records.map(r=>{const i=data.route_prices.indexOf(r);return '<div class="route-row"><div><h3><a href="'+esc(r.url.replace('https://tourlytransfer.com',''))+'/">'+esc(r.route)+'</a></h3><small>'+esc(r.home_card_duration)+' · '+(r.route.includes('Hallstatt')?'Day trip':'Private transfer')+'</small></div><div class="route-price"><small>From</small>'+euro(r.home_card_from_eur)+'</div><button type="button" data-route="'+i+'">Book</button></div>'}).join('');
+  }else{
+    $('routeList').innerHTML=data.day_tours.slice(0,7).map((t,i)=>'<div class="route-row"><div><h3><a href="'+esc(t.url.replace('https://tourlytransfer.com',''))+'/">'+esc(t.name)+'</a></h3><small>'+t.duration_hours+'h · Private excursion</small></div><div class="route-price"><small>From</small>'+euro(t.displayed_roundtrip_from_eur['E-Class'])+'</div><button type="button" data-tour="'+i+'">Book</button></div>').join('');
+  }
 }
 qa('.route-tabs button').forEach(b=>b.addEventListener('click',()=>{routeTab=b.dataset.routeTab;routeRender()}));
 if($('routeList'))routeRender();
-$('routeList')?.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.tour!==undefined){setMode('tour');$('tour').value=b.dataset.tour;$('pickup').value='Vienna City Center'}else{setMode('transfer');const r=data.route_prices[Number(b.dataset.route)];if(r.route.includes('Hallstatt')){setMode('tour');$('tour').value='0';$('pickup').value='Vienna City Center';goBooking();return}$('pickup').value=r.route.includes('Airport')?'Vienna Airport (VIE)':'Vienna City Center';$('dropoff').value=r.route.includes('Airport')?'Vienna City Center':r.route.split(/↔|→/).pop().trim();q('[name=direction][value=one]').checked=true;updateReturn()}goBooking()});
-$('fleetList')?.addEventListener('click',e=>{const b=e.target.closest('[data-fleet]');if(!b)return;preferred=Number(b.dataset.fleet);goBooking();const old=q('.booking-heading h2').textContent;q('.booking-heading h2').textContent='Plan your '+names[preferred]+' journey';setTimeout(()=>{q('.booking-heading h2').textContent=old},4500)});
+$('routeList')?.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.tour!==undefined){setMode('tour');$('tour').value=b.dataset.tour;$('pickup').value='Vienna City Center'}
+  else{
+    setMode('transfer');
+    const r=data.route_prices[Number(b.dataset.route)];
+    if(r.route.includes('Hallstatt')){setMode('tour');$('tour').value='0';$('pickup').value='Vienna City Center';goBooking();return}
+    $('pickup').value=r.route.includes('Airport')?'Vienna Airport (VIE)':'Vienna City Center';
+    $('dropoff').value=r.route.includes('Airport')?'Vienna City Center':r.route.split(/↔|→/).pop().trim();
+    q('[name=direction][value=one]').checked=true;updateReturn();
+  }
+  goBooking();
+});
+$('fleetList')?.addEventListener('click',e=>{
+  const b=e.target.closest('[data-fleet]');if(!b)return;
+  preferred=Number(b.dataset.fleet);goBooking();
+  const old=q('.booking-heading h2').textContent;
+  q('.booking-heading h2').textContent='Plan your '+names[preferred]+' journey';
+  setTimeout(()=>{q('.booking-heading h2').textContent=old},4500);
+});
+
 const info=$('infoDialog'), booking=$('bookingDialog');
-function openInfo(index){const s=services[index];$('infoContent').innerHTML='<p class="eyebrow"><span></span>OUR SERVICES</p><h2>'+esc(s.title)+'</h2><p class="info-body">'+esc(s.body)+'</p><img class="info-image" src="/assets/'+(index===1||index===2?'s-class':index===4||index===5?'city':index===3?'v-class':'hero')+'.webp" alt="Illustrative chauffeur experience"><p class="info-body">Explore the original service page for the complete service information and current pricing.</p><div class="info-link-group"><button class="btn gold" id="serviceBook">'+(s.mode==='business'?'Explore business travel':'Plan this ride')+'</button><a class="btn secondary" href="https://tourlytransfer.com/'+s.url+'" target="_blank" rel="noopener">View service details</a></div>';info.showModal();$('serviceBook').addEventListener('click',()=>{info.close();if(s.mode==='business'){$('business').scrollIntoView({behavior:'smooth'});return}setMode(s.mode);goBooking()})}
 $('serviceList')?.addEventListener('click',e=>{const c=e.target.closest('[data-service]');if(c){window.location.href='/'+services[Number(c.dataset.service)].url+'/'}});
 qa('.close-dialog').forEach(b=>b.addEventListener('click',()=>b.closest('dialog').close()));
-[info,booking].forEach(d=>{d.addEventListener('click',e=>{if(e.target===d)d.close()});d.addEventListener('close',()=>{document.body.style.overflow=''});d.addEventListener('cancel',()=>{document.body.style.overflow=''})});
-function matchingRoute(){if(trip.mode!=='transfer'||trip.direction==='return')return null;const from=trip.pickup.toLowerCase(),to=trip.drop.toLowerCase();if(/ airport|vie\)/.test(from)&&to.includes('vienna'))return data.route_prices[0];if(!from.includes('vienna')||from.includes('airport'))return null;return data.route_prices.find((r,i)=>i>0&&r.route.split(/↔|→/).pop().trim().toLowerCase()===to)||null}
-function priceFor(i){const f=data.fleet[i];if(trip.mode==='hourly'){return f.hourly_from_eur_fleet_page*trip.hours}if(trip.mode==='tour')return data.day_tours[trip.tour].displayed_roundtrip_from_eur[names[i]]??null;const route=matchingRoute();if(!route)return null;if(route===data.route_prices[0])return f.airport_from_eur_fleet_page;return route.fare_eur_detail_page[names[i]]??null}
+[info,booking].forEach(d=>{if(!d)return;d.addEventListener('click',e=>{if(e.target===d)d.close()});d.addEventListener('close',()=>{document.body.style.overflow=''});d.addEventListener('cancel',()=>{document.body.style.overflow=''})});
+
+function getBackendTab(){return trip.mode==='hourly'?'hourly':trip.mode==='tour'?'intercity':'airport'}
+function getBackendRoute(){return trip.mode==='tour'?(tourRouteKeys[trip.tour]||'vienna_hallstatt'):''}
+function getServiceLabel(){
+  if(trip.mode==='hourly')return 'Hourly Chauffeur ('+trip.hours+'h)';
+  if(trip.mode==='tour')return data.day_tours[trip.tour]?.name||'Private Day Trip';
+  const isAir=/airport|flughafen|\bvie\b/i.test(trip.pickup+' '+trip.drop);
+  if(isAir)return trip.direction==='return'?'Airport Transfer (Round-Trip)':'Airport Transfer';
+  return trip.direction==='return'?'Round-Trip Transfer':'One-Way Transfer';
+}
+
+function matchingRoute(){
+  if(trip.mode!=='transfer'||trip.direction==='return')return null;
+  const from=trip.pickup.toLowerCase(),to=trip.drop.toLowerCase();
+  if(/ airport|vie\)/.test(from)&&to.includes('vienna'))return data.route_prices[0];
+  if(!from.includes('vienna')||from.includes('airport'))return null;
+  return data.route_prices.find((r,i)=>i>0&&r.route.split(/↔|→/).pop().trim().toLowerCase()===to)||null;
+}
+
+function fallbackPriceFor(i){
+  const f=data.fleet[i];
+  if(trip.mode==='hourly')return f.hourly_from_eur_fleet_page*trip.hours;
+  if(trip.mode==='tour')return data.day_tours[trip.tour].displayed_roundtrip_from_eur[names[i]]??null;
+  const route=matchingRoute();
+  if(!route)return null;
+  if(route===data.route_prices[0])return f.airport_from_eur_fleet_page;
+  return route.fare_eur_detail_page[names[i]]??null;
+}
+
+function breakdownFor(i){
+  const vid=vehicleIds[i];
+  return serverQuote?.breakdowns?.[vid]||null;
+}
+
+function priceFor(i){
+  const bd=breakdownFor(i);
+  if(bd&&typeof bd.totalPrice==='number')return bd.totalPrice;
+  const p=serverQuote?.prices?.[vehicleIds[i]];
+  if(typeof p==='number')return p;
+  if(requiresEnquiry)return null;
+  return fallbackPriceFor(i);
+}
+
 function modeName(){return trip.mode==='transfer'?(trip.direction==='return'?'Return transfer':'One-way transfer'):trip.mode==='hourly'?'Hourly chauffeur':'Private day trip'}
 function destination(){return trip.mode==='transfer'?trip.drop:trip.mode==='hourly'?trip.hours+' hours':data.day_tours[trip.tour].name}
 function tripLine(){return '<div class="mini-trip"><span><b>'+esc(modeName())+'</b> · '+esc(trip.pickup)+' / '+esc(destination())+'</span><span>'+esc(fmtDate(trip.date))+' · '+esc(trip.time)+'</span></div>'}
-function priceNote(){return trip.mode==='hourly'?'Illustration based on the published fleet hourly rate; extras and availability are not calculated.':trip.mode==='tour'?'Published round-trip starting fare by class, subject to live confirmation.':'Published route detail-page or airport fleet starting fares. No live calculation, availability or extras.'}
-$('tripForm').addEventListener('submit',e=>{e.preventDefault();if(mode==='transfer'&&$('pickup').value.trim().toLowerCase()===$('dropoff').value.trim().toLowerCase()){$('dropoff').setCustomValidity('Choose a different drop-off location.');$('dropoff').reportValidity();return}trip={mode,pickup:$('pickup').value.trim(),drop:$('dropoff').value.trim(),date:$('date').value,time:$('time').value,direction:q('[name=direction]:checked').value,returnDate:$('returnDate').value,returnTime:$('returnTime').value,hours:Number($('duration').value),tour:Number($('tour').value),extra:Number($('extraTime')?.value??0)};selected=preferred??0;step=2;contact={};booking.showModal();document.body.style.overflow='hidden';renderStep()});
-$('dropoff').addEventListener('input',()=>$('dropoff').setCustomValidity(''));$('pickup').addEventListener('input',()=>$('dropoff').setCustomValidity(''));
-function renderStepper(){const labels=['Ride details','Vehicle','Contact','Summary'];$('stepper').className='stepper';$('stepper').innerHTML=labels.map((label,i)=>'<div class="step '+(step===i+1?'active':step>i+1?'done':'')+'">'+(step>i+1?'✓ ':i+1+'. ')+label+'</div>').join('')}
-function renderStep(){renderStepper();$('modalTitle').textContent=step===2?'Select your vehicle':step===3?'Passenger details':step===4?'Review your journey':'Demo booking complete';let html='';
- if(step===2){html=tripLine()+'<p class="modal-note">'+priceNote()+'</p><div class="modal-vehicles">'+data.fleet.map((f,i)=>'<button aria-pressed="'+(i===selected)+'" class="modal-vehicle '+(i===selected?'selected':'')+'" data-vehicle="'+i+'"><img src="/assets/'+images[i]+'.webp" alt="'+names[i]+' illustration"><div><small>'+f.class+'</small><h3>'+names[i]+'</h3><p>'+f.passengers_max+' passengers · '+f.bags_standard+' bags</p><strong>'+(priceFor(i)!=null?'From ':'')+euro(priceFor(i))+'</strong></div></button>').join('')+'</div><div class="modal-actions"><button type="button" class="btn secondary" id="editTrip">Edit journey</button><button type="button" class="btn gold" id="toContact">Continue with '+names[selected]+'</button></div>'
- }else if(step===3){const f=data.fleet[selected];html=tripLine()+'<p class="modal-note">This is a client demonstration. Use the sample details button; no information is sent or stored.</p><button class="btn secondary" id="sampleDetails" type="button" style="margin:0 0 13px">Use sample details</button><form id="contactForm"><div class="contact-grid">'+field('first','First name','text',true)+field('last','Last name','text',true)+field('email','Email','email',true)+field('phone','Phone','tel',true)+selectField('passengers','Passengers',Array.from({length:f.passengers_max},(_,i)=>i+1))+selectField('bags','Suitcases',Array.from({length:f.bags_standard+1},(_,i)=>i))+selectField('child','Child seats',[0,1,2,3,4])+field('flight','Flight number (optional)','text',false)+selectField('water','Water preference',['Still','Sparkling','None'])+'<label class="input-area wide"><span>Special requests (optional)</span><textarea id="c-notes" rows="2" placeholder="Tell us about your journey">'+esc(contact.notes??'')+'</textarea></label></div><div class="modal-actions"><button type="button" class="btn secondary" id="backVehicle">Back</button><button type="submit" class="btn gold">Review booking</button></div></form>'
- }else if(step===4){html=tripLine()+'<div class="summary-box">'+summary('Service',modeName())+summary('Pick-up',trip.pickup)+summary('Destination / duration',destination())+summary('Departure',fmtDate(trip.date)+' · '+trip.time)+(trip.mode==='transfer'&&trip.direction==='return'?summary('Return',fmtDate(trip.returnDate)+' · '+trip.returnTime):'')+summary('Extra time',trip.extra?trip.extra+' minutes':'None')+summary('Vehicle',names[selected])+summary('Passenger',contact.first+' '+contact.last)+summary('Travellers / bags',contact.passengers+' / '+contact.bags)+summary('Child seats',contact.child)+summary('Email',contact.email)+'<div class="summary-row total"><span>Published starting fare</span><strong>'+euro(priceFor(selected))+'</strong></div></div><p class="modal-note">'+priceNote()+' Actual totals, child-seat fees, promo codes and payments require the production system.</p><label class="input-area"><span>Promo code (WELCOME10 advertised)</span><input id="promoCode" placeholder="Enter promo code"></label><p class="modal-note">Promo validation and final fare are connected in production only.</p><div class="pay-options"><label><input name="pay" type="radio" value="request" checked> Request-only preview</label><label><input name="pay" type="radio" value="stripe"> Stripe payment preview</label></div><label class="checkbox-label"><input type="checkbox" id="termsConsent"> I have viewed the <a href="/terms/" target="_blank" rel="noopener">terms</a> and <a href="/cancellation-policy/" target="_blank" rel="noopener">cancellation policy preview</a>.</label><label class="checkbox-label"><input type="checkbox" id="waitConsent"> I acknowledge the published airport and city waiting-time conditions.</label><label class="checkbox-label"><input type="checkbox" id="demoConsent"> I understand this is a demonstration and no reservation, request or payment will be made.</label><div class="modal-actions"><button type="button" class="btn secondary" id="backContact">Back</button><button type="button" class="btn gold" id="complete" disabled>Confirm demo booking</button></div>'
- }else{html='<div class="success"><span class="check">✓</span><h2>Your demo is complete.</h2><p>The full proposed booking journey is ready to present. No reservation, message or payment was created.</p><button class="btn dark" type="button" id="finish">Return to website</button></div>'}
- $('modalContent').innerHTML=html;booking.scrollTop=0;bindStep()}
+function priceNote(){
+  if(quoteLoading)return 'Calculating live route distance and fixed fare…';
+  if(requiresEnquiry)return 'This route requires a custom quote. Complete your details below and our dispatch team will confirm your fare before any payment.';
+  if(serverQuote){
+    const kmInfo=serverQuote.distance>0?'Verified route: '+Math.round(serverQuote.distance)+' km'+(serverQuote.duration>0?' (~'+Math.round(serverQuote.duration)+' min)':'')+' · ':'';
+    return kmInfo+(serverQuote.isLocal?'Fixed all-inclusive fare.':'Distance-verified fare including applicable highway tolls.');
+  }
+  return quoteError||'Fixed all-inclusive fares with professional chauffeur service.';
+}
+
+async function fetchLiveQuote(includeContactExtras){
+  quoteLoading=true;quoteError='';requiresEnquiry=false;
+  if(step===2||step===4)renderStep();
+  try{
+    const childCount=includeContactExtras?Math.max(0,Number(contact.child||0)):0;
+    const res=await fetch('/api/payment/quote/',{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({
+        tab:getBackendTab(),
+        pickup:trip.pickup,
+        dropoff:trip.mode==='transfer'?trip.drop:destination(),
+        route:getBackendRoute(),
+        hours:trip.hours,
+        tripType:trip.direction==='return'?'return':'oneway',
+        extraMinutes:trip.extra||0,
+        babySeat:childCount>0,
+        childSeatCount:Math.max(1,childCount),
+        promoCode:appliedPromo
+      })
+    });
+    const json=await res.json().catch(()=>({}));
+    if(!res.ok){
+      serverQuote=null;
+      requiresEnquiry=Boolean(json.requiresEnquiry)||res.status===422;
+      quoteError=json.error||'Could not verify instant pricing; you can submit a custom quote request.';
+      if(appliedPromo&&/promo/i.test(quoteError)){
+        promoValid=false;promoMessage=quoteError;appliedPromo='';
+      }
+    }else{
+      serverQuote=json;
+      requiresEnquiry=false;
+      if(appliedPromo){promoValid=true;promoMessage='10% promotional discount ('+appliedPromo.toUpperCase()+') applied.'}
+    }
+  }catch(_){
+    serverQuote=null;
+    quoteError='Live pricing server unavailable. Continuing with published reference fares.';
+  }finally{
+    quoteLoading=false;
+    if(booking.open)renderStep();
+  }
+}
+
+$('tripForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  if(mode==='transfer'&&$('pickup').value.trim().toLowerCase()===$('dropoff').value.trim().toLowerCase()){
+    $('dropoff').setCustomValidity('Choose a different drop-off location.');$('dropoff').reportValidity();return;
+  }
+  const dt=new Date($('date').value+'T'+$('time').value);
+  if(!isNaN(dt.getTime())&&dt.getTime()<Date.now()+12*3600*1000-300*1000){
+    $('time').setCustomValidity('Bookings require at least 12 hours advance notice.');$('time').reportValidity();return;
+  }
+  $('time').setCustomValidity('');
+  trip={
+    mode,
+    pickup:$('pickup').value.trim(),
+    drop:$('dropoff').value.trim(),
+    date:$('date').value,
+    time:$('time').value,
+    direction:q('[name=direction]:checked').value,
+    returnDate:$('returnDate').value,
+    returnTime:$('returnTime').value,
+    hours:Number($('duration').value),
+    tour:Number($('tour').value),
+    extra:Number($('extraTime')?.value??0)
+  };
+  selected=preferred??0;step=2;contact={};serverQuote=null;appliedPromo='';promoMessage='';promoValid=false;bookingResult=null;
+  booking.showModal();document.body.style.overflow='hidden';
+  void fetchLiveQuote(false);
+});
+
+$('dropoff').addEventListener('input',()=>$('dropoff').setCustomValidity(''));
+$('pickup').addEventListener('input',()=>$('dropoff').setCustomValidity(''));
+$('time')?.addEventListener('input',()=>$('time').setCustomValidity(''));
+$('date')?.addEventListener('change',()=>$('time')?.setCustomValidity(''));
+
+function renderStepper(){
+  const labels=['Ride details','Vehicle','Contact','Summary'];
+  $('stepper').className='stepper';
+  $('stepper').innerHTML=labels.map((label,i)=>'<div class="step '+(step===i+1?'active':step>i+1?'done':'')+'">'+(step>i+1?'✓ ':i+1+'. ')+label+'</div>').join('');
+}
+
+function renderStep(){
+  renderStepper();
+  $('modalTitle').textContent=step===2?'Select your vehicle':step===3?'Passenger details':step===4?'Review your journey':(bookingResult?.isEnquiry?'Custom Quote Request Received':'Booking Confirmed');
+  let html='';
+  if(step===2){
+    html=tripLine()+'<p class="modal-note">'+esc(priceNote())+'</p><div class="modal-vehicles">'+data.fleet.map((f,i)=>{
+      const p=priceFor(i);
+      const label=quoteLoading?'Calculating…':(requiresEnquiry?'Request quote':((p!=null&&!serverQuote?'From ':'')+euro(p)));
+      return '<button aria-pressed="'+(i===selected)+'" class="modal-vehicle '+(i===selected?'selected':'')+'" data-vehicle="'+i+'"><img src="/assets/'+images[i]+'.webp" alt="'+names[i]+'"><div><small>'+f.class+'</small><h3>'+names[i]+'</h3><p>'+f.passengers_max+' passengers · '+f.bags_standard+' bags</p><strong>'+esc(label)+'</strong></div></button>';
+    }).join('')+'</div><div class="modal-actions"><button type="button" class="btn secondary" id="editTrip">Edit journey</button><button type="button" class="btn gold" id="toContact"'+(quoteLoading?' disabled':'')+'>Continue with '+names[selected]+'</button></div>';
+  }else if(step===3){
+    const f=data.fleet[selected];
+    const maxSeats=Math.min(4,Number(contact.passengers||f.passengers_max));
+    html=tripLine()+'<p class="modal-note">Enter lead passenger details for driver dispatch and booking confirmation.</p><form id="contactForm"><div class="contact-grid">'+field('first','First name','text',true)+field('last','Last name','text',true)+field('email','Email','email',true)+field('phone','Phone / WhatsApp','tel',true)+selectField('passengers','Passengers',Array.from({length:f.passengers_max},(_,i)=>i+1))+selectField('bags','Suitcases',Array.from({length:f.bags_standard+1},(_,i)=>i))+selectField('child','Child seats (€10 each)',[0,1,2,3,4].slice(0,maxSeats+1))+field('flight','Flight number (optional)','text',false)+selectField('water','Water preference',['Still','Sparkling','None'])+'<label class="input-area wide"><span>Special requests (optional)</span><textarea id="c-notes" rows="2" placeholder="Hotel name, exact address or special instructions">'+esc(contact.notes??'')+'</textarea></label></div><p class="modal-note" id="contactErr" style="color:#b42318;display:none"></p><div class="modal-actions"><button type="button" class="btn secondary" id="backVehicle">Back</button><button type="submit" class="btn gold">Review booking</button></div></form>';
+  }else if(step===4){
+    const bd=breakdownFor(selected);
+    const total=priceFor(selected);
+    let breakdownRows='';
+    if(bd){
+      breakdownRows+=summary('Base fare',euro(bd.basePrice));
+      if(bd.extraTimeTotal>0)breakdownRows+=summary('Extra time ('+trip.extra+' min)','+'+euro(bd.extraTimeTotal));
+      if(bd.extraSurcharge>0)breakdownRows+=summary(bd.surcharge?.name||'Cross-border fee','+'+euro(bd.extraSurcharge));
+      if(bd.childSeatTotal>0)breakdownRows+=summary('Child safety seats ('+bd.childSeatCount+'×)','+'+euro(bd.childSeatTotal));
+      if(bd.promoDiscount>0)breakdownRows+=summary('Promo discount ('+(bd.promoCode||'WELCOME10').toUpperCase()+')','-'+euro(bd.promoDiscount));
+    }
+    html=tripLine()+'<div class="summary-box">'+summary('Service',getServiceLabel())+summary('Pick-up',trip.pickup)+summary('Destination / duration',destination())+summary('Departure',fmtDate(trip.date)+' · '+trip.time)+(trip.mode==='transfer'&&trip.direction==='return'?summary('Return',fmtDate(trip.returnDate)+' · '+trip.returnTime):'')+(trip.extra?summary('Extra time',trip.extra+' minutes'):'')+summary('Vehicle',names[selected])+summary('Passenger',contact.first+' '+contact.last)+summary('Travellers / bags',contact.passengers+' / '+contact.bags)+(Number(contact.child)>0?summary('Child seats',contact.child):'')+summary('Email',contact.email)+breakdownRows+'<div class="summary-row total"><span>Total fare</span><strong>'+(requiresEnquiry?'Quote on request':euro(total))+'</strong></div></div><p class="modal-note">'+esc(priceNote())+'</p><div style="display:flex;gap:8px;align-items:end;margin:10px 0"><label class="input-area" style="flex:1"><span>Promo code (e.g. WELCOME10)</span><input id="promoCode" value="'+esc(appliedPromo)+'" placeholder="Enter promo code"></label><button type="button" class="btn secondary" id="applyPromo" style="min-height:48px">Apply</button></div>'+(promoMessage?'<p class="modal-note" style="color:'+(promoValid?'#166534':'#b42318')+'">'+esc(promoMessage)+'</p>':'')+(requiresEnquiry?'':'<div class="pay-options"><label><input name="pay" type="radio" value="request" checked> Request-only / Pay later</label><label><input name="pay" type="radio" value="stripe"> Pay online by card (Stripe)</label></div>')+'<label class="checkbox-label"><input type="checkbox" id="termsConsent"> I accept the <a href="/terms/" target="_blank" rel="noopener">terms</a> and <a href="/cancellation-policy/" target="_blank" rel="noopener">cancellation policy</a>.</label><label class="checkbox-label"><input type="checkbox" id="waitConsent"> I acknowledge the airport (60 min) and city (15 min) waiting-time policy.</label><p class="modal-note" id="submitErr" style="color:#b42318;display:none"></p><div class="modal-actions"><button type="button" class="btn secondary" id="backContact">Back</button><button type="button" class="btn gold" id="complete" disabled>'+(submitting?'Submitting…':(requiresEnquiry?'Send quote enquiry':'Confirm booking'))+'</button></div>';
+  }else{
+    const ref=bookingResult?.reference||bookingResult?.id||'CONFIRMED';
+    const waUrl=bookingResult?.whatsapp_url||('https://wa.me/436766663733?text='+encodeURIComponent('Hello TourlyTransfer, my booking reference is '+ref+' for '+trip.pickup+' to '+destination()+' on '+trip.date+' at '+trip.time+'.'));
+    html='<div class="success"><span class="check">✓</span><h2>'+(bookingResult?.isEnquiry?'Your quote enquiry has been received.':'Your booking request is received.')+'</h2><p>Reference: <strong>'+esc(ref)+'</strong>. Confirmation details have been sent to <strong>'+esc(contact.email)+'</strong>.</p><div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap"><a class="btn gold" href="'+esc(waUrl)+'" target="_blank" rel="noopener">Confirm on WhatsApp</a><button class="btn dark" type="button" id="finish">Return to website</button></div></div>';
+  }
+  $('modalContent').innerHTML=html;booking.scrollTop=0;bindStep();
+}
+
 function field(id,label,type,required){return '<label class="input-area"><span>'+label+'</span><input id="c-'+id+'" type="'+type+'" value="'+esc(contact[id]??'')+'" '+(required?'required':'')+' autocomplete="off"></label>'}
 function selectField(id,label,items){return '<label class="input-area"><span>'+label+'</span><select id="c-'+id+'">'+items.map(v=>'<option '+(String(contact[id]??items[0])===String(v)?'selected':'')+'>'+esc(v)+'</option>').join('')+'</select></label>'}
 function summary(k,v){return '<div class="summary-row"><span>'+esc(k)+'</span><strong>'+esc(v)+'</strong></div>'}
 function saveContact(){['first','last','email','phone','passengers','bags','child','flight','water','notes'].forEach(n=>contact[n]=$('c-'+n)?.value??'')}
-function bindStep(){if(step===2){qa('[data-vehicle]').forEach(b=>b.addEventListener('click',()=>{selected=Number(b.dataset.vehicle);renderStep()}));$('editTrip').onclick=()=>{booking.close();goBooking()};$('toContact').onclick=()=>{step=3;renderStep()}}
- else if(step===3){$('sampleDetails').onclick=()=>{const sample={first:'Alex',last:'Morgan',email:'demo@example.com',phone:'+43 000 000000',passengers:'2',bags:'1',child:'0',flight:'',water:'Still',notes:'Sample booking for client presentation'};Object.entries(sample).forEach(([k,v])=>{if($('c-'+k))$('c-'+k).value=v})};$('backVehicle').onclick=()=>{saveContact();step=2;renderStep()};$('contactForm').onsubmit=e=>{e.preventDefault();saveContact();step=4;renderStep()}}
- else if(step===4){$('backContact').onclick=()=>{step=3;renderStep()};const ready=()=>['demoConsent','termsConsent','waitConsent'].every(id=>$(id).checked);['demoConsent','termsConsent','waitConsent'].forEach(id=>$(id).onchange=()=>{$('complete').disabled=!ready()});$('complete').onclick=()=>{if(ready()){step=5;renderStep()}}}else{$('finish').onclick=()=>{booking.close();contact={};preferred=null}}}
-const topBtn=q('.back-top');window.addEventListener('scroll',()=>{topBtn.hidden=window.scrollY<800},{passive:true});topBtn.onclick=()=>window.scrollTo({top:0,behavior:'smooth'});
+
+function bindStep(){
+  if(step===2){
+    qa('[data-vehicle]').forEach(b=>b.addEventListener('click',()=>{selected=Number(b.dataset.vehicle);renderStep()}));
+    $('editTrip').onclick=()=>{booking.close();goBooking()};
+    $('toContact').onclick=()=>{step=3;renderStep()};
+  }else if(step===3){
+    $('backVehicle').onclick=()=>{saveContact();step=2;renderStep()};
+    $('contactForm').onsubmit=e=>{
+      e.preventDefault();saveContact();
+      if(Number(contact.child)>Number(contact.passengers)){
+        const err=$('contactErr');if(err){err.textContent='Child seats cannot exceed passenger count.';err.style.display='block'}return;
+      }
+      step=4;
+      void fetchLiveQuote(true);
+    };
+  }else if(step===4){
+    $('backContact').onclick=()=>{step=3;renderStep()};
+    $('applyPromo').onclick=()=>{
+      const code=$('promoCode').value.trim();
+      appliedPromo=code;promoMessage='';
+      void fetchLiveQuote(true);
+    };
+    const ready=()=>!submitting&&['termsConsent','waitConsent'].every(id=>$(id)?.checked);
+    const updateBtn=()=>{$('complete').disabled=!ready()};
+    ['termsConsent','waitConsent'].forEach(id=>{if($(id))$(id).onchange=updateBtn});
+    qa('[name=pay]').forEach(r=>r.addEventListener('change',()=>{
+      if($('complete'))$('complete').textContent=r.value==='stripe'&&r.checked?'Pay & confirm booking':'Confirm booking';
+    }));
+    $('complete').onclick=async ()=>{
+      if(!ready())return;
+      submitting=true;$('complete').disabled=true;$('complete').textContent='Submitting…';
+      const errEl=$('submitErr');if(errEl)errEl.style.display='none';
+      const payMethod=q('[name=pay]:checked')?.value||'request';
+      const childCount=Math.max(0,Number(contact.child||0));
+      const payload={
+        tab:getBackendTab(),
+        vehicle:vehicleIds[selected],
+        route:getBackendRoute(),
+        hours:trip.hours,
+        tripType:trip.direction==='return'?'return':'oneway',
+        extraMinutes:trip.extra||0,
+        service:getServiceLabel(),
+        pickup:trip.pickup,
+        dropoff:trip.mode==='transfer'?trip.drop:destination(),
+        pickupExact:trip.pickup,
+        dropoffExact:trip.mode==='transfer'?trip.drop:destination(),
+        name:(contact.first+' '+contact.last).trim(),
+        phone:contact.phone.trim(),
+        email:contact.email.trim(),
+        date:trip.date,
+        time:trip.time,
+        flight:(contact.flight||'').trim(),
+        passengers:Number(contact.passengers||1),
+        luggage:Number(contact.bags||0),
+        luggageNotes:[contact.notes,contact.water?'Water: '+contact.water:'',trip.extra?'Extra time: '+trip.extra+' min':''].filter(Boolean).join(' | '),
+        babySeat:childCount>0,
+        childSeatCount:childCount,
+        childSeatDetails:childCount>0?childCount+' certified seat(s)':'',
+        waterPreference:contact.water||'Still',
+        promoCode:appliedPromo
+      };
+      try{
+        if(requiresEnquiry){
+          const r=await fetch('/api/payment/submit-enquiry/',{
+            method:'POST',
+            headers:{'Content-Type':'application/json'},
+            body:JSON.stringify({
+              name:payload.name,
+              email:payload.email,
+              phone:payload.phone,
+              service:payload.service,
+              route:payload.pickup+' → '+payload.dropoff,
+              date:payload.date,
+              time:payload.time,
+              vehicle:names[selected],
+              pax:payload.passengers,
+              quote_required:true,
+              notes:payload.luggageNotes,
+              tab:payload.tab
+            })
+          });
+          const j=await r.json();
+          if(!r.ok||!j.ok)throw new Error(j.error||'Could not submit quote request.');
+          bookingResult={...j,isEnquiry:true};step=5;submitting=false;renderStep();return;
+        }
+        if(payMethod==='stripe'){
+          const sr=await fetch('/api/payment/create-checkout-session/',{
+            method:'POST',
+            headers:{'Content-Type':'application/json'},
+            body:JSON.stringify(payload)
+          });
+          const sj=await sr.json();
+          if(sr.ok&&sj.url){window.location.href=sj.url;return}
+          if(!sj.enabled===false&&!(sj&&sj.enabled===false)){
+            throw new Error(sj.error||'Could not start online payment.');
+          }
+        }
+        const br=await fetch('/api/payment/create-booking-request/',{
+          method:'POST',
+          headers:{'Content-Type':'application/json'},
+          body:JSON.stringify(payload)
+        });
+        const bj=await br.json();
+        if(!br.ok||!bj.ok)throw new Error(bj.error||'Could not complete booking request.');
+        bookingResult={id:bj.id,isEnquiry:false};step=5;submitting=false;renderStep();
+      }catch(err){
+        submitting=false;
+        if(errEl){errEl.textContent=err instanceof Error?err.message:'Submission failed.';errEl.style.display='block'}
+        if($('complete')){$('complete').disabled=false;$('complete').textContent=requiresEnquiry?'Send quote enquiry':'Confirm booking'}
+      }
+    };
+  }else{
+    $('finish').onclick=()=>{booking.close();contact={};preferred=null;bookingResult=null};
+  }
+}
+
+const topBtn=q('.back-top');
+if(topBtn){
+  window.addEventListener('scroll',()=>{topBtn.hidden=window.scrollY<800},{passive:true});
+  topBtn.onclick=()=>window.scrollTo({top:0,behavior:'smooth'});
+}
 setMode('transfer');
-const qp=new URLSearchParams(location.search);const qm=qp.get('mode');if(['transfer','hourly','tour'].includes(qm))setMode(qm);if(qp.has('pickup'))$('pickup').value=qp.get('pickup');if(qp.has('drop'))$('dropoff').value=qp.get('drop');if(qp.has('tour')&&Number(qp.get('tour'))>=0&&Number(qp.get('tour'))<7)$('tour').value=qp.get('tour');if(qp.has('hours')&&Array.from($('duration').options).some(o=>o.value===qp.get('hours')))$('duration').value=qp.get('hours');if(qp.has('vehicle')&&Number(qp.get('vehicle'))>=0&&Number(qp.get('vehicle'))<4)preferred=Number(qp.get('vehicle'));
+const qp=new URLSearchParams(location.search);
+const qm=qp.get('mode');if(['transfer','hourly','tour'].includes(qm))setMode(qm);
+if(qp.has('pickup'))$('pickup').value=qp.get('pickup');
+if(qp.has('drop'))$('dropoff').value=qp.get('drop');
+if(qp.has('tour')&&Number(qp.get('tour'))>=0&&Number(qp.get('tour'))<7)$('tour').value=qp.get('tour');
+if(qp.has('hours')&&Array.from($('duration').options).some(o=>o.value===qp.get('hours')))$('duration').value=qp.get('hours');
+if(qp.has('vehicle')&&Number(qp.get('vehicle'))>=0&&Number(qp.get('vehicle'))<4)preferred=Number(qp.get('vehicle'));

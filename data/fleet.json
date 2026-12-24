@@ -1,0 +1,56 @@
+[
+    {
+        "id": "s-class",
+        "name": "Mercedes-Benz S-Class",
+        "category": "SEDANS",
+        "badge": "First Class VIP Sedan",
+        "passengers": 3,
+        "luggage": 2,
+        "image": "assets\/s_class.jpg",
+        "description": "The definitive standard for luxury chauffeured travel. Featuring acoustic comfort glass, extended legroom, reclining ventilated executive seats, and Burmester® 3D High-End Surround Sound.",
+        "features": [
+            "AIRMATIC Air Suspension",
+            "Burmester® 3D Surround Sound",
+            "Executive Reclining Nappa Seats",
+            "Onboard 5G Wi-Fi & USB-C",
+            "Complimentary Bottled Mineral Water"
+        ],
+        "status": "ACTIVE"
+    },
+    {
+        "id": "e-class",
+        "name": "Mercedes-Benz E-Class",
+        "category": "SEDANS",
+        "badge": "Executive Business Sedan",
+        "passengers": 3,
+        "luggage": 2,
+        "image": "assets\/e_class.jpg",
+        "description": "Elegance meets business efficiency. Perfect for airport transfers, corporate commutes, and private point-to-point journeys across Vienna and Austria.",
+        "features": [
+            "Dual-Zone Thermatic Climate Control",
+            "Ergonomic Artico Leather",
+            "High-Speed Wi-Fi",
+            "Universal Fast Device Chargers",
+            "English & German Speaking Chauffeur"
+        ],
+        "status": "ACTIVE"
+    },
+    {
+        "id": "v-class",
+        "name": "Mercedes-Benz V-Class",
+        "category": "VANS",
+        "badge": "VIP Van & Conference Lounge",
+        "passengers": 7,
+        "luggage": 7,
+        "image": "assets\/v_class.jpg",
+        "description": "Spacious executive van with face-to-face conference seating. The preferred option for families, delegations, ski excursions, and multi-day tours.",
+        "features": [
+            "Face-to-Face Conference Seating",
+            "Generous Luggage Hold (7 Bags)",
+            "Complimentary Child & Booster Seats",
+            "Individual Passenger Climate Vents",
+            "Rear Privacy Sunshades & Tinted Glass"
+        ],
+        "status": "ACTIVE"
+    }
+]

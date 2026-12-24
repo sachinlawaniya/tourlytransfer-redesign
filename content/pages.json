@@ -1,7 +1,7 @@
 {
   "/about/": {
-    "title": "About Us | TourlyTransfer",
-    "description": "About Us – TourlyTransfer premium redesign concept.",
+    "title": "About TourlyTransfer | Meet Your Vienna Travel Team",
+    "description": "Get to know the Vienna chauffeur team planning your airport pickup, business travel or private journey. Read about the operator and its approach.",
     "scripts": [
       "site.js"
     ],
@@ -25,8 +25,8 @@
     ]
   },
   "/airport-transfer/": {
-    "title": "Vienna Airport Transfer | TourlyTransfer",
-    "description": "Vienna Airport Transfer – TourlyTransfer premium redesign concept.",
+    "title": "Vienna Airport Transfer | Driver Meets You Inside | TourlyTransfer",
+    "description": "After landing at VIE, find your chauffeur in arrivals and ride directly to your Vienna address. See Mercedes options, flight tracking and pickup details.",
     "scripts": [
       "site.js"
     ],
@@ -50,8 +50,8 @@
     ]
   },
   "/austria-private-transfers/": {
-    "title": "Austria Private Transfers | TourlyTransfer",
-    "description": "Austria Private Transfers – TourlyTransfer premium redesign concept.",
+    "title": "Austria Private Transfers from Vienna | TourlyTransfer",
+    "description": "Book Austria private transfers from Vienna city or Vienna Airport to Graz, Linz, Salzburg, Innsbruck, Semmering, Kitzbühel and Zell am See.",
     "scripts": [
       "site.js"
     ],
@@ -2339,8 +2339,8 @@
     ]
   },
   "/bratislava-day-trip/": {
-    "title": "Bratislava Day Trip | TourlyTransfer",
-    "description": "Bratislava Day Trip – TourlyTransfer premium redesign concept.",
+    "title": "Bratislava Day Trip from Vienna | Travel Direct",
+    "description": "Cross to Bratislava without juggling connections. Plan a private day trip from Vienna around your preferred pickup time and sightseeing stops.",
     "scripts": [
       "site.js"
     ],
@@ -2364,8 +2364,8 @@
     ]
   },
   "/budapest-day-trip/": {
-    "title": "Budapest Day Trip | TourlyTransfer",
-    "description": "Budapest Day Trip – TourlyTransfer premium redesign concept.",
+    "title": "Budapest Day Trip from Vienna | A Private Ride",
+    "description": "Spend your Budapest day on the places you came to see. Travel directly from Vienna by private chauffeur and request a trip suited to your group.",
     "scripts": [
       "site.js"
     ],
@@ -2389,8 +2389,8 @@
     ]
   },
   "/business/": {
-    "title": "For Business | TourlyTransfer",
-    "description": "For Business – TourlyTransfer premium redesign concept.",
+    "title": "Business Transport Vienna | Arrivals to Meetings",
+    "description": "Bring airport arrivals, meetings and executive travel into one transport plan. See how TourlyTransfer can coordinate vehicles around your business day.",
     "scripts": [
       "site.js"
     ],
@@ -2414,8 +2414,8 @@
     ]
   },
   "/cancellation-policy/": {
-    "title": "Cancellation Policy | TourlyTransfer",
-    "description": "Cancellation Policy – TourlyTransfer premium redesign concept.",
+    "title": "Cancellation Policy | Check Your Booking Window",
+    "description": "Plans changed? Review the cancellation windows, waiting times, no-show rules and refund process for your TourlyTransfer service type.",
     "scripts": [
       "site.js"
     ],
@@ -2439,8 +2439,8 @@
     ]
   },
   "/chauffeur-service/": {
-    "title": "Vienna Chauffeur Service | TourlyTransfer",
-    "description": "Vienna Chauffeur Service – TourlyTransfer premium redesign concept.",
+    "title": "Private Chauffeur Vienna | Your Driver on Your Time",
+    "description": "Move between Vienna meetings, VIP arrivals or appointments in a private Mercedes. Compare vehicle classes and hourly hire before planning your day.",
     "scripts": [
       "site.js"
     ],
@@ -2464,8 +2464,8 @@
     ]
   },
   "/contact/": {
-    "title": "Contact | TourlyTransfer",
-    "description": "Contact – TourlyTransfer premium redesign concept.",
+    "title": "Contact TourlyTransfer | Questions Before You Ride?",
+    "description": "Need to discuss a pickup, luggage, child seat or booking change? Reach the Vienna team by phone, WhatsApp or email and share your travel details.",
     "scripts": [
       "site.js"
     ],
@@ -2489,8 +2489,8 @@
     ]
   },
   "/corporate-chauffeur/": {
-    "title": "Corporate Chauffeur | TourlyTransfer",
-    "description": "Corporate Chauffeur – TourlyTransfer premium redesign concept.",
+    "title": "Corporate Chauffeur Vienna | Keep Your Day Moving",
+    "description": "Arrange airport pickups, client meetings and multi-stop schedules through one Vienna chauffeur team. Find the right vehicle and plan your business travel.",
     "scripts": [
       "site.js"
     ],
@@ -2514,8 +2514,8 @@
     ]
   },
   "/custom-private-tours/": {
-    "title": "Custom Private Tours | TourlyTransfer",
-    "description": "Custom Private Tours – TourlyTransfer premium redesign concept.",
+    "title": "Custom Private Tours Vienna & Austria | TourlyTransfer",
+    "description": "Design your bespoke private chauffeur tour from Vienna across Austria & Central Europe. Flexible multi-stop itineraries in Mercedes luxury vehicles.",
     "scripts": [
       "site.js"
     ],
@@ -2539,8 +2539,8 @@
     ]
   },
   "/event-transportation/": {
-    "title": "Event & Group Transportation | TourlyTransfer",
-    "description": "Event & Group Transportation – TourlyTransfer premium redesign concept.",
+    "title": "Event Transport Vienna | Guests Arrive Together",
+    "description": "Coordinating a wedding or conference? See how Vienna airport pickups, hotel transfers, VIP cars and group vehicles can fit one event schedule.",
     "scripts": [
       "site.js"
     ],
@@ -2564,8 +2564,8 @@
     ]
   },
   "/faq/": {
-    "title": "FAQ | TourlyTransfer",
-    "description": "FAQ – TourlyTransfer premium redesign concept.",
+    "title": "Frequently Asked Questions (FAQ) | TourlyTransfer Vienna",
+    "description": "Frequently asked questions about TourlyTransfer's executive chauffeur service in Vienna. Learn about fixed pricing, flight tracking, child seats, luggage.",
     "scripts": [
       "site.js"
     ],
@@ -2589,8 +2589,8 @@
     ]
   },
   "/fleet/": {
-    "title": "Luxury Vehicle Fleet | TourlyTransfer",
-    "description": "Luxury Vehicle Fleet – TourlyTransfer premium redesign concept.",
+    "title": "Mercedes Chauffeur Fleet Vienna | Room for Your Trip",
+    "description": "Three travellers or seven? Compare the E-Class, S-Class and V-Class by seating, luggage capacity and hourly rate before choosing your Vienna ride.",
     "scripts": [
       "site.js"
     ],
@@ -2614,8 +2614,8 @@
     ]
   },
   "/hallstatt-day-trip/": {
-    "title": "Hallstatt Day Trip | TourlyTransfer",
-    "description": "Hallstatt Day Trip – TourlyTransfer premium redesign concept.",
+    "title": "Vienna to Hallstatt Day Trip | Go at Your Pace",
+    "description": "Travel to Hallstatt in a private car, without changing trains or carrying bags between stations. See the day-trip details and request your journey.",
     "scripts": [
       "site.js"
     ],
@@ -2639,8 +2639,8 @@
     ]
   },
   "/hourly-chauffeur/": {
-    "title": "Hourly Chauffeur Service | TourlyTransfer",
-    "description": "Hourly Chauffeur Service – TourlyTransfer premium redesign concept.",
+    "title": "Hourly Chauffeur Vienna | One Driver, Every Stop",
+    "description": "Meetings, shopping and dinner in one day? Keep the same car and chauffeur while you move around Vienna. Check vehicle rates and the 3-hour minimum.",
     "scripts": [
       "site.js"
     ],
@@ -2664,8 +2664,8 @@
     ]
   },
   "/impressum/": {
-    "title": "Impressum | TourlyTransfer",
-    "description": "Impressum – TourlyTransfer premium redesign concept.",
+    "title": "TourlyTransfer Impressum | Company & Contact Details",
+    "description": "Looking for the business behind the service? Find TourlyTransfer's Vienna address, contact information, trade details and VAT ID here.",
     "scripts": [
       "site.js"
     ],
@@ -2729,8 +2729,8 @@
     ]
   },
   "/prague-day-trip/": {
-    "title": "Prague Day Trip | TourlyTransfer",
-    "description": "Prague Day Trip – TourlyTransfer premium redesign concept.",
+    "title": "Prague Day Trip from Vienna | Direct Private Car",
+    "description": "Visit Prague from Vienna without switching trains. Explore a private day-trip route, choose your pickup time and request a schedule for your group.",
     "scripts": [
       "site.js"
     ],
@@ -2754,8 +2754,8 @@
     ]
   },
   "/privacy-policy/": {
-    "title": "Privacy Policy | TourlyTransfer",
-    "description": "Privacy Policy – TourlyTransfer premium redesign concept.",
+    "title": "Privacy Policy | How TourlyTransfer Uses Your Data",
+    "description": "See what booking and contact information TourlyTransfer collects, how it is used and stored, and how to ask about your personal data.",
     "scripts": [
       "site.js"
     ],
@@ -2804,8 +2804,8 @@
     ]
   },
   "/salzburg-day-trip/": {
-    "title": "Salzburg Day Trip | TourlyTransfer",
-    "description": "Salzburg Day Trip – TourlyTransfer premium redesign concept.",
+    "title": "Vienna to Salzburg Day Trip | More Time to Explore",
+    "description": "Make your Salzburg visit fit your schedule. Travel from Vienna by private chauffeur, explore the day-trip details and request your itinerary.",
     "scripts": [
       "site.js"
     ],
@@ -2829,8 +2829,8 @@
     ]
   },
   "/services/": {
-    "title": "Services | TourlyTransfer",
-    "description": "Services – TourlyTransfer premium redesign concept.",
+    "title": "Vienna Chauffeur Services | Find Your Right Ride",
+    "description": "Airport arrival, a packed meeting day or a group event? See which private chauffeur service fits your itinerary, passengers and luggage in Vienna.",
     "scripts": [
       "site.js"
     ],
@@ -2854,8 +2854,8 @@
     ]
   },
   "/terms/": {
-    "title": "Terms of Service | TourlyTransfer",
-    "description": "Terms of Service – TourlyTransfer premium redesign concept.",
+    "title": "Terms of Service | Know Before You Book",
+    "description": "Read how TourlyTransfer handles quotes, booking confirmation, passenger responsibilities and corporate travel before you arrange a journey.",
     "scripts": [
       "site.js"
     ],
@@ -2879,8 +2879,8 @@
     ]
   },
   "/vienna-bratislava-transfer/": {
-    "title": "Vienna to Bratislava Transfer | TourlyTransfer",
-    "description": "Vienna to Bratislava Transfer – TourlyTransfer premium redesign concept.",
+    "title": "Vienna to Bratislava Transfer | Direct Pickup",
+    "description": "Cross the border in one private car, from your Vienna pickup point to your Bratislava address. See vehicle options and plan your ride.",
     "scripts": [
       "site.js"
     ],
@@ -2904,8 +2904,8 @@
     ]
   },
   "/vienna-budapest-transfer/": {
-    "title": "Vienna to Budapest Transfer | TourlyTransfer",
-    "description": "Vienna to Budapest Transfer – TourlyTransfer premium redesign concept.",
+    "title": "Vienna to Budapest Transfer | One Car All the Way",
+    "description": "Skip station changes and travel from your Vienna pickup to a Budapest address in one private vehicle. Compare classes and plan your transfer.",
     "scripts": [
       "site.js"
     ],
@@ -2929,8 +2929,8 @@
     ]
   },
   "/vienna-graz-transfer/": {
-    "title": "Vienna to Graz Transfer | TourlyTransfer",
-    "description": "Vienna to Graz Transfer – TourlyTransfer premium redesign concept.",
+    "title": "Vienna to Graz Private Transfer | Mercedes Chauffeur",
+    "description": "Travel from your Vienna hotel or airport to your address in Graz. Book a private Mercedes with space checked for your bags and child seats. Get your fixed quote.",
     "scripts": [
       "site.js"
     ],
@@ -2954,8 +2954,8 @@
     ]
   },
   "/vienna-innsbruck-transfer/": {
-    "title": "Vienna to Innsbruck Transfer | TourlyTransfer",
-    "description": "Vienna to Innsbruck Transfer – TourlyTransfer premium redesign concept.",
+    "title": "Vienna to Innsbruck Private Transfer | Mercedes Chauffeur",
+    "description": "Travel from Vienna city or airport straight to your Innsbruck hotel in a private Mercedes. Plan space for bags, child seats and comfort stops. Get a fixed quote.",
     "scripts": [
       "site.js"
     ],
@@ -2979,8 +2979,8 @@
     ]
   },
   "/vienna-kitzbuhel-transfer/": {
-    "title": "Vienna to Kitzbühel Transfer | TourlyTransfer",
-    "description": "Vienna to Kitzbühel Transfer – TourlyTransfer premium redesign concept.",
+    "title": "Vienna to Kitzbühel Private Transfer | Mercedes Chauffeur",
+    "description": "Book your Vienna to Kitzbühel private transfer with TourlyTransfer. Private Mercedes chauffeur service from Vienna or Vienna Airport with ski equipment.",
     "scripts": [
       "site.js"
     ],
@@ -3004,8 +3004,8 @@
     ]
   },
   "/vienna-linz-transfer/": {
-    "title": "Vienna to Linz Transfer | TourlyTransfer",
-    "description": "Vienna to Linz Transfer – TourlyTransfer premium redesign concept.",
+    "title": "Vienna to Linz Private Transfer | Mercedes Chauffeur",
+    "description": "Book a Vienna to Linz private transfer from your hotel, home, office or the airport to your address in Linz. Bringing several suitcases or travelling with.",
     "scripts": [
       "site.js"
     ],
@@ -3029,8 +3029,8 @@
     ]
   },
   "/vienna-prague-transfer/": {
-    "title": "Vienna to Prague Transfer | TourlyTransfer",
-    "description": "Vienna to Prague Transfer – TourlyTransfer premium redesign concept.",
+    "title": "Vienna to Prague Transfer | No Station Changes",
+    "description": "Travel from Vienna to Prague in one private car, with pickup and drop-off at your chosen addresses. Check the route and vehicle options.",
     "scripts": [
       "site.js"
     ],
@@ -3054,8 +3054,8 @@
     ]
   },
   "/vienna-salzburg-transfer/": {
-    "title": "Vienna to Salzburg Transfer | TourlyTransfer",
-    "description": "Vienna to Salzburg Transfer – TourlyTransfer premium redesign concept.",
+    "title": "Vienna to Salzburg Transfer | Door to Door",
+    "description": "Leave from your Vienna address and ride straight to Salzburg with one chauffeur. See vehicle choices, route details and a fixed-price option.",
     "scripts": [
       "site.js"
     ],
@@ -3079,8 +3079,8 @@
     ]
   },
   "/vienna-semmering-rax-ski-transfer/": {
-    "title": "Vienna to Semmering & Rax | TourlyTransfer",
-    "description": "Vienna to Semmering & Rax – TourlyTransfer premium redesign concept.",
+    "title": "Vienna to Semmering Ski Transfer | Mercedes Chauffeur",
+    "description": "Book a private Mercedes from Vienna city or airport to Semmering or Rax. Get a fixed quote with space checked for your passengers, ski bags and child seats.",
     "scripts": [
       "site.js"
     ],
@@ -3104,8 +3104,8 @@
     ]
   },
   "/vienna-sightseeing-tour/": {
-    "title": "Vienna Sightseeing Tour | TourlyTransfer",
-    "description": "Vienna Sightseeing Tour – TourlyTransfer premium redesign concept.",
+    "title": "Private Vienna Sightseeing | See the City Your Way",
+    "description": "Want more time at the places you care about? Explore a private Vienna sightseeing tour by chauffeur and request an itinerary around your interests.",
     "scripts": [
       "site.js"
     ],
@@ -3129,8 +3129,8 @@
     ]
   },
   "/vienna-zell-am-see-kaprun-transfer/": {
-    "title": "Vienna to Zell am See & Kaprun | TourlyTransfer",
-    "description": "Vienna to Zell am See & Kaprun – TourlyTransfer premium redesign concept.",
+    "title": "Vienna to Zell am See & Kaprun Transfer | Mercedes Chauffeur",
+    "description": "Book your Vienna to Zell am See private transfer with TourlyTransfer. Private Mercedes chauffeur service from Vienna or Vienna Airport with luggage and ski.",
     "scripts": [
       "site.js"
     ],
@@ -3154,8 +3154,8 @@
     ]
   },
   "/wachau-valley-day-trip/": {
-    "title": "Wachau Valley Day Trip | TourlyTransfer",
-    "description": "Wachau Valley Day Trip – TourlyTransfer premium redesign concept.",
+    "title": "Wachau Valley Day Trip | Your Stops, Your Schedule",
+    "description": "From Vienna to the Wachau Valley, choose the places you want to see and travel by private chauffeur. Explore the trip and request your itinerary.",
     "scripts": [
       "site.js"
     ],

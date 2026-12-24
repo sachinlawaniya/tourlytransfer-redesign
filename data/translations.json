@@ -1,0 +1,50 @@
+{
+    "de": {
+        "hero_title": "Erstklassiger Chauffeurservice in Wien",
+        "hero_subtitle": "Erleben Sie maßgeschneiderte Flughafentransfers und private Tagesausflüge auf höchstem Niveau in luxuriösen Mercedes-Benz Fahrzeugen.",
+        "cta_book": "JETZT FAHRT BUCHEN",
+        "cta_fleet": "FLOTTE ANSEHEN",
+        "badge_service": "LIZENZIERTER CHAUFFEURSERVICE WIEN",
+        "meta_title": "Chauffeurservice Wien | Exklusive Flughafentransfers & Tagesausflüge"
+    },
+    "fr": {
+        "hero_title": "Service de Chauffeur Privé Haut de Gamme à Vienne",
+        "hero_subtitle": "Profitez de transferts aéroport sans stress et de circuits privés sur mesure en véhicules Mercedes-Benz avec chauffeurs professionnels.",
+        "cta_book": "RÉSERVER VOTRE CHAUFFEUR",
+        "cta_fleet": "DÉCOUVRIR LA FLOTTE",
+        "badge_service": "SERVICE CHAUFFEUR OFFICIEL DE VIENNE",
+        "meta_title": "Chauffeur Privé Vienne | Transferts Aéroport & Excursions de Luxe"
+    },
+    "it": {
+        "hero_title": "Servizio Chauffeur Esclusivo a Vienna",
+        "hero_subtitle": "Trasferimenti aeroportuali privati e tour giornalieri esclusivi in Austria a bordo di berline di lusso Mercedes-Benz.",
+        "cta_book": "PRENOTA ORA",
+        "cta_fleet": "ESPLORA LA FLOTTA",
+        "badge_service": "CHAUFFEUR PRIVATO UFFICIALE A VIENNA",
+        "meta_title": "Autista Privato Vienna | Transfer Aeroporto e Tour in Mercedes"
+    },
+    "es": {
+        "hero_title": "Servicio de Chófer Privado de Lujo en Viena",
+        "hero_subtitle": "Traslados ejecutivos al aeropuerto y excursiones privadas a Hallstatt y Salzburgo con chóferes profesionales en Mercedes-Benz.",
+        "cta_book": "RESERVAR TRASLADO",
+        "cta_fleet": "VER FLOTA",
+        "badge_service": "SERVICIO DE CHÓFER OFICIAL EN VIENA",
+        "meta_title": "Chófer Privado en Viena | Traslados de Aeropuerto y Tours"
+    },
+    "ar": {
+        "hero_title": "خدمة سائق خاص فاخر في فيينا",
+        "hero_subtitle": "استمتع بأرقى خدمات التوصيل من مطار فيينا والرحلات اليومية الخاصة بسيارات مرسيدس بنز الفاخرة وسائقين محترفين.",
+        "cta_book": "احجز رحلتك الآن",
+        "cta_fleet": "استكشف أسطول السيارات",
+        "badge_service": "خدمة السائق الخاص المعتمدة في فيينا",
+        "meta_title": "سائق خاص في فيينا | توصيل مطار فيينا وجولات خاصة"
+    },
+    "zh": {
+        "hero_title": "维也纳顶级私人专车与司导服务",
+        "hero_subtitle": "维也纳国际机场接送机、哈尔施塔特及萨尔茨堡专属一日游，尽享梅赛德斯-奔驰尊贵座驾与专业服务。",
+        "cta_book": "立即预订专车",
+        "cta_fleet": "查看豪华车队",
+        "badge_service": "维也纳官方认证行政专车服务",
+        "meta_title": "维也纳私人专车司机 | 机场接送机与定制一日游"
+    }
+}

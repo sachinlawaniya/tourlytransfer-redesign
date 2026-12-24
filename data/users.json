@@ -1,0 +1,30 @@
+[
+    {
+        "id": "usr_master_admin",
+        "name": "TourlyTransfer Super Admin",
+        "email": "admin@tourlytransfer.com",
+        "password_hash": "$2y$10$c64Z1CE06oUrpbkUGxmk3.RklVgVu7nRRmjlQMiBkhlcwUKeNToYC",
+        "role": "SUPER_ADMIN",
+        "permissions": [
+            "*"
+        ],
+        "isActive": true,
+        "createdAt": "2026-11-17 00:00:00",
+        "lastLogin": "2026-12-05 10:06:26"
+    },
+    {
+        "id": "usr_201d36347a62",
+        "name": "Ishrar",
+        "email": "dscary96@gmail.com",
+        "password_hash": "$2y$10$APPw9ThRTlquJymT/OUkGuBN4VIBW9YbRwBeY71aHCFtQ88sBMyh.",
+        "role": "CUSTOM",
+        "permissions": [
+            "blogs",
+            "cms",
+            "seo"
+        ],
+        "isActive": true,
+        "createdAt": "2026-11-17 19:47:35",
+        "lastLogin": "2026-12-05T14:29:20+00:00"
+    }
+]
