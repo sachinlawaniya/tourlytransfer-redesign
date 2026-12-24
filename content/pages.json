@@ -24,31 +24,6 @@
       }
     ]
   },
-  "/airport-transfer/": {
-    "title": "Vienna Airport Transfer | Driver Meets You Inside | TourlyTransfer",
-    "description": "After landing at VIE, find your chauffeur in arrivals and ride directly to your Vienna address. See Mercedes options, flight tracking and pickup details.",
-    "scripts": [
-      "site.js"
-    ],
-    "parts": [
-      {
-        "kind": "div",
-        "fragment": "35d7cdf31b1976ee0cd7"
-      },
-      {
-        "kind": "header",
-        "fragment": "38aeb547d855d427204c"
-      },
-      {
-        "kind": "main",
-        "fragment": "bdc1e259e994b16cd842"
-      },
-      {
-        "kind": "footer",
-        "fragment": "1642ad044cef9d114ceb"
-      }
-    ]
-  },
   "/austria-private-transfers/": {
     "title": "Austria Private Transfers from Vienna | TourlyTransfer",
     "description": "Book Austria private transfers from Vienna city or Vienna Airport to Graz, Linz, Salzburg, Innsbruck, Semmering, Kitzbühel and Zell am See.",
@@ -2438,31 +2413,6 @@
       }
     ]
   },
-  "/chauffeur-service/": {
-    "title": "Private Chauffeur Vienna | Your Driver on Your Time",
-    "description": "Move between Vienna meetings, VIP arrivals or appointments in a private Mercedes. Compare vehicle classes and hourly hire before planning your day.",
-    "scripts": [
-      "site.js"
-    ],
-    "parts": [
-      {
-        "kind": "div",
-        "fragment": "35d7cdf31b1976ee0cd7"
-      },
-      {
-        "kind": "header",
-        "fragment": "38aeb547d855d427204c"
-      },
-      {
-        "kind": "main",
-        "fragment": "c5995f56133a1f6ba7cf"
-      },
-      {
-        "kind": "footer",
-        "fragment": "1642ad044cef9d114ceb"
-      }
-    ]
-  },
   "/contact/": {
     "title": "Contact TourlyTransfer | Questions Before You Ride?",
     "description": "Need to discuss a pickup, luggage, child seat or booking change? Reach the Vienna team by phone, WhatsApp or email and share your travel details.",
@@ -2631,31 +2581,6 @@
       {
         "kind": "main",
         "fragment": "fae95a46fe90125385e5"
-      },
-      {
-        "kind": "footer",
-        "fragment": "1642ad044cef9d114ceb"
-      }
-    ]
-  },
-  "/hourly-chauffeur/": {
-    "title": "Hourly Chauffeur Vienna | One Driver, Every Stop",
-    "description": "Meetings, shopping and dinner in one day? Keep the same car and chauffeur while you move around Vienna. Check vehicle rates and the 3-hour minimum.",
-    "scripts": [
-      "site.js"
-    ],
-    "parts": [
-      {
-        "kind": "div",
-        "fragment": "35d7cdf31b1976ee0cd7"
-      },
-      {
-        "kind": "header",
-        "fragment": "38aeb547d855d427204c"
-      },
-      {
-        "kind": "main",
-        "fragment": "2613e22ece6cabaacd21"
       },
       {
         "kind": "footer",
@@ -3171,6 +3096,81 @@
       {
         "kind": "main",
         "fragment": "2ae5a8679a8757beaf19"
+      },
+      {
+        "kind": "footer",
+        "fragment": "1642ad044cef9d114ceb"
+      }
+    ]
+  },
+  "/airport-transfer/": {
+    "title": "Vienna Airport Transfer – Fixed Fare | TourlyTransfer",
+    "description": "Book your private Vienna Airport transfer from €65 with a Mercedes-Benz, fixed fares, flight tracking, meet & greet and 60 minutes of airport waiting.",
+    "scripts": [
+      "site.js"
+    ],
+    "parts": [
+      {
+        "kind": "div",
+        "fragment": "35d7cdf31b1976ee0cd7"
+      },
+      {
+        "kind": "header",
+        "fragment": "38aeb547d855d427204c"
+      },
+      {
+        "kind": "main",
+        "fragment": "bdc1e259e994b16cd842"
+      },
+      {
+        "kind": "footer",
+        "fragment": "1642ad044cef9d114ceb"
+      }
+    ]
+  },
+  "/hourly-chauffeur/": {
+    "title": "Hourly Chauffeur Service Vienna from €55/h | TourlyTransfer",
+    "description": "Book a private chauffeur in Vienna from €55 per hour. Mercedes-Benz vehicles, a 2-hour minimum, 20 km per booked hour and flexible multi-stop travel.",
+    "scripts": [
+      "site.js"
+    ],
+    "parts": [
+      {
+        "kind": "div",
+        "fragment": "35d7cdf31b1976ee0cd7"
+      },
+      {
+        "kind": "header",
+        "fragment": "38aeb547d855d427204c"
+      },
+      {
+        "kind": "main",
+        "fragment": "2613e22ece6cabaacd21"
+      },
+      {
+        "kind": "footer",
+        "fragment": "1642ad044cef9d114ceb"
+      }
+    ]
+  },
+  "/chauffeur-service/": {
+    "title": "Vienna Chauffeur Service from €52/h | TourlyTransfer",
+    "description": "Book a private Vienna chauffeur from €52 per hour (3-hour minimum). Choose a Mercedes-Benz E-Class, S-Class or V-Class for business or private travel.",
+    "scripts": [
+      "site.js"
+    ],
+    "parts": [
+      {
+        "kind": "div",
+        "fragment": "35d7cdf31b1976ee0cd7"
+      },
+      {
+        "kind": "header",
+        "fragment": "38aeb547d855d427204c"
+      },
+      {
+        "kind": "main",
+        "fragment": "c5995f56133a1f6ba7cf"
       },
       {
         "kind": "footer",

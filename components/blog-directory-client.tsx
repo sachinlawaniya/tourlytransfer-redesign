@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from "react";
 import type { PublicBlogSummary } from "@/lib/public-blogs";
+import "@/components/blog-article.css";
 
 export function BlogDirectoryClient({
   blogs,
@@ -58,16 +59,14 @@ export function BlogDirectoryClient({
 
       <div className="blog-grid">
         {filtered.map((blog) => (
-          <article key={blog.slug} className="blog-card">
+          <a key={blog.slug} href={`/${blog.slug}.html/`} className="blog-card blog-card-link">
             <img loading="lazy" src={blog.image} alt={blog.image_alt || blog.title} />
             <div>
               <span className="detail-card-kicker">{blog.category}</span>
               <h3>{blog.title}</h3>
-              <a href={`/${blog.slug}.html/`} className="text-link">
-                Read guide
-              </a>
+              <span className="text-link">Read guide</span>
             </div>
-          </article>
+          </a>
         ))}
       </div>
 

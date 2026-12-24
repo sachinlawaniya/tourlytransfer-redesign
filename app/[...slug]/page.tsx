@@ -4,8 +4,9 @@ import { notFound } from "next/navigation";
 import { TourPage } from "@/components/tour-page";
 import { Markup } from "@/components/markup";
 import { LegacyInteractions } from "@/components/legacy-interactions";
+import { BlogBookingSidebar } from "@/components/blog-booking-sidebar";
 import { pageForSlug, routes, trees } from "@/content/routes";
-import { getPublishedPublicBlog, parseValidJsonLd } from "@/lib/public-blogs";
+import { getPublishedPublicBlog, getRelatedPublicBlogs, parseValidJsonLd } from "@/lib/public-blogs";
 import "@/components/blog-article.css";
 
 type Props = { params: Promise<{ slug: string[] }> };
@@ -46,7 +47,10 @@ export default async function SiteRoute({ params }: Props) {
   if (isBlogArticleSlug(slug)) {
     const { post, dbOnline } = await getPublishedPublicBlog(slug[0]);
     if (post) {
-      const schemaJson = parseValidJsonLd(post.schema_json);
+      const [schemaJson, relatedBlogs] = await Promise.all([
+        Promise.resolve(parseValidJsonLd(post.schema_json)),
+        getRelatedPublicBlogs(post.slug, post.category, 5),
+      ]);
       return (
         <>
           {schemaJson && (
@@ -89,21 +93,56 @@ export default async function SiteRoute({ params }: Props) {
 
             <section className="section inner-section ">
               <div className="wrap">
-                <div className="article-preview blog-article-body">
-                  <div className="blog-article-meta">
-                    <span>By {post.author}</span>
-                    {post.date && <span>Published {post.date}</span>}
-                    <span>{post.read_time}</span>
-                    <span>{post.category}</span>
+                <div className="blog-article-layout">
+                  <div className="article-preview blog-article-body">
+                    <div className="blog-article-meta">
+                      <span>By {post.author}</span>
+                      {post.date && <span>Published {post.date}</span>}
+                      <span>{post.read_time}</span>
+                      <span>{post.category}</span>
+                    </div>
+                    <figure className="blog-featured-media">
+                      <img src={post.image} alt={post.image_alt || post.title} />
+                    </figure>
+                    {post.content ? (
+                      <div dangerouslySetInnerHTML={{ __html: post.content }} />
+                    ) : (
+                      <p>Full guide details are being updated. Contact our concierge for route advice.</p>
+                    )}
                   </div>
-                  <figure className="blog-featured-media">
-                    <img src={post.image} alt={post.image_alt || post.title} />
-                  </figure>
-                  {post.content ? (
-                    <div dangerouslySetInnerHTML={{ __html: post.content }} />
-                  ) : (
-                    <p>Full guide details are being updated. Contact our concierge for route advice.</p>
-                  )}
+
+                  <aside className="blog-sidebar" aria-label="Booking and related travel guides">
+                    <BlogBookingSidebar />
+
+                    {relatedBlogs.length > 0 && (
+                      <div className="blog-sidebar-card">
+                        <span className="detail-card-kicker">RELATED GUIDES</span>
+                        <h3>Continue Reading</h3>
+                        <div className="blog-related-list">
+                          {relatedBlogs.map((rel) => (
+                            <a
+                              key={rel.slug}
+                              href={`/${rel.slug}.html/`}
+                              className="blog-related-item"
+                            >
+                              <img src={rel.image} alt={rel.image_alt || rel.title} loading="lazy" />
+                              <div>
+                                <strong>{rel.title}</strong>
+                                <small>
+                                  {rel.category} · {rel.read_time}
+                                </small>
+                              </div>
+                            </a>
+                          ))}
+                        </div>
+                        <div style={{ marginTop: 14 }}>
+                          <a href="/blog/" className="text-link">
+                            View all travel guides
+                          </a>
+                        </div>
+                      </div>
+                    )}
+                  </aside>
                 </div>
 
                 <div className="page-section-head">
@@ -133,7 +172,8 @@ export default async function SiteRoute({ params }: Props) {
             </section>
           </main>
           <Markup tree={trees["1642ad044cef9d114ceb"]} />
-          <LegacyInteractions scripts={["site.js"]} />
+          <Markup tree={trees["adea026a3b8e2b4901fc"]} />
+          <LegacyInteractions scripts={["site.js", "data.js", "app.js"]} />
         </>
       );
     }

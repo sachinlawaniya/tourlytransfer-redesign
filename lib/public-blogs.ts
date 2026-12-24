@@ -67,8 +67,43 @@ export function resolveBlogCoverImage(
   return FALLBACK_IMAGES[Math.abs(index) % FALLBACK_IMAGES.length];
 }
 
+function stripTagStylesAndAttrs(fragment: string): string {
+  return fragment
+    .replace(/\sstyle\s*=\s*(?:"[^"]*"|'[^']*')/gi, "")
+    .replace(/\s(?:width|height|valign|align|bgcolor|border|cellpadding|cellspacing|data-path-to-node)\s*=\s*(?:"[^"]*"|'[^']*'|[^\s>]+)/gi, "");
+}
+
+function normalizeBlogTables(html: string): string {
+  return html.replace(/<table\b[^>]*>([\s\S]*?)<\/table>/gi, (_full, innerRaw: string) => {
+    let inner = innerRaw.replace(/<colgroup\b[^>]*>[\s\S]*?<\/colgroup>/gi, "");
+    inner = stripTagStylesAndAttrs(inner);
+
+    const hasThead = /<thead\b/i.test(inner);
+    if (hasThead) {
+      inner = inner.replace(/<thead\b[^>]*>([\s\S]*?)<\/thead>/i, (_t, thInner: string) => {
+        const promoted = thInner
+          .replace(/<td(\b[^>]*)>/gi, "<th$1>")
+          .replace(/<\/td>/gi, "</th>");
+        return `<thead>${promoted}</thead>`;
+      });
+    } else {
+      const strippedWrapper = inner.replace(/<\/?tbody\b[^>]*>/gi, "");
+      const firstRowMatch = strippedWrapper.match(/^\s*(<tr\b[^>]*>[\s\S]*?<\/tr>)([\s\S]*)$/i);
+      if (firstRowMatch) {
+        const headRow = firstRowMatch[1]
+          .replace(/<td(\b[^>]*)>/gi, "<th$1>")
+          .replace(/<\/td>/gi, "</th>");
+        const restRows = firstRowMatch[2].trim();
+        inner = `<thead>${headRow}</thead>${restRows ? `<tbody>${restRows}</tbody>` : ""}`;
+      }
+    }
+
+    return `<div class="blog-table-scroll"><table>${inner}</table></div>`;
+  });
+}
+
 export function sanitizeBlogHtml(html: string): string {
-  return String(html || "")
+  const cleaned = String(html || "")
     .replace(/<script\b[^<]*(?:(?!<\/script>)<[^<]*)*<\/script>/gi, "")
     .replace(/<iframe\b[^<]*(?:(?!<\/iframe>)<[^<]*)*<\/iframe>/gi, "")
     .replace(/<object\b[^<]*(?:(?!<\/object>)<[^<]*)*<\/object>/gi, "")
@@ -76,6 +111,8 @@ export function sanitizeBlogHtml(html: string): string {
     .replace(/href\s*=\s*(["'])\s*javascript:[^"']*\1/gi, 'href="#"')
     .replace(/^(?:\s*<(?:h1|p)[^>]*>\s*(?:<br\s*\/?>|\s|&nbsp;)*<\/(?:h1|p)>\s*)+/i, "")
     .trim();
+
+  return normalizeBlogTables(cleaned);
 }
 
 export function parseValidJsonLd(raw: string | undefined): string | null {
@@ -116,6 +153,22 @@ export async function listPublishedPublicBlogs(): Promise<{
 
   const categories = Array.from(new Set(published.map((b) => b.category)));
   return { blogs: published, categories, dbOnline };
+}
+
+export async function getRelatedPublicBlogs(
+  currentSlug: string,
+  category: string,
+  limit = 5
+): Promise<PublicBlogSummary[]> {
+  const { blogs } = await listPublishedPublicBlogs();
+  const normalizedSlug = currentSlug.replace(/^blog-/, "").replace(/\.html$/, "");
+  const catLower = category.trim().toLowerCase();
+  const others = blogs.filter(
+    (b) => b.slug.replace(/^blog-/, "").replace(/\.html$/, "") !== normalizedSlug
+  );
+  const sameCategory = others.filter((b) => b.category.toLowerCase() === catLower);
+  const rest = others.filter((b) => b.category.toLowerCase() !== catLower);
+  return [...sameCategory, ...rest].slice(0, limit);
 }
 
 export async function getPublishedPublicBlog(slugOrPath: string): Promise<{
