@@ -72,4 +72,19 @@
 
  qa('[data-faq-filter]').forEach(btn=>btn.addEventListener('click',()=>{qa('[data-faq-filter]').forEach(b=>b.classList.toggle('active',b===btn));qa('[data-faq-category]').forEach(d=>{d.hidden=btn.dataset.faqFilter!=='All'&&d.dataset.faqCategory!==btn.dataset.faqFilter})}));
  const search=q('#blogSearch');if(search){let category='All';const update=()=>{const query=search.value.trim().toLowerCase();let count=0;qa('[data-blog-title]').forEach(card=>{const yes=(category==='All'||category===card.dataset.blogCategory)&&card.dataset.blogTitle.includes(query);card.hidden=!yes;if(yes)count++});q('#blogCount').textContent=count+' guide'+(count===1?'':'s');q('#blogEmpty').hidden=count!==0};search.addEventListener('input',update);qa('[data-blog-filter]').forEach(b=>b.addEventListener('click',()=>{category=b.dataset.blogFilter;qa('[data-blog-filter]').forEach(x=>x.classList.toggle('active',x===b));update()}))}
+
+ const curPath=location.pathname||'/';
+ if(curPath.replace(/\/+$/,'')!=='/booking'){
+  qa('a[href]').forEach(a=>{
+   const raw=a.getAttribute('href');
+   if(!raw||raw.startsWith('http')||raw.startsWith('mailto:')||raw.startsWith('tel:')||raw.startsWith('#'))return;
+   try{
+    const url=new URL(raw,location.origin);
+    if(url.origin===location.origin&&url.pathname.replace(/\/+$/,'')==='/booking'&&!url.searchParams.has('from')){
+     url.searchParams.set('from',curPath);
+     a.setAttribute('href',url.pathname+url.search+url.hash);
+    }
+   }catch(_){}
+  });
+ }
 })();

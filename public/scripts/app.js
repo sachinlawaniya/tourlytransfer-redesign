@@ -403,11 +403,75 @@ if(topBtn){
   window.addEventListener('scroll',()=>{topBtn.hidden=window.scrollY<800},{passive:true});
   topBtn.onclick=()=>window.scrollTo({top:0,behavior:'smooth'});
 }
-setMode('transfer');
+
+const PAGE_PREFILLS={
+  '/airport-transfer':{mode:'transfer',pickup:'Vienna Airport (VIE)',drop:'Vienna City Center'},
+  '/services/vienna-airport-transfers':{mode:'transfer',pickup:'Vienna Airport (VIE)',drop:'Vienna City Center'},
+  '/hourly-chauffeur':{mode:'hourly',pickup:'Vienna City Center'},
+  '/services/hourly-chauffeur-service-vienna':{mode:'hourly',pickup:'Vienna City Center'},
+  '/chauffeur-service':{mode:'hourly',pickup:'Vienna City Center',hours:'3'},
+  '/services/vienna-chauffeur-service':{mode:'hourly',pickup:'Vienna City Center',hours:'3'},
+  '/corporate-chauffeur':{mode:'hourly',pickup:'Vienna City Center'},
+  '/vienna-sightseeing-tour':{mode:'tour',tour:'6',pickup:'Vienna City Center'},
+  '/hallstatt-day-trip':{mode:'tour',tour:'0',pickup:'Vienna City Center'},
+  '/salzburg-day-trip':{mode:'tour',tour:'1',pickup:'Vienna City Center'},
+  '/wachau-valley-day-trip':{mode:'tour',tour:'2',pickup:'Vienna City Center'},
+  '/bratislava-day-trip':{mode:'tour',tour:'3',pickup:'Vienna City Center'},
+  '/budapest-day-trip':{mode:'tour',tour:'4',pickup:'Vienna City Center'},
+  '/prague-day-trip':{mode:'tour',tour:'5',pickup:'Vienna City Center'},
+  '/custom-private-tours':{mode:'tour',pickup:'Vienna City Center'},
+  '/vienna-salzburg-transfer':{mode:'transfer',pickup:'Vienna Airport (VIE)',drop:'Salzburg'},
+  '/vienna-graz-transfer':{mode:'transfer',pickup:'Vienna Airport (VIE)',drop:'Graz'},
+  '/vienna-linz-transfer':{mode:'transfer',pickup:'Vienna Airport (VIE)',drop:'Linz'},
+  '/vienna-innsbruck-transfer':{mode:'transfer',pickup:'Vienna Airport (VIE)',drop:'Innsbruck'},
+  '/vienna-kitzbuhel-transfer':{mode:'transfer',pickup:'Vienna Airport (VIE)',drop:'Kitzbühel'},
+  '/vienna-zell-am-see-kaprun-transfer':{mode:'transfer',pickup:'Vienna Airport (VIE)',drop:'Zell am See & Kaprun'},
+  '/vienna-semmering-rax-ski-transfer':{mode:'transfer',pickup:'Vienna Airport (VIE)',drop:'Semmering & Rax'},
+  '/vienna-budapest-transfer':{mode:'transfer',pickup:'Vienna Airport (VIE)',drop:'Budapest'},
+  '/vienna-prague-transfer':{mode:'transfer',pickup:'Vienna Airport (VIE)',drop:'Prague'},
+  '/vienna-bratislava-transfer':{mode:'transfer',pickup:'Vienna Airport (VIE)',drop:'Bratislava'}
+};
+
+function normSourcePath(raw){
+  if(!raw)return '';
+  try{
+    const u=new URL(raw,location.origin);
+    if(u.origin!==location.origin)return '';
+    return u.pathname.replace(/\/+$/,'')||'/';
+  }catch(_){
+    return String(raw).split('?')[0].split('#')[0].replace(/\/+$/,'')||'';
+  }
+}
+
 const qp=new URLSearchParams(location.search);
-const qm=qp.get('mode');if(['transfer','hourly','tour'].includes(qm))setMode(qm);
-if(qp.has('pickup'))$('pickup').value=qp.get('pickup');
-if(qp.has('drop'))$('dropoff').value=qp.get('drop');
-if(qp.has('tour')&&Number(qp.get('tour'))>=0&&Number(qp.get('tour'))<7)$('tour').value=qp.get('tour');
-if(qp.has('hours')&&Array.from($('duration').options).some(o=>o.value===qp.get('hours')))$('duration').value=qp.get('hours');
-if(qp.has('vehicle')&&Number(qp.get('vehicle'))>=0&&Number(qp.get('vehicle'))<4)preferred=Number(qp.get('vehicle'));
+const isBookingPage=location.pathname.replace(/\/+$/,'')==='/booking';
+const fromPath=normSourcePath(qp.get('from'))||normSourcePath(document.referrer);
+const pagePreset=PAGE_PREFILLS[fromPath]||null;
+
+const rawMode=qp.get('mode')||qp.get('service')||(pagePreset?pagePreset.mode:'');
+const resolvedMode=rawMode==='daytrip'?'tour':(['transfer','hourly','tour'].includes(rawMode)?rawMode:'transfer');
+
+if(isBookingPage){
+  const resolvedPickup=qp.get('pickup')??(pagePreset?pagePreset.pickup:'')??'';
+  const resolvedDrop=qp.get('drop')??qp.get('dropoff')??(pagePreset?pagePreset.drop:'')??'';
+  $('pickup').value=resolvedPickup;
+  $('dropoff').value=resolvedDrop;
+}else{
+  if(qp.has('pickup'))$('pickup').value=qp.get('pickup');
+  if(qp.has('drop')||qp.has('dropoff'))$('dropoff').value=qp.get('drop')||qp.get('dropoff');
+}
+
+setMode(resolvedMode);
+
+const qTour=qp.get('tour')??(pagePreset?pagePreset.tour:null);
+if(qTour!==null&&Number(qTour)>=0&&Number(qTour)<7)$('tour').value=String(Number(qTour));
+
+const qHours=qp.get('hours')??(pagePreset?pagePreset.hours:null);
+if(qHours&&Array.from($('duration').options).some(o=>o.value===String(qHours)))$('duration').value=String(qHours);
+
+const qVeh=qp.get('vehicle');
+if(qVeh!==null){
+  const byId=vehicleIds.indexOf(qVeh);
+  if(byId>=0)preferred=byId;
+  else if(qVeh!==''&&Number(qVeh)>=0&&Number(qVeh)<4)preferred=Number(qVeh);
+}
