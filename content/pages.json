@@ -2439,8 +2439,8 @@
     ]
   },
   "/corporate-chauffeur/": {
-    "title": "Corporate Chauffeur Vienna | Keep Your Day Moving",
-    "description": "Arrange airport pickups, client meetings and multi-stop schedules through one Vienna chauffeur team. Find the right vehicle and plan your business travel.",
+    "title": "Corporate Chauffeur Service Vienna | TourlyTransfer",
+    "description": "Corporate chauffeur service in Vienna with Mercedes E, S and V-Class. We meet your guests at VIE and drive them to meetings. Hourly from €55, VAT invoices.",
     "scripts": [
       "site.js"
     ],
@@ -2489,8 +2489,8 @@
     ]
   },
   "/event-transportation/": {
-    "title": "Event Transport Vienna | Guests Arrive Together",
-    "description": "Coordinating a wedding or conference? See how Vienna airport pickups, hotel transfers, VIP cars and group vehicles can fit one event schedule.",
+    "title": "Event & Group Transportation Vienna | TourlyTransfer",
+    "description": "Event and group transportation in Vienna: Mercedes sedans, V-Class and Sprinter for conferences, galas and weddings. One guest list, one fixed quote.",
     "scripts": [
       "site.js"
     ],

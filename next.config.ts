@@ -39,6 +39,26 @@ const config: NextConfig = {
         destination: "/chauffeur-service/",
         permanent: true,
       },
+      {
+        source: "/services/corporate-chauffeur",
+        destination: "/corporate-chauffeur/",
+        permanent: true,
+      },
+      {
+        source: "/services/corporate-chauffeur/",
+        destination: "/corporate-chauffeur/",
+        permanent: true,
+      },
+      {
+        source: "/services/event-transportation",
+        destination: "/event-transportation/",
+        permanent: true,
+      },
+      {
+        source: "/services/event-transportation/",
+        destination: "/event-transportation/",
+        permanent: true,
+      },
     ];
   },
   async rewrites() {

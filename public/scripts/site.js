@@ -23,7 +23,7 @@
 
     const fd=new FormData(form);
     const payload={};
-    fd.forEach((val,key)=>{payload[key]=String(val)});
+    fd.forEach((val,key)=>{if(val instanceof File){if(val.name)payload[key]=val.name}else{payload[key]=String(val)}});
     if(payload.company&&!payload.name){
       payload.name=payload.contact||payload.company;
       payload.service='Corporate Account Application';

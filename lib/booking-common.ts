@@ -267,16 +267,35 @@ export async function createEnquiryRecord(input: Record<string, unknown>) {
   const time = cleanText(input.time ?? "", 20) || "To be confirmed";
   const rawVehicle = cleanText(input.vehicle ?? "Mercedes-Benz E-Class", 100);
   const vehicle = VEHICLE_FRIENDLY_MAP[rawVehicle] || rawVehicle;
-  const pax = Math.max(1, Math.min(16, Number(input.pax ?? 1) || 1));
+  const pax = Math.max(1, Math.min(500, Number(input.pax ?? input.guests ?? 1) || 1));
   const quoteRequired = Boolean(input.quote_required);
   const price = quoteRequired ? 0 : Number(input.price ?? input.quote_amount ?? 0) || 0;
   let notes = cleanText(input.notes ?? input.message ?? "", 1000);
   const tab = cleanText(input.tab ?? "hourly", 40);
+  const venue = cleanText(input.venue ?? "", 200);
+  const pickupArea = cleanText(input.pickup ?? "", 200);
+  const hoursNeeded = cleanText(input.hours ?? "", 60);
+  const guestListFile = cleanText(input.guestList ?? "", 200);
+
+  if (venue || pickupArea || hoursNeeded || guestListFile) {
+    if (!route && (venue || pickupArea)) {
+      route = [pickupArea, venue].filter(Boolean).join(" ➔ ");
+    }
+    notes = [
+      venue ? `Venue: ${venue}` : "",
+      pickupArea ? `Hotel / Pickup Area: ${pickupArea}` : "",
+      hoursNeeded ? `Hours Needed: ${hoursNeeded}` : "",
+      guestListFile ? `Guest List File: ${guestListFile}` : "",
+      notes,
+    ]
+      .filter(Boolean)
+      .join("\n");
+  }
 
   if (input.company) {
     const company = cleanText(input.company, 140);
     const spend = cleanText(input.spend ?? "", 80);
-    service = service || "Corporate Business Account Application";
+    if (!input.service) service = "Corporate Business Account Application";
     route = route || `Corporate Account: ${company}`;
     notes = [
       `Company: ${company}`,
