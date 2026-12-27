@@ -191,6 +191,7 @@ footer{background:#102b44;color:#d2e3f3}
 .back-top{background:#1d64ab;color:white;border:none;border-radius:50%}
 /* Same design language on every core, route and article page. */
 .page-hero{background:linear-gradient(90deg,#0d2946ee 0%,#12375ac9 33%,#142e4b51 72%,#0d2c4219 100%),var(--page-image) center 53%/cover no-repeat;color:#f5faff}
+.page-hero h1{font:400 clamp(34px,3.6vw,54px)/1.08 var(--serif);letter-spacing:-.035em;max-width:850px}
 .page-hero .eyebrow{color:#c5e1fb}
 .page-hero .eyebrow span{background:#c5e1fb}
 .page-hero p:not(.eyebrow){color:#eafbff}
@@ -318,7 +319,7 @@ dialog::backdrop{background:#10253f8c;backdrop-filter:blur(7px)}
  .route-row button{font-size:12px}
  .route-price{font-size:18px}
  .route-tabs button{padding:8px 5px;font-size:12px}
- .page-hero h1{font-size:40px}
+ .page-hero h1{font-size:34px;line-height:1.1}
  .inner-section{padding:40px 0}
  .page-facts strong{font-size:23px}
  .route-card-price strong,.vehicle-detail-price strong{font-size:23px}

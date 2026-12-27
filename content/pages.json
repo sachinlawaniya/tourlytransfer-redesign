@@ -2314,8 +2314,8 @@
     ]
   },
   "/bratislava-day-trip/": {
-    "title": "Bratislava Day Trip from Vienna | Travel Direct",
-    "description": "Cross to Bratislava without juggling connections. Plan a private day trip from Vienna around your preferred pickup time and sightseeing stops.",
+    "title": "Private Vienna to Bratislava Day Trip | TourlyTransfer",
+    "description": "Private Bratislava day trip from €390 per vehicle. See the Castle and Old Town, starting at your Vienna hotel or airport arrivals. Book your date.",
     "scripts": [
       "site.js"
     ],
@@ -2339,8 +2339,8 @@
     ]
   },
   "/budapest-day-trip/": {
-    "title": "Budapest Day Trip from Vienna | A Private Ride",
-    "description": "Spend your Budapest day on the places you came to see. Travel directly from Vienna by private chauffeur and request a trip suited to your group.",
+    "title": "Private Vienna to Budapest Full Day Trip | TourlyTransfer",
+    "description": "Private Budapest day trip to Gellért Hill, Castle Hill and Parliament, with about 5 hours in the city. Get your quote today.",
     "scripts": [
       "site.js"
     ],
@@ -2464,8 +2464,8 @@
     ]
   },
   "/custom-private-tours/": {
-    "title": "Custom Private Tours Vienna & Austria | TourlyTransfer",
-    "description": "Design your bespoke private chauffeur tour from Vienna across Austria & Central Europe. Flexible multi-stop itineraries in Mercedes luxury vehicles.",
+    "title": "Custom Private Tours from Vienna Your Way | TourlyTransfer",
+    "description": "Plan your custom private tour from Vienna. Lakes, castles or another country with your own chauffeur and a fixed quote before you book.",
     "scripts": [
       "site.js"
     ],
@@ -2564,8 +2564,8 @@
     ]
   },
   "/hallstatt-day-trip/": {
-    "title": "Vienna to Hallstatt Day Trip | Go at Your Pace",
-    "description": "Travel to Hallstatt in a private car, without changing trains or carrying bags between stations. See the day-trip details and request your journey.",
+    "title": "Vienna to Hallstatt Day Trip with Lake Stop | TourlyTransfer",
+    "description": "Private Hallstatt day trip with door pickup, coffee by Lake Wolfgang and about 3 hours in the village at your own pace. Get your instant quote.",
     "scripts": [
       "site.js"
     ],
@@ -2654,8 +2654,8 @@
     ]
   },
   "/prague-day-trip/": {
-    "title": "Prague Day Trip from Vienna | Direct Private Car",
-    "description": "Visit Prague from Vienna without switching trains. Explore a private day-trip route, choose your pickup time and request a schedule for your group.",
+    "title": "Private Vienna to Prague Castle Day Trip | TourlyTransfer",
+    "description": "Private Prague day trip starting at the Castle. Walk down over Charles Bridge to the Old Town, where your chauffeur meets you. Book your date.",
     "scripts": [
       "site.js"
     ],
@@ -2729,8 +2729,8 @@
     ]
   },
   "/salzburg-day-trip/": {
-    "title": "Vienna to Salzburg Day Trip | More Time to Explore",
-    "description": "Make your Salzburg visit fit your schedule. Travel from Vienna by private chauffeur, explore the day-trip details and request your itinerary.",
+    "title": "Private Vienna to Salzburg Day Trip | TourlyTransfer",
+    "description": "Private Salzburg day trip from Vienna with about 4.5 hours in the city. Return the same day or stay there with your bags. Get your quote.",
     "scripts": [
       "site.js"
     ],
@@ -3029,8 +3029,8 @@
     ]
   },
   "/vienna-sightseeing-tour/": {
-    "title": "Private Vienna Sightseeing | See the City Your Way",
-    "description": "Want more time at the places you care about? Explore a private Vienna sightseeing tour by chauffeur and request an itinerary around your interests.",
+    "title": "Private Vienna Sightseeing Tour with Pickup | TourlyTransfer",
+    "description": "Private Vienna sightseeing tour with hotel, airport or river cruise pickup. See the Hofburg and Belvedere. Half day from €208 per vehicle.",
     "scripts": [
       "site.js"
     ],
