@@ -139,6 +139,176 @@ const config: NextConfig = {
         destination: "/custom-private-tours/",
         permanent: true,
       },
+      {
+        source: "/services/austria-private-transfers",
+        destination: "/austria-private-transfers/",
+        permanent: true,
+      },
+      {
+        source: "/services/austria-private-transfers/",
+        destination: "/austria-private-transfers/",
+        permanent: true,
+      },
+      {
+        source: "/services/vienna-to-graz-transfer",
+        destination: "/vienna-graz-transfer/",
+        permanent: true,
+      },
+      {
+        source: "/services/vienna-to-graz-transfer/",
+        destination: "/vienna-graz-transfer/",
+        permanent: true,
+      },
+      {
+        source: "/services/vienna-graz-transfer",
+        destination: "/vienna-graz-transfer/",
+        permanent: true,
+      },
+      {
+        source: "/services/vienna-graz-transfer/",
+        destination: "/vienna-graz-transfer/",
+        permanent: true,
+      },
+      {
+        source: "/services/vienna-to-linz-transfer",
+        destination: "/vienna-linz-transfer/",
+        permanent: true,
+      },
+      {
+        source: "/services/vienna-to-linz-transfer/",
+        destination: "/vienna-linz-transfer/",
+        permanent: true,
+      },
+      {
+        source: "/services/vienna-linz-transfer",
+        destination: "/vienna-linz-transfer/",
+        permanent: true,
+      },
+      {
+        source: "/services/vienna-linz-transfer/",
+        destination: "/vienna-linz-transfer/",
+        permanent: true,
+      },
+      {
+        source: "/services/vienna-semmering-rax-ski-transfer",
+        destination: "/vienna-semmering-rax-ski-transfer/",
+        permanent: true,
+      },
+      {
+        source: "/services/vienna-semmering-rax-ski-transfer/",
+        destination: "/vienna-semmering-rax-ski-transfer/",
+        permanent: true,
+      },
+      {
+        source: "/services/vienna-to-semmering-ski-transfer",
+        destination: "/vienna-semmering-rax-ski-transfer/",
+        permanent: true,
+      },
+      {
+        source: "/services/vienna-to-semmering-ski-transfer/",
+        destination: "/vienna-semmering-rax-ski-transfer/",
+        permanent: true,
+      },
+      {
+        source: "/services/vienna-to-innsbruck-transfer",
+        destination: "/vienna-innsbruck-transfer/",
+        permanent: true,
+      },
+      {
+        source: "/services/vienna-to-innsbruck-transfer/",
+        destination: "/vienna-innsbruck-transfer/",
+        permanent: true,
+      },
+      {
+        source: "/services/vienna-innsbruck-transfer",
+        destination: "/vienna-innsbruck-transfer/",
+        permanent: true,
+      },
+      {
+        source: "/services/vienna-innsbruck-transfer/",
+        destination: "/vienna-innsbruck-transfer/",
+        permanent: true,
+      },
+      {
+        source: "/services/vienna-to-kitzbuhel-transfer",
+        destination: "/vienna-kitzbuhel-transfer/",
+        permanent: true,
+      },
+      {
+        source: "/services/vienna-to-kitzbuhel-transfer/",
+        destination: "/vienna-kitzbuhel-transfer/",
+        permanent: true,
+      },
+      {
+        source: "/services/vienna-kitzbuhel-transfer",
+        destination: "/vienna-kitzbuhel-transfer/",
+        permanent: true,
+      },
+      {
+        source: "/services/vienna-kitzbuhel-transfer/",
+        destination: "/vienna-kitzbuhel-transfer/",
+        permanent: true,
+      },
+      {
+        source: "/services/vienna-to-zell-am-see-kaprun-transfer",
+        destination: "/vienna-zell-am-see-kaprun-transfer/",
+        permanent: true,
+      },
+      {
+        source: "/services/vienna-to-zell-am-see-kaprun-transfer/",
+        destination: "/vienna-zell-am-see-kaprun-transfer/",
+        permanent: true,
+      },
+      {
+        source: "/services/vienna-zell-am-see-kaprun-transfer",
+        destination: "/vienna-zell-am-see-kaprun-transfer/",
+        permanent: true,
+      },
+      {
+        source: "/services/vienna-zell-am-see-kaprun-transfer/",
+        destination: "/vienna-zell-am-see-kaprun-transfer/",
+        permanent: true,
+      },
+      {
+        source: "/services/vienna-to-salzburg-transfer",
+        destination: "/vienna-salzburg-transfer/",
+        permanent: true,
+      },
+      {
+        source: "/services/vienna-to-salzburg-transfer/",
+        destination: "/vienna-salzburg-transfer/",
+        permanent: true,
+      },
+      {
+        source: "/services/vienna-salzburg-transfer",
+        destination: "/vienna-salzburg-transfer/",
+        permanent: true,
+      },
+      {
+        source: "/services/vienna-salzburg-transfer/",
+        destination: "/vienna-salzburg-transfer/",
+        permanent: true,
+      },
+      {
+        source: "/services/vienna-to-budapest-transfer",
+        destination: "/vienna-budapest-transfer/",
+        permanent: true,
+      },
+      {
+        source: "/services/vienna-to-budapest-transfer/",
+        destination: "/vienna-budapest-transfer/",
+        permanent: true,
+      },
+      {
+        source: "/services/vienna-budapest-transfer",
+        destination: "/vienna-budapest-transfer/",
+        permanent: true,
+      },
+      {
+        source: "/services/vienna-budapest-transfer/",
+        destination: "/vienna-budapest-transfer/",
+        permanent: true,
+      },
     ];
   },
   async rewrites() {

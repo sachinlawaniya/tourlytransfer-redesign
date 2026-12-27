@@ -274,16 +274,20 @@ export async function createEnquiryRecord(input: Record<string, unknown>) {
   const tab = cleanText(input.tab ?? "hourly", 40);
   const venue = cleanText(input.venue ?? "", 200);
   const pickupArea = cleanText(input.pickup ?? "", 200);
+  const dropoffArea = cleanText(input.dropoff ?? "", 200);
+  const flightNumber = cleanText(input.flight ?? "", 60);
   const hoursNeeded = cleanText(input.hours ?? "", 60);
   const guestListFile = cleanText(input.guestList ?? "", 200);
 
-  if (venue || pickupArea || hoursNeeded || guestListFile) {
-    if (!route && (venue || pickupArea)) {
-      route = [pickupArea, venue].filter(Boolean).join(" ➔ ");
+  if (venue || pickupArea || dropoffArea || flightNumber || hoursNeeded || guestListFile) {
+    if (!route && (pickupArea || dropoffArea || venue)) {
+      route = [pickupArea, dropoffArea || venue].filter(Boolean).join(" ➔ ");
     }
     notes = [
       venue ? `Venue: ${venue}` : "",
-      pickupArea ? `Hotel / Pickup Area: ${pickupArea}` : "",
+      pickupArea ? `Pickup Address: ${pickupArea}` : "",
+      dropoffArea ? `Destination Address: ${dropoffArea}` : "",
+      flightNumber ? `Flight Number: ${flightNumber}` : "",
       hoursNeeded ? `Hours Needed: ${hoursNeeded}` : "",
       guestListFile ? `Guest List File: ${guestListFile}` : "",
       notes,

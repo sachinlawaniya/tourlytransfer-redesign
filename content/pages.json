@@ -2829,8 +2829,8 @@
     ]
   },
   "/vienna-budapest-transfer/": {
-    "title": "Vienna to Budapest Transfer | One Car All the Way",
-    "description": "Skip station changes and travel from your Vienna pickup to a Budapest address in one private vehicle. Compare classes and plan your transfer.",
+    "title": "Private Vienna to Budapest Transfer | TourlyTransfer",
+    "description": "Private Vienna to Budapest transfer from €546 per vehicle. Tolls and both vignettes included, one vehicle all the way to your door. Get your quote.",
     "scripts": [
       "site.js"
     ],
@@ -2854,8 +2854,8 @@
     ]
   },
   "/vienna-graz-transfer/": {
-    "title": "Vienna to Graz Private Transfer | Mercedes Chauffeur",
-    "description": "Travel from your Vienna hotel or airport to your address in Graz. Book a private Mercedes with space checked for your bags and child seats. Get your fixed quote.",
+    "title": "Private Vienna to Graz Chauffeur Transfer | TourlyTransfer",
+    "description": "Private Vienna to Graz transfer from €390 per vehicle. Pickup at your hotel or Vienna Airport and drop off at your Graz address. Get your quote.",
     "scripts": [
       "site.js"
     ],
@@ -2879,8 +2879,8 @@
     ]
   },
   "/vienna-innsbruck-transfer/": {
-    "title": "Vienna to Innsbruck Private Transfer | Mercedes Chauffeur",
-    "description": "Travel from Vienna city or airport straight to your Innsbruck hotel in a private Mercedes. Plan space for bags, child seats and comfort stops. Get a fixed quote.",
+    "title": "Private Vienna to Innsbruck Transfer | TourlyTransfer",
+    "description": "Private Vienna to Innsbruck transfer from €912 per vehicle. Take all your bags, add a stop in Salzburg and arrive at your hotel door in Tyrol.",
     "scripts": [
       "site.js"
     ],
@@ -2904,8 +2904,8 @@
     ]
   },
   "/vienna-kitzbuhel-transfer/": {
-    "title": "Vienna to Kitzbühel Private Transfer | Mercedes Chauffeur",
-    "description": "Book your Vienna to Kitzbühel private transfer with TourlyTransfer. Private Mercedes chauffeur service from Vienna or Vienna Airport with ski equipment.",
+    "title": "Private Kitzbühel Transfer from Vienna | TourlyTransfer",
+    "description": "Private Vienna to Kitzbühel ski transfer from €670 per vehicle. Door or airport pickup, help with skis and only your group on board. Get your quote.",
     "scripts": [
       "site.js"
     ],
@@ -2929,8 +2929,8 @@
     ]
   },
   "/vienna-linz-transfer/": {
-    "title": "Vienna to Linz Private Transfer | Mercedes Chauffeur",
-    "description": "Book a Vienna to Linz private transfer from your hotel, home, office or the airport to your address in Linz. Bringing several suitcases or travelling with.",
+    "title": "Private Chauffeur from Vienna to Linz | TourlyTransfer",
+    "description": "Private Vienna to Linz transfer from €390 per vehicle for business trips, families and big luggage. Door pickup or airport arrivals. Get your quote.",
     "scripts": [
       "site.js"
     ],
@@ -2979,8 +2979,8 @@
     ]
   },
   "/vienna-salzburg-transfer/": {
-    "title": "Vienna to Salzburg Transfer | Door to Door",
-    "description": "Leave from your Vienna address and ride straight to Salzburg with one chauffeur. See vehicle choices, route details and a fixed-price option.",
+    "title": "Private Vienna to Salzburg Transfer | TourlyTransfer",
+    "description": "Private Vienna to Salzburg transfer from €570 per vehicle. Door or airport pickup, stop at Melk or Hallstatt on the way. Book your fixed price today.",
     "scripts": [
       "site.js"
     ],
@@ -3004,8 +3004,8 @@
     ]
   },
   "/vienna-semmering-rax-ski-transfer/": {
-    "title": "Vienna to Semmering Ski Transfer | Mercedes Chauffeur",
-    "description": "Book a private Mercedes from Vienna city or airport to Semmering or Rax. Get a fixed quote with space checked for your passengers, ski bags and child seats.",
+    "title": "Private Vienna to Semmering Ski Transfer | TourlyTransfer",
+    "description": "Private ski transfer from Vienna to Semmering and Rax from €240 per vehicle. Door or airport pickup with help for skis and boots. Get your quote.",
     "scripts": [
       "site.js"
     ],
@@ -3054,8 +3054,8 @@
     ]
   },
   "/vienna-zell-am-see-kaprun-transfer/": {
-    "title": "Vienna to Zell am See & Kaprun Transfer | Mercedes Chauffeur",
-    "description": "Book your Vienna to Zell am See private transfer with TourlyTransfer. Private Mercedes chauffeur service from Vienna or Vienna Airport with luggage and ski.",
+    "title": "Private Vienna to Zell am See Transfer | TourlyTransfer",
+    "description": "Private Vienna to Zell am See and Kaprun transfer from €720 per vehicle. Room for skis or summer bags, door to door. Ask for your fixed price.",
     "scripts": [
       "site.js"
     ],
