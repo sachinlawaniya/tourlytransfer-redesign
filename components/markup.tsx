@@ -22,18 +22,23 @@ function cssObject(value: string) {
   }));
 }
 
+export function attrsToProps(tag: string, attrs: Record<string, string>): Record<string, unknown> {
+  const props: Record<string, unknown> = {};
+  for (const [name, value] of Object.entries(attrs)) {
+    if (name === "style") props.style = cssObject(value);
+    else if (name === "checked") props.defaultChecked = true;
+    else if (name === "value" && ["input", "select", "textarea"].includes(tag)) props.defaultValue = value;
+    else if (booleanAttributes.has(name)) props[propNames[name] ?? name] = true;
+    else props[propNames[name] ?? name] = value;
+  }
+  return props;
+}
+
 // Convert imported semantic HTML nodes into real React elements on the server.
 // No iframe, raw HTML injection, or static HTML file is used to display the routes.
 function renderNode(node: MarkupNode, key: string): ReactNode {
   if (typeof node === "string") return node;
-  const props: Record<string, unknown> = { key };
-  for (const [name, value] of Object.entries(node.attrs)) {
-    if (name === "style") props.style = cssObject(value);
-    else if (name === "checked") props.defaultChecked = true;
-    else if (name === "value" && ["input", "select", "textarea"].includes(node.tag)) props.defaultValue = value;
-    else if (booleanAttributes.has(name)) props[propNames[name] ?? name] = true;
-    else props[propNames[name] ?? name] = value;
-  }
+  const props: Record<string, unknown> = { key, ...attrsToProps(node.tag, node.attrs) };
   const children = node.children.map((child, index) => renderNode(child, `${key}.${index}`));
   return children.length === 0 ? createElement(node.tag, props) : createElement(node.tag, props, ...children);
 }

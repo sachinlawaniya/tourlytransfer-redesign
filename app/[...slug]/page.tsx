@@ -5,6 +5,7 @@ import { TourPage } from "@/components/tour-page";
 import { Markup } from "@/components/markup";
 import { LegacyInteractions } from "@/components/legacy-interactions";
 import { BlogBookingSidebar } from "@/components/blog-booking-sidebar";
+import { GoogleReviewsSection } from "@/components/google-reviews-section";
 import { pageForSlug, routes, trees } from "@/content/routes";
 import { getPublishedPublicBlog, getRelatedPublicBlogs, parseValidJsonLd } from "@/lib/public-blogs";
 import "@/components/blog-article.css";
@@ -171,6 +172,7 @@ export default async function SiteRoute({ params }: Props) {
               </div>
             </section>
           </main>
+          <GoogleReviewsSection />
           <Markup tree={trees["1642ad044cef9d114ceb"]} />
           <Markup tree={trees["adea026a3b8e2b4901fc"]} />
           <LegacyInteractions scripts={["site.js", "data.js", "app.js"]} />

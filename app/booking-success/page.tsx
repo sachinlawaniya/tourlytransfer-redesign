@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { Markup } from "@/components/markup";
 import { LegacyInteractions } from "@/components/legacy-interactions";
 import { BookingSuccessClient } from "@/components/booking-success-client";
+import { GoogleReviewsSection } from "@/components/google-reviews-section";
 import { trees } from "@/content/routes";
 
 export const metadata: Metadata = {
@@ -38,6 +39,7 @@ export default function BookingSuccessPage() {
           <BookingSuccessClient />
         </Suspense>
       </main>
+      <GoogleReviewsSection />
       <Markup tree={trees["1642ad044cef9d114ceb"]} />
       <LegacyInteractions scripts={["site.js"]} />
     </>

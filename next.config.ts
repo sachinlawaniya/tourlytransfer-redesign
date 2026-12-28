@@ -309,6 +309,16 @@ const config: NextConfig = {
         destination: "/vienna-budapest-transfer/",
         permanent: true,
       },
+      {
+        source: "/review",
+        destination: "/reviews/",
+        permanent: true,
+      },
+      {
+        source: "/review/",
+        destination: "/reviews/",
+        permanent: true,
+      },
     ];
   },
   async rewrites() {

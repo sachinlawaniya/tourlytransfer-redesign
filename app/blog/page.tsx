@@ -3,6 +3,7 @@ import type { CSSProperties } from "react";
 import { Markup } from "@/components/markup";
 import { LegacyInteractions } from "@/components/legacy-interactions";
 import { BlogDirectoryClient } from "@/components/blog-directory-client";
+import { GoogleReviewsSection } from "@/components/google-reviews-section";
 import { trees } from "@/content/routes";
 import { listPublishedPublicBlogs } from "@/lib/public-blogs";
 
@@ -65,6 +66,7 @@ export default async function BlogIndexPage() {
           </div>
         </section>
       </main>
+      <GoogleReviewsSection />
       <Markup tree={trees["1642ad044cef9d114ceb"]} />
       <LegacyInteractions scripts={["site.js"]} />
     </>
