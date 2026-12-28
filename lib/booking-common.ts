@@ -211,7 +211,7 @@ export async function bookingSendConfirmationEmails(
       to: customerTo,
       subject: "Your TourlyTransfer booking is confirmed",
       text:
-        "Thank you — your payment was received and your booking is confirmed.\n\n" +
+        "Thank you! Your payment was received and your booking is confirmed.\n\n" +
         summary +
         "\n\nA member of our team will be in touch if anything needs confirming before pickup.\n\nTourlyTransfer\nbooking@tourlytransfer.com\n+43 676 6663733",
     });

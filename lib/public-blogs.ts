@@ -40,7 +40,7 @@ export function decodeHtmlEntities(input: string): string {
     .replace(/&#0*39;|&apos;/gi, "'")
     .replace(/&middot;/gi, "·")
     .replace(/&ndash;/gi, "–")
-    .replace(/&mdash;/gi, "—")
+    .replace(/\s*(?:&mdash;|&#8212;|\u2014)\s*/gi, ": ")
     .replace(/&euro;/gi, "€")
     .replace(/&nbsp;/gi, " ");
 }
@@ -110,6 +110,7 @@ export function sanitizeBlogHtml(html: string): string {
     .replace(/\son[a-z]+\s*=\s*(?:"[^"]*"|'[^']*'|[^\s>]+)/gi, "")
     .replace(/href\s*=\s*(["'])\s*javascript:[^"']*\1/gi, 'href="#"')
     .replace(/^(?:\s*<(?:h1|p)[^>]*>\s*(?:<br\s*\/?>|\s|&nbsp;)*<\/(?:h1|p)>\s*)+/i, "")
+    .replace(/\s*(?:&mdash;|&#8212;|\u2014)\s*/gi, ", ")
     .trim();
 
   return normalizeBlogTables(cleaned);

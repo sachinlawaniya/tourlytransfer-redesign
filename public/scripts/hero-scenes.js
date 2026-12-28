@@ -1,4 +1,4 @@
-/* Independent visual showcase — no booking, pricing or page data changes. */
+/* Independent visual showcase: no booking, pricing or page data changes. */
 (() => {
   'use strict';
   const stage = document.querySelector('.cinematic-stage');

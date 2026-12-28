@@ -77,7 +77,7 @@ export function CmsView({
             >
               {pages.map((p) => (
                 <option key={p.route} value={p.route}>
-                  {p.route} — {p.title}
+                  {p.route} - {p.title}
                 </option>
               ))}
             </select>

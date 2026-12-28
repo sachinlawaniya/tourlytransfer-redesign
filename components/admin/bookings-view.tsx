@@ -193,8 +193,8 @@ export function BookingsView({ initialBookings }: { initialBookings: BookingReco
                 <div><strong>Drop-off:</strong><br />{selected.dropoff}</div>
                 <div><strong>Date & Time:</strong><br />{selected.date || "TBD"} {selected.time}</div>
                 <div><strong>Vehicle:</strong><br />{selected.vehicle}</div>
-                <div><strong>Phone:</strong><br />{selected.phone || "—"}</div>
-                <div><strong>Email:</strong><br />{selected.email || "—"}</div>
+                <div><strong>Phone:</strong><br />{selected.phone || "-"}</div>
+                <div><strong>Email:</strong><br />{selected.email || "-"}</div>
                 <div><strong>Flight:</strong><br />{selected.flight || "None"}</div>
                 <div><strong>Pax / Bags:</strong><br />{selected.passengers} pax / {selected.luggage} bags</div>
               </div>

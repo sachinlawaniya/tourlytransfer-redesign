@@ -309,7 +309,7 @@ export async function POST(req: NextRequest) {
   formParams.set(`line_items[${liIdx}][price_data][unit_amount]`, String(baseAmountCents));
   formParams.set(
     `line_items[${liIdx}][price_data][product_data][name]`,
-    `${service} — ${rates.name}${promoNote}`
+    `${service} - ${rates.name}${promoNote}`
   );
   formParams.set(`line_items[${liIdx}][price_data][product_data][description]`, description);
   let allocatedCents = baseAmountCents;
@@ -374,7 +374,7 @@ export async function POST(req: NextRequest) {
       {
         error:
           session.error?.message ||
-          "Could not start the payment — please try again or call us.",
+          "Could not start the payment, please try again or call us.",
       },
       { status: 502 }
     );

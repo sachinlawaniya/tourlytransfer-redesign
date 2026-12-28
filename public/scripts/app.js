@@ -444,14 +444,16 @@ function normSourcePath(raw){
 }
 
 const qp=new URLSearchParams(location.search);
-const isBookingPage=location.pathname.replace(/\/+$/,'')==='/booking';
+const curPath=location.pathname.replace(/\/+$/,'')||'/';
+const isBookingPage=curPath==='/booking';
+const directPreset=PAGE_PREFILLS[curPath]||null;
 const fromPath=normSourcePath(qp.get('from'))||normSourcePath(document.referrer);
-const pagePreset=PAGE_PREFILLS[fromPath]||null;
+const pagePreset=directPreset||PAGE_PREFILLS[fromPath]||null;
 
 const rawMode=qp.get('mode')||qp.get('service')||(pagePreset?pagePreset.mode:'');
 const resolvedMode=rawMode==='daytrip'?'tour':(['transfer','hourly','tour'].includes(rawMode)?rawMode:'transfer');
 
-if(isBookingPage){
+if(isBookingPage||directPreset){
   const resolvedPickup=qp.get('pickup')??(pagePreset?pagePreset.pickup:'')??'';
   const resolvedDrop=qp.get('drop')??qp.get('dropoff')??(pagePreset?pagePreset.drop:'')??'';
   $('pickup').value=resolvedPickup;

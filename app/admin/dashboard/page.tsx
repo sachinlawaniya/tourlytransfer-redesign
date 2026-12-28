@@ -113,7 +113,7 @@ export default async function AdminDashboardPage() {
                       <div style={{ fontSize: "0.74rem", color: "#8b6a2b" }}>{b.service}</div>
                     </td>
                     <td>
-                      <div>{b.date || "—"}</div>
+                      <div>{b.date || "-"}</div>
                       <div style={{ fontSize: "0.76rem", color: "#6e6e73" }}>{b.time}</div>
                     </td>
                     <td>{b.vehicle}</td>
