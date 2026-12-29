@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import type { CSSProperties } from "react";
 import { Markup } from "@/components/markup";
 import { LegacyInteractions } from "@/components/legacy-interactions";
-import { GoogleReviewsSection } from "@/components/google-reviews-section";
 import { trees } from "@/content/routes";
 import { getReviewsData } from "@/lib/admin-data";
 
@@ -12,12 +11,16 @@ export const metadata: Metadata = {
   title: "Guest Reviews | TourlyTransfer Vienna",
   description:
     "Verified 5.0-rated traveller reviews for TourlyTransfer private airport transfers, chauffeur hire, and Austria day trips.",
+  alternates: { canonical: "https://tourlytransfer.com/reviews/" },
 };
+
+const EXCLUDED_SEEDED_REVIEWS = new Set(["rev-1", "rev-2", "rev-3", "rev-4", "rev-5"]);
 
 export default async function ReviewsPage() {
   const { config, items } = await getReviewsData();
   const visible = items.filter(
     (r) =>
+      !EXCLUDED_SEEDED_REVIEWS.has(r.id) &&
       ["PUBLISHED", "FEATURED"].includes(String(r.status || "").toUpperCase()) &&
       String(r.author || "").trim() &&
       String(r.content || "").trim()
@@ -70,15 +73,15 @@ export default async function ReviewsPage() {
             <div className="page-facts">
               <div>
                 <span>Google rating</span>
-                <strong>{config.google_rating || 5.0} ★</strong>
+                <strong>5.0 ★</strong>
               </div>
               <div>
                 <span>Published reviews</span>
                 <strong>{visible.length}</strong>
               </div>
               <div>
-                <span>Google benchmark</span>
-                <strong>{config.total_reviews || 90}+</strong>
+                <span>Google reviews</span>
+                <strong>100+</strong>
               </div>
               <div>
                 <span>Service area</span>
@@ -88,7 +91,7 @@ export default async function ReviewsPage() {
 
             <div className="page-section-head">
               <span className="detail-card-kicker">VERIFIED FEEDBACK</span>
-              <h2>All selected traveller reviews</h2>
+              <h2>All traveller reviews</h2>
               <p>Synced live with the TourlyTransfer reviews database.</p>
             </div>
 
@@ -145,8 +148,6 @@ export default async function ReviewsPage() {
             </div>
           </div>
         </section>
-
-        <GoogleReviewsSection isReviewsPage />
 
         <section className="inner-cta">
           <div className="wrap">

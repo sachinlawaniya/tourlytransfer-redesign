@@ -1,6 +1,8 @@
 import { getReviewsData } from "@/lib/admin-data";
 import { GoogleReviewsCarousel, type CarouselReviewItem } from "./google-reviews-carousel";
 
+const EXCLUDED_SEEDED_REVIEWS = new Set(["rev-1", "rev-2", "rev-3", "rev-4", "rev-5"]);
+
 export async function GoogleReviewsSection({
   isReviewsPage = false,
 }: {
@@ -10,6 +12,7 @@ export async function GoogleReviewsSection({
 
   const published = items.filter(
     (r) =>
+      !EXCLUDED_SEEDED_REVIEWS.has(r.id) &&
       ["PUBLISHED", "FEATURED"].includes(String(r.status || "").toUpperCase()) &&
       String(r.author || "").trim() &&
       String(r.content || "").trim()
@@ -48,8 +51,8 @@ export async function GoogleReviewsSection({
   return (
     <GoogleReviewsCarousel
       reviews={carouselReviews}
-      googleRating={Number(config.google_rating || 5.0)}
-      totalReviews={Math.max(Number(config.total_reviews || 90), published.length)}
+      googleRating={5.0}
+      totalReviews={100}
       googleMapsUrl={googleMapsUrl}
       isReviewsPage={isReviewsPage}
     />

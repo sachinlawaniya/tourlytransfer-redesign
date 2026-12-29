@@ -1,6 +1,7 @@
 import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
+import pricingCatalog from "@/content/pricing-catalog.json";
 import { CACHE_DIR, ensureDataDirs } from "./db";
 
 export type VehicleKey =
@@ -380,24 +381,75 @@ export const PER_KM_RATES: Record<string, number | null> = {
   sprinter_vip: null,
 };
 
-export const DAY_TRIP_PRICES: Record<string, Record<string, number | null>> = {
-  vienna_hallstatt: { sedan_business: 595.0, van_business: 637.0, sedan_first: 803.0, sprinter_vip: null },
-  vienna_salzburg: { sedan_business: 595.0, van_business: 637.0, sedan_first: 803.0, sprinter_vip: null },
-  vienna_wachau: { sedan_business: 416.0, van_business: 445.0, sedan_first: 562.0, sprinter_vip: null },
-  vienna_bratislava: { sedan_business: 208.0, van_business: 223.0, sedan_first: 281.0, sprinter_vip: null },
-  vienna_budapest: { sedan_business: 495.0, van_business: 530.0, sedan_first: 668.0, sprinter_vip: null },
-  vienna_prague: { sedan_business: 513.0, van_business: 549.0, sedan_first: 693.0, sprinter_vip: null },
-  vienna_sightseeing: { sedan_business: 208.0, van_business: 223.0, sedan_first: 281.0, sprinter_vip: null },
-};
+const CATALOG_DAY_TRIP_MAP = Object.fromEntries(
+  pricingCatalog.day_trips
+    .filter((d) => d.fares["E-Class"] != null)
+    .map((d) => [
+      d.route_key,
+      {
+        sedan_business: d.fares["E-Class"] as number,
+        van_business: d.fares["V-Class"] as number,
+        sedan_first: d.fares["S-Class"] as number,
+        sprinter_vip: null,
+      },
+    ])
+);
+
+export const DAY_TRIP_PRICES: Record<string, Record<string, number | null>> = CATALOG_DAY_TRIP_MAP;
+
+const fleetMap = Object.fromEntries(pricingCatalog.fleet.map((f) => [f.key, f]));
+const eHour = fleetMap.sedan_business?.hourly_from_eur ?? 55;
+const vHour = fleetMap.van_business?.hourly_from_eur ?? 65;
+const sHour = fleetMap.sedan_first?.hourly_from_eur ?? 85;
 
 export const HOURLY_PACKAGES: Record<string, Record<number, number>> = {
-  sedan_business: { 2: 110, 3: 165, 4: 220, 5: 275, 6: 330, 8: 440, 10: 550, 12: 660 },
-  van_business: { 2: 130, 3: 195, 4: 260, 5: 325, 6: 390, 8: 520, 10: 650, 12: 780 },
-  sedan_first: { 2: 170, 3: 255, 4: 340, 5: 425, 6: 510, 8: 680, 10: 850, 12: 1020 },
+  sedan_business: { 2: 2 * eHour, 3: 3 * eHour, 4: 4 * eHour, 5: 5 * eHour, 6: 6 * eHour, 8: 8 * eHour, 10: 10 * eHour, 12: 12 * eHour },
+  van_business: { 2: 2 * vHour, 3: 3 * vHour, 4: 4 * vHour, 5: 5 * vHour, 6: 6 * vHour, 8: 8 * vHour, 10: 10 * vHour, 12: 12 * vHour },
+  sedan_first: { 2: 2 * sHour, 3: 3 * sHour, 4: 4 * sHour, 5: 5 * sHour, 6: 6 * sHour, 8: 8 * sHour, 10: 10 * sHour, 12: 12 * sHour },
 };
 
-export const CHILD_SEAT_PRICE = 10.0;
+export const CHILD_SEAT_PRICE = pricingCatalog.child_seat_eur ?? 10.0;
+export const DAY_TRIP_EXTRA_HOUR_EUR = pricingCatalog.day_trip_extra_hour_eur ?? 65.0;
 export const HUNGARY_SURCHARGE = 80.0;
+
+const PUBLISHED_INTERCITY_NEEDLES: Array<{ needle: RegExp; key: string }> = [
+  { needle: /\bsalzburg\b/i, key: "vienna_salzburg" },
+  { needle: /\bgraz\b/i, key: "vienna_graz" },
+  { needle: /\blinz\b/i, key: "vienna_linz" },
+  { needle: /\binnsbruck\b/i, key: "vienna_innsbruck" },
+  { needle: /\bkitzb[uü]hel\b/i, key: "vienna_kitzbuhel" },
+  { needle: /\bzell am see|\bkaprun\b/i, key: "vienna_zell_am_see" },
+  { needle: /\bsemmering|\brax\b/i, key: "vienna_semmering" },
+  { needle: /\bbudapest\b/i, key: "vienna_budapest" },
+  { needle: /\bprague|\bprag|\bpraha\b/i, key: "vienna_prague" },
+  { needle: /\bbratislava\b/i, key: "vienna_bratislava" },
+];
+
+export function lookupPublishedIntercityFare(
+  pickup: string,
+  dropoff: string,
+  canonVehicle: VehicleKey
+): { routeKey: string; fare: number } | null {
+  const pu = pickup.trim();
+  const dr = dropoff.trim();
+  if (!pu || !dr) return null;
+  const puVienna = isViennaCityText(pu) && !isAirportText(pu);
+  const drVienna = isViennaCityText(dr) && !isAirportText(dr);
+  if (puVienna === drVienna) return null;
+  const other = puVienna ? dr : pu;
+  const match = PUBLISHED_INTERCITY_NEEDLES.find((entry) => entry.needle.test(other));
+  if (!match) return null;
+  const routeRec = pricingCatalog.intercity_routes.find((r) => r.route_key === match.key);
+  if (!routeRec) return null;
+  if (canonVehicle === "sprinter_vip") return null;
+  const fare =
+    canonVehicle === "van_business"
+      ? routeRec.fares["V-Class"]
+      : canonVehicle === "sedan_first"
+        ? routeRec.fares["S-Class"]
+        : routeRec.fares["E-Class"];
+  return typeof fare === "number" ? { routeKey: match.key, fare } : null;
+}
 export const INTERNATIONAL_SURCHARGE = 15.0;
 
 export const VIE_AIRPORT_LAT = 48.1103;
@@ -928,7 +980,7 @@ export function bookingFareBreakdown(
       if (dayTripFare === null) return null;
       basePrice = dayTripFare;
       surcharge = getRouteSurchargeInfo("intercity", normRoute);
-      if (surcharge) surcharge = { ...surcharge, included: false };
+      if (surcharge) surcharge = { ...surcharge, included: true };
     } else {
       const kmRate = PER_KM_RATES[canonVehicle];
       const kmDist = ROUTE_KM[normRoute];
@@ -957,22 +1009,38 @@ export function bookingFareBreakdown(
     surcharge = getRouteSurchargeInfo("airport", "", quoteData as AirportQuoteResult);
     if (surcharge) surcharge = { ...surcharge, included: false };
   } else {
-    const kmRate = PER_KM_RATES[canonVehicle];
-    if (!quoteData || kmRate === null || kmRate === undefined) return null;
-    const kmPrice = (quoteData.km || 0) * kmRate;
-    const oneWayPrice =
-      kmPrice > 0
-        ? Math.round(kmPrice * 100) / 100
-        : (AIRPORT_FIXED_PRICES[canonVehicle]?.airport_to_city ?? 65.0);
-    basePrice = tripType === "return" ? Math.round(oneWayPrice * 2 * 100) / 100 : oneWayPrice;
-    surcharge =
-      quoteData.surcharge ??
-      detectCrossBorderSurcharge(quoteData.pickup ?? "", quoteData.dropoff ?? "");
-    if (surcharge) surcharge = { ...surcharge, included: false };
+    const published = quoteData
+      ? lookupPublishedIntercityFare(quoteData.pickup ?? "", quoteData.dropoff ?? "", canonVehicle)
+      : null;
+    if (published) {
+      basePrice = tripType === "return" ? published.fare * 2 : published.fare;
+      surcharge =
+        quoteData?.surcharge ??
+        detectCrossBorderSurcharge(quoteData?.pickup ?? "", quoteData?.dropoff ?? "");
+      if (surcharge) surcharge = { ...surcharge, included: true };
+    } else {
+      const kmRate = PER_KM_RATES[canonVehicle];
+      if (!quoteData || kmRate === null || kmRate === undefined) return null;
+      const kmPrice = (quoteData.km || 0) * kmRate;
+      const oneWayPrice =
+        kmPrice > 0
+          ? Math.round(kmPrice * 100) / 100
+          : (AIRPORT_FIXED_PRICES[canonVehicle]?.airport_to_city ?? 65.0);
+      basePrice = tripType === "return" ? Math.round(oneWayPrice * 2 * 100) / 100 : oneWayPrice;
+      surcharge =
+        quoteData.surcharge ??
+        detectCrossBorderSurcharge(quoteData.pickup ?? "", quoteData.dropoff ?? "");
+      if (surcharge) surcharge = { ...surcharge, included: false };
+    }
   }
 
+  const isDayTripBooking =
+    tab === "intercity" &&
+    Object.prototype.hasOwnProperty.call(DAY_TRIP_PRICES, normalizeRouteKey(route));
   const extraMins = Math.max(0, Math.min(240, extraMinutes));
-  const perHour = FLEET_RATES[canonVehicle]?.perHour ?? 0;
+  const perHour = isDayTripBooking
+    ? DAY_TRIP_EXTRA_HOUR_EUR
+    : (FLEET_RATES[canonVehicle]?.perHour ?? 0);
   const extraTimeTotal =
     extraMins > 0 && perHour > 0 ? Math.round((extraMins / 60) * perHour * 100) / 100 : 0;
 

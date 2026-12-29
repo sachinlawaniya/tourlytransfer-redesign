@@ -1,10 +1,13 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
+import { MobileBookFloat } from "@/components/mobile-book-float";
 
 export const metadata: Metadata = {
-  robots: { index: false, follow: false },
-  title: "TourlyTransfer | Private Chauffeur & Luxury Transfers in Vienna",
-  description: "TourlyTransfer premium redesign preview.",
+  metadataBase: new URL("https://tourlytransfer.com"),
+  robots: { index: true, follow: true },
+  title: "Vienna Chauffeur Service & Private Transfers | TourlyTransfer",
+  description:
+    "Book a private chauffeur in Vienna for airport transfers, hourly hire, corporate travel and private day tours in Mercedes-Benz vehicles with fixed pricing.",
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
@@ -13,6 +16,6 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       <link rel="stylesheet" href="/style.css" />
       <link rel="stylesheet" href="/pages.css" />
     </head>
-    <body>{children}</body>
+    <body>{children}<MobileBookFloat /></body>
   </html>;
 }

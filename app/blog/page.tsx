@@ -13,6 +13,7 @@ export const metadata: Metadata = {
   title: "Vienna Travel Guides & Chauffeur Journal | TourlyTransfer",
   description:
     "Explore practical Vienna airport transfer, private chauffeur, and Central Europe day-trip travel guides published in our database.",
+  alternates: { canonical: "https://tourlytransfer.com/blog/" },
 };
 
 export default async function BlogIndexPage() {

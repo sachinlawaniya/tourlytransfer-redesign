@@ -34,12 +34,19 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       return {
         title: post.meta_title || `${post.title} | TourlyTransfer`,
         description: post.meta_desc || post.title,
+        alternates: { canonical: `https://tourlytransfer.com/${post.slug}.html/` },
       };
     }
     if (dbOnline) return {};
   }
   const page = pageForSlug(slug);
-  return page ? { title: page.title, description: page.description } : {};
+  if (!page) return {};
+  const canonPath = `/${slug.join("/")}/`;
+  return {
+    title: page.title,
+    description: page.description,
+    alternates: { canonical: `https://tourlytransfer.com${canonPath}` },
+  };
 }
 
 export default async function SiteRoute({ params }: Props) {

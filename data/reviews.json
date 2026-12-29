@@ -1,7 +1,7 @@
 {
   "config": {
-    "google_rating": 4.9,
-    "total_reviews": 90,
+    "google_rating": 5,
+    "total_reviews": 100,
     "google_maps_url": "https://maps.app.goo.gl/tourlytransfer",
     "show_badge_on_site": false,
     "min_stars_displayed": 5
@@ -1226,7 +1226,7 @@
       "trip": "Vienna ⇄ Hallstatt Full-Day Private Tour",
       "vehicle": "Mercedes-Benz V-Class",
       "content": "Outstanding experience from start to finish. Our driver Peter was impeccably dressed, punctual to the minute at our Vienna hotel, and drove with absolute smoothness. Hallstatt was breathtaking, and having private transport made it stress-free with two children and stroller.",
-      "status": "FEATURED"
+      "status": "DRAFT"
     },
     {
       "id": "rev-2",
@@ -1237,7 +1237,7 @@
       "trip": "Vienna Airport (VIE) Chauffeur Transfer",
       "vehicle": "Mercedes-Benz S-Class",
       "content": "My flight from JFK was delayed by 45 minutes, but the driver was already tracking the plane and waiting in the arrivals hall with a clear digital name tablet. Spotless vehicle, chilled water, and Wi-Fi on board. Top tier executive service.",
-      "status": "FEATURED"
+      "status": "DRAFT"
     },
     {
       "id": "rev-3",
@@ -1248,7 +1248,7 @@
       "trip": "Vienna ➔ Budapest City-to-City Transfer",
       "vehicle": "Mercedes-Benz E-Class",
       "content": "Much more relaxing than the train. Door-to-door transfer directly from our hotel in Innere Stadt to the Four Seasons in Budapest. Smooth highway drive and friendly driver who gave great restaurant recommendations.",
-      "status": "PUBLISHED"
+      "status": "DRAFT"
     },
     {
       "id": "rev-4",
@@ -1259,7 +1259,7 @@
       "trip": "Hourly Chauffeur Service (6 Hours)",
       "vehicle": "Mercedes-Benz S-Class",
       "content": "Hired for a full day of medical conference meetings across Vienna. Driver was exceptionally discreet, knowledgeable, and always waiting outside each venue before I stepped out.",
-      "status": "PUBLISHED"
+      "status": "DRAFT"
     },
     {
       "id": "rev-5",
@@ -1270,7 +1270,7 @@
       "trip": "Wachau Valley & Melk Abbey Day Trip",
       "vehicle": "Mercedes-Benz E-Class",
       "content": "Wunderbarer Tagesausflug in die Wachau. Alles perfekt organisiert, Stopps bei Dürnstein und Stift Melk ohne jegliche Hektik. Uneingeschränkt empfehlenswert!",
-      "status": "PUBLISHED"
+      "status": "DRAFT"
     }
   ]
 }

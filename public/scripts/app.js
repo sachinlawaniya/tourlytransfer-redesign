@@ -29,19 +29,19 @@ const benefits=[
 const faqs=[
  ['How does airport pick-up work?','Your chauffeur meets you at Vienna International Airport with flight monitoring and up to 60 minutes of free airport waiting time.'],
  ['Is the fare fixed?','All published airport, city-to-city, hourly and day-trip fares are fixed and all-inclusive, confirmed upfront before you book.'],
- ['Can I cancel or modify my ride?','Full refund 48 hours or more before pickup, 50% at 24–48 hours, and no refund below 24 hours. Please consult the current cancellation policy for full terms.'],
+ ['Can I cancel or modify my ride?','Free cancellation with a full refund 24 hours or more before pickup; cancellations less than 24 hours before pickup or no-shows are non-refundable. Please consult the current cancellation policy for full terms.'],
  ['Are child seats and larger vehicles available?','Child seats are available (€10 per seat) and the V-Class accommodates up to seven passengers and seven bags.'],
  ['Can I book a private day trip?','Yes. Private trips include Hallstatt, Salzburg, Wachau Valley, Bratislava, Budapest, Prague and Vienna sightseeing. Custom itineraries are also available.'],
  ['Which payments and invoices are available?','You can pay securely online by card via Stripe or choose request-only booking. Business accounts can arrange consolidated VAT invoicing.']
 ];
 
-if($('serviceList'))$('serviceList').innerHTML=services.map((s,i)=>'<button class="service-card" data-service="'+i+'"><span class="service-icon" aria-hidden="true">'+s.icon+'</span><h3>'+s.title+'</h3><p>'+s.body+'</p><span class="text-link">Explore service</span></button>').join('');
-if($('benefitList'))$('benefitList').innerHTML=benefits.map(b=>'<article class="benefit"><span class="service-icon" aria-hidden="true">'+b[0]+'</span><h3>'+b[1]+'</h3><p>'+b[2]+'</p></article>').join('');
-if($('faqList'))$('faqList').innerHTML=faqs.map(f=>'<details><summary>'+f[0]+'</summary><p>'+f[1]+'</p></details>').join('');
-if($('fleetList'))$('fleetList').innerHTML=data.fleet.map((f,i)=>'<article class="fleet-card"><img loading="lazy" class="fleet-photo" src="/assets/'+images[i]+'.webp" alt="Mercedes-Benz '+names[i]+'"><div class="fleet-data"><span class="vehicle-type">'+f.class+'</span><h3>'+names[i]+'</h3><div class="vehicle-cap"><span>'+f.passengers_max+' passengers</span><span>·</span><span>'+f.bags_standard+' bags</span></div><p class="features">'+esc(f.features.slice(0,2).join(' · '))+'</p><p class="fleet-fare">Airport from <strong>'+euro(f.airport_from_eur_fleet_page)+'</strong></p><button class="btn outline-white" data-fleet="'+i+'">Select vehicle</button></div></article>').join('');
+if($('serviceList')&&!$('serviceList').children.length)$('serviceList').innerHTML=services.map((s,i)=>'<a class="service-card" href="/'+s.url+'/"><span class="service-icon" aria-hidden="true">'+s.icon+'</span><h3>'+s.title+'</h3><p>'+s.body+'</p><span class="text-link">Explore service</span></a>').join('');
+if($('benefitList')&&!$('benefitList').children.length)$('benefitList').innerHTML=benefits.map(b=>'<article class="benefit"><span class="service-icon" aria-hidden="true">'+b[0]+'</span><h3>'+b[1]+'</h3><p>'+b[2]+'</p></article>').join('');
+if($('faqList')&&!$('faqList').children.length)$('faqList').innerHTML=faqs.map(f=>'<details><summary>'+f[0]+'</summary><p>'+f[1]+'</p></details>').join('');
+if($('fleetList')&&!$('fleetList').children.length)$('fleetList').innerHTML=data.fleet.map((f,i)=>'<article class="fleet-card"><img loading="lazy" class="fleet-photo" src="/assets/'+images[i]+'.webp" alt="Mercedes-Benz '+names[i]+'"><div class="fleet-data"><span class="vehicle-type">'+f.class+'</span><h3>'+names[i]+'</h3><div class="vehicle-cap"><span>'+f.passengers_max+' passengers</span><span>·</span><span>'+f.bags_standard+' bags</span></div><p class="features">'+esc(f.features.slice(0,2).join(' · '))+'</p><p class="fleet-fare">Airport from <strong>'+euro(f.airport_from_eur_fleet_page)+'</strong></p><button class="btn outline-white" data-fleet="'+i+'">Select vehicle</button></div></article>').join('');
 
 $('duration').innerHTML=[2,3,4,5,6,8,10,12].map(h=>'<option value="'+h+'">'+h+' hours</option>').join('');
-$('tour').innerHTML=data.day_tours.slice(0,7).map((t,i)=>'<option value="'+i+'">'+esc(t.name)+' · '+euro(t.displayed_roundtrip_from_eur['E-Class'])+'</option>').join('');
+$('tour').innerHTML=data.day_tours.slice(0,7).map((t,i)=>'<option value="'+i+'">'+esc(t.name)+'</option>').join('');
 
 function dateStr(d){return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')}
 const tomorrow=new Date();tomorrow.setDate(tomorrow.getDate()+1);
@@ -49,6 +49,23 @@ $('date').min=dateStr(new Date());$('date').value=dateStr(tomorrow);
 $('returnDate').min=$('date').value;$('returnDate').value=$('date').value;
 $('date').addEventListener('change',()=>{$('returnDate').min=$('date').value;if($('returnDate').value<$('date').value)$('returnDate').value=$('date').value});
 
+function syncExtraTimeUI(m){
+  const fields=q('.booking-fields'), wrap=q('.extra-field'), lbl=q('.extra-field > span'), sel=$('extraTime');
+  if(fields&&wrap&&wrap.parentElement!==fields){
+    const d=q('.date-input',fields);
+    if(d)fields.insertBefore(wrap,d);
+    else fields.appendChild(wrap);
+  }
+  if(fields)fields.classList.toggle('has-extra',Boolean(wrap&&m==='tour'));
+  if(!wrap||!sel)return;
+  const prev=sel.value||'0';
+  wrap.hidden=m!=='tour';
+  sel.disabled=m!=='tour';
+  if(lbl)lbl.textContent='Extra time (optional)';
+  const mins=[0,15,30,45,60,75,90,105,120];
+  sel.innerHTML=mins.map(v=>'<option value="'+v+'">'+(v===0?'No extra time':v+' minutes')+'</option>').join('');
+  if(Array.from(sel.options).some(o=>o.value===prev))sel.value=prev;
+}
 function setMode(m){
   if(m!=='transfer'&&mode==='transfer')savedTransfer={pickup:$('pickup').value,drop:$('dropoff').value};
   if(m==='transfer'&&mode!=='transfer'&&savedTransfer){$('pickup').value=savedTransfer.pickup;$('dropoff').value=savedTransfer.drop;$('dropoff').setCustomValidity('')}
@@ -57,6 +74,7 @@ function setMode(m){
   $('tripType').hidden=m!=='transfer';$('dropField').hidden=m!=='transfer';$('dropoff').disabled=m!=='transfer';$('swap').hidden=m!=='transfer';
   $('durationField').hidden=m!=='hourly';$('duration').disabled=m!=='hourly';$('tourField').hidden=m!=='tour';$('tour').disabled=m!=='tour';
   q('.booking-fields').classList.toggle('no-swap',m!=='transfer');
+  syncExtraTimeUI(m);
   updateReturn();
   if(m!=='transfer'&&$('pickup').value==='Vienna Airport (VIE)')$('pickup').value='Vienna City Center';
 }
@@ -66,7 +84,217 @@ function updateReturn(){
 }
 qa('.mode').forEach(b=>b.addEventListener('click',()=>setMode(b.dataset.mode)));
 qa('[name=direction]').forEach(b=>b.addEventListener('change',updateReturn));
-$('swap').addEventListener('click',()=>{const v=$('pickup').value;$('pickup').value=$('dropoff').value;$('dropoff').value=v;$('dropoff').setCustomValidity('')});
+$('swap').addEventListener('click',()=>{
+  const pu=$('pickup'), dr=$('dropoff'), v=pu.value;
+  pu.value=dr.value; dr.value=v; dr.setCustomValidity('');
+  ['selectedPlace','selectedLat','selectedLon'].forEach(k=>{
+    const a=pu.dataset[k], b=dr.dataset[k];
+    if(b===undefined)delete pu.dataset[k]; else pu.dataset[k]=b;
+    if(a===undefined)delete dr.dataset[k]; else dr.dataset[k]=a;
+  });
+});
+
+const POPULAR_LOCATIONS=[
+  'Vienna International Airport (VIE), Schwechat',
+  'Vienna Airport (VIE)',
+  'Vienna City Center (Innere Stadt / Stephansplatz)',
+  'Vienna City Center',
+  'Hotel Sacher Vienna, Philharmoniker Str. 4',
+  'Hotel Bristol, Kärntner Ring 1, Vienna',
+  'Hotel Imperial, Kärntner Ring 16, Vienna',
+  'The Ritz-Carlton, Schubertring 5-7, Vienna',
+  'Palais Coburg, Coburgbastei 4, Vienna',
+  'Vienna Central Station (Wien Hauptbahnhof)',
+  'Vienna West Station (Westbahnhof)',
+  'Schönbrunn Palace, Schloßstraße 47, Vienna',
+  'Parndorf Designer Outlet, Austria',
+  'Baden bei Wien, Austria',
+  'Bratislava, Slovakia',
+  'Budapest, Hungary',
+  'Salzburg, Austria',
+  'Hallstatt, Austria',
+  'Prague, Czech Republic',
+  'Graz, Austria',
+  'Innsbruck, Austria',
+  'Linz, Austria',
+  'Kitzbühel',
+  'Zell am See & Kaprun',
+  'Semmering & Rax',
+  'Munich, Germany'
+];
+
+function setupLocationAutocomplete(inputEl){
+  if(!inputEl)return;
+  const host=inputEl.closest('.input-area');
+  if(!host)return;
+  inputEl.removeAttribute('list');
+  inputEl.setAttribute('autocomplete','off');
+  inputEl.setAttribute('role','combobox');
+  inputEl.setAttribute('aria-autocomplete','list');
+  inputEl.setAttribute('aria-expanded','false');
+
+  const listEl=document.createElement('ul');
+  listEl.className='loc-ac-list';
+  listEl.id=inputEl.id+'-ac';
+  listEl.setAttribute('role','listbox');
+  listEl.hidden=true;
+  inputEl.setAttribute('aria-controls',listEl.id);
+  host.appendChild(listEl);
+
+  let activeIdx=-1, reqSeq=0, timer=null, ctrl=null, focused=false;
+
+  const hide=()=>{
+    listEl.hidden=true;
+    host.classList.remove('ac-open');
+    inputEl.setAttribute('aria-expanded','false');
+    inputEl.removeAttribute('aria-activedescendant');
+    activeIdx=-1;
+  };
+
+  const localMatches=(query)=>{
+    const n=query.toLowerCase();
+    return POPULAR_LOCATIONS
+      .filter(loc=>!n||loc.toLowerCase().includes(n))
+      .slice(0,n?4:8)
+      .map(label=>({label}));
+  };
+
+  const render=(items,statusMsg)=>{
+    listEl.replaceChildren();
+    activeIdx=-1;
+    inputEl.removeAttribute('aria-activedescendant');
+    const clean=items.filter(x=>x&&x.label);
+    if(!clean.length&&!statusMsg){hide();return}
+    clean.forEach((place,idx)=>{
+      const li=document.createElement('li');
+      li.id=listEl.id+'-opt-'+idx;
+      li.setAttribute('role','option');
+      li.setAttribute('aria-selected','false');
+      li.textContent=place.label;
+      li.addEventListener('mousedown',e=>e.preventDefault());
+      li.addEventListener('click',()=>{
+        inputEl.value=place.label;
+        inputEl.dataset.selectedPlace=place.label;
+        if(place.lat!=null&&place.lon!=null){
+          inputEl.dataset.selectedLat=String(place.lat);
+          inputEl.dataset.selectedLon=String(place.lon);
+        }else{
+          delete inputEl.dataset.selectedLat;
+          delete inputEl.dataset.selectedLon;
+        }
+        inputEl.setCustomValidity('');
+        if(inputEl===$('pickup'))$('dropoff')?.setCustomValidity('');
+        hide();
+      });
+      listEl.appendChild(li);
+    });
+    if(statusMsg){
+      const st=document.createElement('li');
+      st.setAttribute('role','status');
+      st.className='loc-ac-status';
+      st.textContent=statusMsg;
+      listEl.appendChild(st);
+    }
+    listEl.hidden=false;
+    host.classList.add('ac-open');
+    inputEl.setAttribute('aria-expanded','true');
+  };
+
+  const searchRemote=(query,seq)=>{
+    if(ctrl)ctrl.abort();
+    ctrl=new AbortController();
+    const params=new URLSearchParams({q:query,limit:'8',lat:'48.2082',lon:'16.3738',lang:'en'});
+    fetch('https://photon.komoot.io/api/?'+params.toString(),{signal:ctrl.signal})
+      .then(r=>{if(!r.ok)throw new Error('Search failed');return r.json()})
+      .then(d=>{
+        if(seq!==reqSeq||!focused)return;
+        const remote=[];
+        (d.features||[]).forEach(feat=>{
+          const p=feat.properties||{}, c=feat.geometry?.coordinates||[];
+          const lat=Number(c[1]), lon=Number(c[0]);
+          const street=[p.housenumber,p.street].filter(Boolean).join(' ');
+          const primary=p.name||street||p.city||p.district||p.country;
+          if(!primary||!Number.isFinite(lat)||!Number.isFinite(lon))return;
+          const ctx=[p.postcode,p.city,p.state,p.country].filter(x=>x&&x!==primary);
+          const label=[primary,...ctx].join(', ');
+          if(!remote.some(x=>x.label.toLowerCase()===label.toLowerCase()))remote.push({label,lat,lon});
+        });
+        const merged=localMatches(query);
+        const seen=new Set(merged.map(x=>x.label.toLowerCase()));
+        remote.forEach(p=>{
+          const k=p.label.toLowerCase();
+          if(!seen.has(k)&&merged.length<7){seen.add(k);merged.push(p)}
+        });
+        render(merged,merged.length?'':'No matching places found — you can still enter a full address.');
+      })
+      .catch(err=>{
+        if(err.name==='AbortError'||seq!==reqSeq||!focused)return;
+        render(localMatches(query),'');
+      });
+  };
+
+  const updateActive=()=>{
+    const opts=qa('[role="option"]',listEl);
+    opts.forEach((o,i)=>o.setAttribute('aria-selected',String(i===activeIdx)));
+    if(activeIdx>=0&&opts[activeIdx]){
+      inputEl.setAttribute('aria-activedescendant',opts[activeIdx].id);
+      opts[activeIdx].scrollIntoView({block:'nearest'});
+    }else{
+      inputEl.removeAttribute('aria-activedescendant');
+    }
+  };
+
+  inputEl.addEventListener('focus',()=>{
+    focused=true;
+    const v=inputEl.value.trim();
+    if(v.length>=2){
+      render(localMatches(v));
+      const seq=++reqSeq;
+      window.clearTimeout(timer);
+      timer=window.setTimeout(()=>searchRemote(v,seq),200);
+    }else{
+      render(localMatches(v));
+    }
+  });
+  inputEl.addEventListener('input',()=>{
+    delete inputEl.dataset.selectedPlace;
+    delete inputEl.dataset.selectedLat;
+    delete inputEl.dataset.selectedLon;
+    window.clearTimeout(timer);
+    const seq=++reqSeq;
+    if(ctrl)ctrl.abort();
+    const v=inputEl.value.trim();
+    if(!v){render(localMatches(''));return}
+    const loc=localMatches(v);
+    if(v.length<2){render(loc);return}
+    render(loc,'Searching places…');
+    timer=window.setTimeout(()=>searchRemote(v,seq),300);
+  });
+  inputEl.addEventListener('keydown',e=>{
+    if(e.key==='Escape'){window.clearTimeout(timer);reqSeq++;if(ctrl)ctrl.abort();hide();return}
+    if(listEl.hidden)return;
+    const opts=qa('[role="option"]',listEl);
+    if(!opts.length)return;
+    if(e.key==='ArrowDown'||e.key==='ArrowUp'){
+      e.preventDefault();
+      activeIdx=e.key==='ArrowDown'?Math.min(activeIdx+1,opts.length-1):(activeIdx<=0?opts.length-1:activeIdx-1);
+      updateActive();
+    }else if(e.key==='Enter'&&activeIdx>=0){
+      e.preventDefault();
+      opts[activeIdx].click();
+    }
+  });
+  inputEl.addEventListener('blur',()=>{
+    focused=false;
+    window.clearTimeout(timer);
+    reqSeq++;
+    if(ctrl)ctrl.abort();
+    setTimeout(hide,180);
+  });
+}
+
+setupLocationAutocomplete($('pickup'));
+setupLocationAutocomplete($('dropoff'));
 function goBooking(){ $('booking').scrollIntoView({behavior:'smooth',block:'start'});setTimeout(()=>$('pickup').focus({preventScroll:true}),400)}
 
 function routeRender(){
@@ -263,7 +491,7 @@ function renderStep(){
     let breakdownRows='';
     if(bd){
       breakdownRows+=summary('Base fare',euro(bd.basePrice));
-      if(bd.extraTimeTotal>0)breakdownRows+=summary('Extra time ('+trip.extra+' min)','+'+euro(bd.extraTimeTotal));
+      if(bd.extraTimeTotal>0)breakdownRows+=summary('Extra time ('+trip.extra+' min'+(trip.mode==='tour'?' · €65/h':'')+')','+'+euro(bd.extraTimeTotal));
       if(bd.extraSurcharge>0)breakdownRows+=summary(bd.surcharge?.name||'Cross-border fee','+'+euro(bd.extraSurcharge));
       if(bd.childSeatTotal>0)breakdownRows+=summary('Child safety seats ('+bd.childSeatCount+'×)','+'+euro(bd.childSeatTotal));
       if(bd.promoDiscount>0)breakdownRows+=summary('Promo discount ('+(bd.promoCode||'WELCOME10').toUpperCase()+')','-'+euro(bd.promoDiscount));
@@ -412,6 +640,9 @@ const PAGE_PREFILLS={
   '/chauffeur-service':{mode:'hourly',pickup:'Vienna City Center',hours:'3'},
   '/services/vienna-chauffeur-service':{mode:'hourly',pickup:'Vienna City Center',hours:'3'},
   '/corporate-chauffeur':{mode:'hourly',pickup:'Vienna City Center'},
+  '/event-transportation':{mode:'transfer',pickup:'Vienna Airport (VIE)',drop:'Vienna City Center'},
+  '/austria-private-transfers':{mode:'transfer',pickup:'Vienna Airport (VIE)',drop:''},
+  '/services':{mode:'transfer',pickup:'Vienna Airport (VIE)',drop:'Vienna City Center'},
   '/vienna-sightseeing-tour':{mode:'tour',tour:'6',pickup:'Vienna City Center'},
   '/hallstatt-day-trip':{mode:'tour',tour:'0',pickup:'Vienna City Center'},
   '/salzburg-day-trip':{mode:'tour',tour:'1',pickup:'Vienna City Center'},

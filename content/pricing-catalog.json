@@ -1,0 +1,251 @@
+{
+  "currency": "EUR",
+  "child_seat_eur": 10,
+  "day_trip_extra_hour_eur": 65,
+  "fleet": [
+    {
+      "key": "sedan_business",
+      "name": "E-Class",
+      "vehicle": "Mercedes-Benz E-Class",
+      "class": "Business Class",
+      "homepage_booking_url": "https://tourlytransfer.com/?vehicle=sedan_business#booking-calculator",
+      "passengers_max": 3,
+      "bags_standard": 2,
+      "airport_from_eur": 65,
+      "hourly_from_eur": 55,
+      "per_km": 1.9,
+      "features": ["Wi-Fi", "mineral water", "dual climate control", "acoustic glass"]
+    },
+    {
+      "key": "sedan_first",
+      "name": "S-Class",
+      "vehicle": "Mercedes-Benz S-Class",
+      "class": "First Class VIP",
+      "homepage_booking_url": "https://tourlytransfer.com/?vehicle=sedan_first#booking-calculator",
+      "passengers_max": 3,
+      "bags_standard": 2,
+      "airport_from_eur": 95,
+      "hourly_from_eur": 85,
+      "per_km": 2.7,
+      "features": ["Wi-Fi", "executive reclining seats", "quiet cabin", "Burmester 3D"]
+    },
+    {
+      "key": "eqs",
+      "name": "EQS",
+      "vehicle": "Mercedes-Benz EQS",
+      "class": "Electric VIP",
+      "homepage_booking_url": "https://tourlytransfer.com/?vehicle=eqs#booking-calculator",
+      "passengers_max": 3,
+      "bags_standard": 2,
+      "airport_from_eur": 95,
+      "hourly_from_eur": 85,
+      "per_km": 2.7,
+      "features": ["Electric powertrain", "ambient lighting", "Wi-Fi", "silent cabin"]
+    },
+    {
+      "key": "van_business",
+      "name": "V-Class",
+      "vehicle": "Mercedes-Benz V-Class",
+      "class": "Executive Van",
+      "homepage_booking_url": "https://tourlytransfer.com/?vehicle=van_business#booking-calculator",
+      "passengers_max": 7,
+      "bags_standard": 7,
+      "airport_from_eur": 79,
+      "hourly_from_eur": 65,
+      "per_km": 2.03,
+      "features": ["Multiple child seats", "dual-zone climate", "face-to-face configuration", "large cargo space"]
+    }
+  ],
+  "day_trips": [
+    {
+      "route_key": "vienna_hallstatt",
+      "name": "Hallstatt Day Trip",
+      "url": "https://tourlytransfer.com/hallstatt-day-trip",
+      "distance_km_each_way": 290,
+      "duration_hours": 11,
+      "fares": { "E-Class": 595, "V-Class": 637, "S-Class": 803 },
+      "itinerary_summary": ["Hallstatt lakeside village", "salt mine/skywalk", "UNESCO area"],
+      "notes": "Private Hallstatt day trip with Lake Wolfgang coffee stop."
+    },
+    {
+      "route_key": "vienna_salzburg",
+      "name": "Salzburg Day Trip",
+      "url": "https://tourlytransfer.com/salzburg-day-trip",
+      "distance_km_each_way": 300,
+      "duration_hours": 12,
+      "fares": { "E-Class": 595, "V-Class": 637, "S-Class": 803 },
+      "itinerary_summary": ["Hohensalzburg Fortress", "Mozart / Altstadt", "Mirabell Palace and gardens"],
+      "notes": "Private Salzburg day trip with about 4.5 hours in the Old Town."
+    },
+    {
+      "route_key": "vienna_wachau",
+      "name": "Wachau Valley Day Trip",
+      "url": "https://tourlytransfer.com/wachau-valley-day-trip",
+      "distance_km_each_way": 90,
+      "duration_hours": 8.5,
+      "fares": { "E-Class": 416, "V-Class": 445, "S-Class": 562 },
+      "itinerary_summary": ["Melk Abbey", "Dürnstein", "Danube wine tasting"],
+      "notes": "Includes Melk Abbey, Dürnstein and Wachau Valley route."
+    },
+    {
+      "route_key": "vienna_bratislava",
+      "name": "Bratislava Day Trip",
+      "url": "https://tourlytransfer.com/bratislava-day-trip",
+      "distance_km_each_way": 80,
+      "duration_hours": 7,
+      "fares": { "E-Class": 223, "V-Class": 238, "S-Class": 296 },
+      "itinerary_summary": ["Bratislava Castle", "Old Town & Michael's Gate", "Blue Church & Danube"],
+      "notes": "Austrian and Slovak road permits included."
+    },
+    {
+      "route_key": "vienna_budapest",
+      "name": "Budapest Day Trip",
+      "url": "https://tourlytransfer.com/budapest-day-trip",
+      "distance_km_each_way": 245,
+      "duration_hours": 11,
+      "fares": { "E-Class": 575, "V-Class": 610, "S-Class": 748 },
+      "itinerary_summary": ["Gellért Hill & Castle Hill", "Fisherman's Bastion", "Parliament & Pest"],
+      "notes": "Austrian and Hungarian road permits included."
+    },
+    {
+      "route_key": "vienna_prague",
+      "name": "Prague Day Trip",
+      "url": "https://tourlytransfer.com/prague-day-trip",
+      "distance_km_each_way": 330,
+      "duration_hours": 12,
+      "fares": { "E-Class": 528, "V-Class": 564, "S-Class": 708 },
+      "itinerary_summary": ["Prague Castle", "Charles Bridge", "Old Town Square"],
+      "notes": "Austrian and Czech tolls and vignettes included."
+    },
+    {
+      "route_key": "vienna_sightseeing",
+      "name": "Vienna Sightseeing Tour",
+      "url": "https://tourlytransfer.com/vienna-sightseeing-tour",
+      "distance_km_each_way": 25,
+      "duration_hours": 4,
+      "fares": { "E-Class": 208, "V-Class": 223, "S-Class": 281 },
+      "itinerary_summary": ["Ringstraße", "Schönbrunn", "Belvedere", "custom city itinerary"],
+      "notes": "Half-day private city sightseeing tour."
+    },
+    {
+      "route_key": "custom_private_tours",
+      "name": "Custom Private Tours",
+      "url": "https://tourlytransfer.com/custom-private-tours",
+      "distance_km_each_way": null,
+      "duration_hours": null,
+      "fares": { "E-Class": null, "V-Class": null, "S-Class": null },
+      "itinerary_summary": ["Multi-day alpine itineraries", "Cross-border circuits", "Bespoke family and VIP travel"],
+      "notes": "Custom quote tailored to itinerary."
+    }
+  ],
+  "intercity_routes": [
+    {
+      "route_key": "vienna_airport",
+      "route": "Vienna Airport → City Center",
+      "url": "https://tourlytransfer.com/airport-transfer",
+      "approx_distance_km": 22,
+      "duration": "25–40 min",
+      "home_card_from_eur": 65,
+      "fares": { "E-Class": 65, "V-Class": 79, "S-Class": 95 }
+    },
+    {
+      "route_key": "vienna_salzburg",
+      "route": "Vienna ↔ Salzburg",
+      "url": "https://tourlytransfer.com/vienna-salzburg-transfer",
+      "approx_distance_km": 300,
+      "duration": "~3h",
+      "home_card_from_eur": 570,
+      "fares": { "E-Class": 570, "V-Class": 610, "S-Class": 810 }
+    },
+    {
+      "route_key": "vienna_graz",
+      "route": "Vienna → Graz",
+      "url": "https://tourlytransfer.com/vienna-graz-transfer",
+      "approx_distance_km": 200,
+      "duration": "~2h",
+      "home_card_from_eur": null,
+      "fares": { "E-Class": 390, "V-Class": 440, "S-Class": 540 }
+    },
+    {
+      "route_key": "vienna_linz",
+      "route": "Vienna → Linz",
+      "url": "https://tourlytransfer.com/vienna-linz-transfer",
+      "approx_distance_km": 185,
+      "duration": "~2h",
+      "home_card_from_eur": null,
+      "fares": { "E-Class": 390, "V-Class": 440, "S-Class": 540 }
+    },
+    {
+      "route_key": "vienna_innsbruck",
+      "route": "Vienna → Innsbruck",
+      "url": "https://tourlytransfer.com/vienna-innsbruck-transfer",
+      "approx_distance_km": 475,
+      "duration": "~5h",
+      "home_card_from_eur": null,
+      "fares": { "E-Class": 912, "V-Class": 974, "S-Class": 1296 }
+    },
+    {
+      "route_key": "vienna_kitzbuhel",
+      "route": "Vienna → Kitzbühel",
+      "url": "https://tourlytransfer.com/vienna-kitzbuhel-transfer",
+      "approx_distance_km": 370,
+      "duration": "~4h 15m",
+      "home_card_from_eur": null,
+      "fares": { "E-Class": 670, "V-Class": 740, "S-Class": 890 }
+    },
+    {
+      "route_key": "vienna_zell_am_see",
+      "route": "Vienna → Zell am See & Kaprun",
+      "url": "https://tourlytransfer.com/vienna-zell-am-see-kaprun-transfer",
+      "approx_distance_km": 400,
+      "duration": "~4h 15m",
+      "home_card_from_eur": null,
+      "fares": { "E-Class": 720, "V-Class": 790, "S-Class": 980 }
+    },
+    {
+      "route_key": "vienna_semmering",
+      "route": "Vienna → Semmering & Rax",
+      "url": "https://tourlytransfer.com/vienna-semmering-rax-ski-transfer",
+      "approx_distance_km": 100,
+      "duration": "~1h 15m",
+      "home_card_from_eur": null,
+      "fares": { "E-Class": 240, "V-Class": 270, "S-Class": 340 }
+    },
+    {
+      "route_key": "vienna_budapest",
+      "route": "Vienna ↔ Budapest",
+      "url": "https://tourlytransfer.com/vienna-budapest-transfer",
+      "approx_distance_km": 245,
+      "duration": "~2h 45m",
+      "home_card_from_eur": 546,
+      "fares": { "E-Class": 546, "V-Class": 577, "S-Class": 742 }
+    },
+    {
+      "route_key": "vienna_prague",
+      "route": "Vienna ↔ Prague",
+      "url": "https://tourlytransfer.com/vienna-prague-transfer",
+      "approx_distance_km": 330,
+      "duration": "~3h 30m",
+      "home_card_from_eur": 642,
+      "fares": { "E-Class": 642, "V-Class": 685, "S-Class": 906 }
+    },
+    {
+      "route_key": "vienna_bratislava",
+      "route": "Vienna ↔ Bratislava",
+      "url": "https://tourlytransfer.com/vienna-bratislava-transfer",
+      "approx_distance_km": 80,
+      "duration": "~1h",
+      "home_card_from_eur": 167,
+      "fares": { "E-Class": 167, "V-Class": 177, "S-Class": 231 }
+    },
+    {
+      "route_key": "vienna_hallstatt",
+      "route": "Vienna ↔ Hallstatt",
+      "url": "https://tourlytransfer.com/hallstatt-day-trip",
+      "approx_distance_km": 290,
+      "duration": "~3h 30m",
+      "home_card_from_eur": 595,
+      "fares": { "E-Class": 595, "V-Class": 637, "S-Class": 803 }
+    }
+  ]
+}
