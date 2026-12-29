@@ -7,6 +7,7 @@ import { getReviewsData } from "@/lib/admin-data";
 import { buildMetadataForRoute, getPublicSeoForRoute } from "@/lib/public-seo";
 import { getRequestLocale, localizeMarkupTree, prefixInternalHref, translateUiLabel } from "@/lib/i18n";
 import { translateReviewContent } from "@/lib/review-translations";
+import "@/components/google-reviews.css";
 
 export const dynamic = "force-dynamic";
 
