@@ -106,8 +106,11 @@ export async function POST(req: NextRequest) {
 
   const date = cleanText(input.date ?? "", 20);
   const time = cleanText(input.time ?? "", 20);
-  if (!pickup || !date || !time) {
-    return NextResponse.json({ error: "Missing booking details" }, { status: 400 });
+  const contactName = cleanText(input.name ?? "", 100);
+  const contactPhone = cleanText(input.phone ?? "", 50);
+  const contactEmail = cleanText(input.email ?? "", 200);
+  if (!pickup || !date || !time || !contactName || !contactEmail || !contactPhone) {
+    return NextResponse.json({ error: "Missing booking or passenger contact details" }, { status: 400 });
   }
 
   const pickupTs = Date.parse(`${date}T${time}`);

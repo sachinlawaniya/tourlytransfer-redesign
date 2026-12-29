@@ -6,21 +6,28 @@ import { BlogDirectoryClient } from "@/components/blog-directory-client";
 import { GoogleReviewsSection } from "@/components/google-reviews-section";
 import { trees } from "@/content/routes";
 import { listPublishedPublicBlogs } from "@/lib/public-blogs";
+import { buildMetadataForRoute, getPublicSeoForRoute } from "@/lib/public-seo";
 
 export const dynamic = "force-dynamic";
 
-export const metadata: Metadata = {
-  title: "Vienna Travel Guides & Chauffeur Journal | TourlyTransfer",
-  description:
-    "Explore practical Vienna airport transfer, private chauffeur, and Central Europe day-trip travel guides published in our database.",
-  alternates: { canonical: "https://tourlytransfer.com/blog/" },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  return buildMetadataForRoute("/blog/");
+}
 
 export default async function BlogIndexPage() {
-  const { blogs, categories } = await listPublishedPublicBlogs();
+  const [{ blogs, categories }, seo] = await Promise.all([
+    listPublishedPublicBlogs(),
+    getPublicSeoForRoute("/blog/"),
+  ]);
 
   return (
     <>
+      {seo?.schemaJson && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: seo.schemaJson }}
+        />
+      )}
       <Markup tree={trees["35d7cdf31b1976ee0cd7"]} />
       <Markup tree={trees["38aeb547d855d427204c"]} />
       <main className="inner-main">

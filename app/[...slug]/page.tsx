@@ -6,24 +6,18 @@ import { Markup } from "@/components/markup";
 import { LegacyInteractions } from "@/components/legacy-interactions";
 import { BlogBookingSidebar } from "@/components/blog-booking-sidebar";
 import { GoogleReviewsSection } from "@/components/google-reviews-section";
-import { pageForSlug, routes, trees } from "@/content/routes";
+import { pageForSlug, trees } from "@/content/routes";
 import { getPublishedPublicBlog, getRelatedPublicBlogs, parseValidJsonLd } from "@/lib/public-blogs";
+import { getPublicSeoForRoute } from "@/lib/public-seo";
 import "@/components/blog-article.css";
 
 type Props = { params: Promise<{ slug: string[] }> };
 
+export const dynamic = "force-dynamic";
 export const dynamicParams = true;
 
 function isBlogArticleSlug(slug: string[]): boolean {
   return slug.length === 1 && /^blog-[a-z0-9-]+(?:\.html)?$/i.test(slug[0]);
-}
-
-export function generateStaticParams() {
-  return Object.keys(routes)
-    .filter((p) => p !== "/" && p !== "/blog/" && p !== "/reviews/" && !p.startsWith("/blog-"))
-    .map((p) => ({
-      slug: p.split("/").filter(Boolean),
-    }));
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
@@ -42,10 +36,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const page = pageForSlug(slug);
   if (!page) return {};
   const canonPath = `/${slug.join("/")}/`;
+  const seo = await getPublicSeoForRoute(canonPath);
   return {
-    title: page.title,
-    description: page.description,
-    alternates: { canonical: `https://tourlytransfer.com${canonPath}` },
+    title: seo?.title || page.title,
+    description: seo?.description || page.description,
+    alternates: { canonical: seo?.canonical || `https://tourlytransfer.com${canonPath}` },
   };
 }
 
@@ -194,5 +189,17 @@ export default async function SiteRoute({ params }: Props) {
 
   const page = pageForSlug(slug);
   if (!page) notFound();
-  return <TourPage page={page} />;
+  const canonPath = `/${slug.join("/")}/`;
+  const seo = await getPublicSeoForRoute(canonPath);
+  return (
+    <>
+      {seo?.schemaJson && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: seo.schemaJson }}
+        />
+      )}
+      <TourPage page={page} />
+    </>
+  );
 }

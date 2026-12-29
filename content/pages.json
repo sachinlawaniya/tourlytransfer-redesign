@@ -2264,8 +2264,8 @@
     ]
   },
   "/blog/": {
-    "title": "Travel Guides | TourlyTransfer",
-    "description": "Travel Guides – TourlyTransfer premium redesign concept.",
+    "title": "Vienna Travel Guides & Chauffeur Journal | TourlyTransfer",
+    "description": "Explore practical Vienna airport transfer, private chauffeur, and Central Europe day-trip travel guides written by our local dispatch team.",
     "scripts": [
       "site.js"
     ],
@@ -2289,8 +2289,8 @@
     ]
   },
   "/booking/": {
-    "title": "Booking | TourlyTransfer",
-    "description": "Booking – TourlyTransfer premium redesign concept.",
+    "title": "Book Your Private Chauffeur Online | TourlyTransfer Vienna",
+    "description": "Reserve your private Mercedes-Benz airport transfer, hourly chauffeur hire, or Central Europe day trip from Vienna with instant fixed pricing.",
     "scripts": [
       "site.js",
       "data.js",
@@ -2712,8 +2712,8 @@
     ]
   },
   "/": {
-    "title": "TourlyTransfer | Private Chauffeur & Luxury Transfers in Vienna",
-    "description": "TourlyTransfer premium redesign preview. Private chauffeur service, airport transfers, intercity travel and day tours from Vienna.",
+    "title": "Vienna Chauffeur Service & Private Tours | TourlyTransfer",
+    "description": "Book a private chauffeur in Vienna for airport transfers, hourly hire, corporate travel and private day tours in Mercedes-Benz vehicles with fixed pricing.",
     "scripts": [
       "site.js",
       "data.js",
@@ -2816,8 +2816,8 @@
     ]
   },
   "/reviews/": {
-    "title": "Reviews | TourlyTransfer",
-    "description": "Reviews – TourlyTransfer premium redesign concept.",
+    "title": "Guest Reviews (5.0★) | TourlyTransfer Vienna",
+    "description": "Verified 5.0-rated traveller reviews for TourlyTransfer private airport transfers, chauffeur hire, and Austria day trips.",
     "scripts": [
       "site.js"
     ],

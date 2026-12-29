@@ -4,20 +4,21 @@ import { Markup } from "@/components/markup";
 import { LegacyInteractions } from "@/components/legacy-interactions";
 import { trees } from "@/content/routes";
 import { getReviewsData } from "@/lib/admin-data";
+import { buildMetadataForRoute, getPublicSeoForRoute } from "@/lib/public-seo";
 
 export const dynamic = "force-dynamic";
 
-export const metadata: Metadata = {
-  title: "Guest Reviews | TourlyTransfer Vienna",
-  description:
-    "Verified 5.0-rated traveller reviews for TourlyTransfer private airport transfers, chauffeur hire, and Austria day trips.",
-  alternates: { canonical: "https://tourlytransfer.com/reviews/" },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  return buildMetadataForRoute("/reviews/");
+}
 
 const EXCLUDED_SEEDED_REVIEWS = new Set(["rev-1", "rev-2", "rev-3", "rev-4", "rev-5"]);
 
 export default async function ReviewsPage() {
-  const { config, items } = await getReviewsData();
+  const [{ config, items }, seo] = await Promise.all([
+    getReviewsData(),
+    getPublicSeoForRoute("/reviews/"),
+  ]);
   const visible = items.filter(
     (r) =>
       !EXCLUDED_SEEDED_REVIEWS.has(r.id) &&
@@ -28,6 +29,12 @@ export default async function ReviewsPage() {
 
   return (
     <>
+      {seo?.schemaJson && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: seo.schemaJson }}
+        />
+      )}
       <Markup tree={trees["35d7cdf31b1976ee0cd7"]} />
       <Markup tree={trees["38aeb547d855d427204c"]} />
       <main className="inner-main">

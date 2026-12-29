@@ -935,6 +935,7 @@ export interface SeoRouteItem {
   title: string;
   desc: string;
   canonical: string;
+  schema_json?: string;
 }
 
 export async function getSeoRoutes(): Promise<SeoRouteItem[]> {
@@ -944,6 +945,7 @@ export async function getSeoRoutes(): Promise<SeoRouteItem[]> {
     title: string;
     description: string | null;
     canonical: string | null;
+    schema_json: string | null;
   }
   const rows = await dbQuery<SeoRow[]>("SELECT * FROM `seo_routes` ORDER BY `id` ASC");
   if (rows && rows.length > 0) {
@@ -953,25 +955,46 @@ export async function getSeoRoutes(): Promise<SeoRouteItem[]> {
       title: r.title,
       desc: r.description || "",
       canonical: r.canonical || "",
+      schema_json: r.schema_json || "",
     }));
   }
   return readJsonCache<SeoRouteItem[]>("seo_routes.json", []);
 }
 
 export async function saveSeoRoute(item: SeoRouteItem): Promise<SeoRouteItem[]> {
+  const schemaVal = item.schema_json ? item.schema_json.trim() : null;
   await dbExecute(
-    "UPDATE `seo_routes` SET `title` = ?, `description` = ?, `canonical` = ?, `updated_at` = NOW() WHERE `path` = ?",
-    [item.title, item.desc, item.canonical, item.path]
+    `INSERT INTO \`seo_routes\` (\`path\`, \`name\`, \`title\`, \`description\`, \`canonical\`, \`schema_json\`, \`updated_at\`)
+     VALUES (?, ?, ?, ?, ?, ?, NOW())
+     ON DUPLICATE KEY UPDATE
+       \`name\` = VALUES(\`name\`),
+       \`title\` = VALUES(\`title\`),
+       \`description\` = VALUES(\`description\`),
+       \`canonical\` = VALUES(\`canonical\`),
+       \`schema_json\` = VALUES(\`schema_json\`),
+       \`updated_at\` = NOW()`,
+    [item.path, item.name || item.path, item.title, item.desc, item.canonical, schemaVal]
   );
 
   const cached = readJsonCache<SeoRouteItem[]>("seo_routes.json", []);
   const target = cached.find((r) => r.path === item.path);
   if (target) {
+    target.name = item.name || target.name;
     target.title = item.title;
     target.desc = item.desc;
     target.canonical = item.canonical;
-    writeJsonCache("seo_routes.json", cached);
+    target.schema_json = schemaVal || "";
+  } else {
+    cached.push({
+      path: item.path,
+      name: item.name || item.path,
+      title: item.title,
+      desc: item.desc,
+      canonical: item.canonical,
+      schema_json: schemaVal || "",
+    });
   }
+  writeJsonCache("seo_routes.json", cached);
   return getSeoRoutes();
 }
 

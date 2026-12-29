@@ -16,12 +16,21 @@ export async function POST(req: NextRequest) {
   if (!body.path || !body.title) {
     return NextResponse.json({ error: "Route path and title required." }, { status: 400 });
   }
+  const rawSchema = String(body.schema_json || "").trim();
+  if (rawSchema) {
+    try {
+      JSON.parse(rawSchema);
+    } catch {
+      return NextResponse.json({ error: "Schema JSON-LD must be valid JSON." }, { status: 400 });
+    }
+  }
   const routes = await saveSeoRoute({
     path: body.path,
     name: body.name || body.path,
     title: body.title,
     desc: body.desc || "",
     canonical: body.canonical || "",
+    schema_json: rawSchema,
   });
   return NextResponse.json({ ok: true, routes });
 }
