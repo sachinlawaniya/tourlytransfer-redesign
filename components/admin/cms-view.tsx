@@ -82,7 +82,7 @@ export function CmsView({
               ))}
             </select>
           </div>
-          <span style={{ fontSize: "0.82rem", color: "#6e6e73" }}>
+          <span style={{ fontSize: "0.82rem", color: "#b7d3e8" }}>
             Found <strong>{fields.length}</strong> editable text nodes
           </span>
         </div>
@@ -108,16 +108,17 @@ export function CmsView({
             <textarea className="tt-textarea" value={description} onChange={(e) => setDescription(e.target.value)} />
           </div>
 
-          <hr style={{ border: 0, borderTop: "1px solid #e5e5ea", margin: "18px 0" }} />
+          <hr style={{ border: 0, borderTop: "1px solid var(--tt-border)", margin: "18px 0" }} />
 
           {fields.map((f, idx) => (
             <div
               key={`${f.fragmentId}-${f.path.join(".")}`}
-              style={{ background: "#fbf8f2", padding: 12, borderRadius: 8, border: "1px solid #e5e5ea", marginBottom: 10 }}
+              className="tt-inset-box"
+              style={{ padding: 12, marginBottom: 10 }}
             >
               <div style={{ display: "flex", justifyContent: "space-between", marginBottom: 6 }}>
                 <span className="tt-badge tt-badge-gold">&lt;{f.tag}&gt;</span>
-                <span style={{ fontSize: "0.72rem", color: "#6e6e73" }}>Field #{idx + 1}</span>
+                <span style={{ fontSize: "0.72rem", color: "var(--tt-text-muted)" }}>Field #{idx + 1}</span>
               </div>
               {f.text.length > 100 ? (
                 <textarea

@@ -106,8 +106,8 @@ export function ReviewsView({
             <tbody>
               {items.slice(0, 50).map((r) => (
                 <tr key={r.id}>
-                  <td><strong>{r.author}</strong><div style={{ fontSize: "0.74rem", color: "#6e6e73" }}>{r.date}</div></td>
-                  <td style={{ color: "#c9a35b" }}>{"★".repeat(r.rating || 5)}</td>
+                  <td><strong>{r.author}</strong><div style={{ fontSize: "0.74rem", color: "var(--tt-text-muted)" }}>{r.date}</div></td>
+                  <td style={{ color: "var(--tt-gold-dark)" }}>{"★".repeat(r.rating || 5)}</td>
                   <td style={{ maxWidth: 420, fontSize: "0.82rem" }}>{r.content}</td>
                   <td><span className={`tt-badge ${r.status === "DRAFT" ? "tt-badge-pending" : "tt-badge-paid"}`}>{r.status}</span></td>
                   <td style={{ textAlign: "right" }}>

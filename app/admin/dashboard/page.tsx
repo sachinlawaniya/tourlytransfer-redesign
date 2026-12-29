@@ -93,7 +93,7 @@ export default async function AdminDashboardPage() {
             <tbody>
               {stats.recent_bookings.length === 0 ? (
                 <tr>
-                  <td colSpan={7} style={{ textAlign: "center", padding: 32, color: "#6e6e73" }}>
+                  <td colSpan={7} style={{ textAlign: "center", padding: 32, color: "var(--tt-text-muted)" }}>
                     No bookings recorded yet.
                   </td>
                 </tr>
@@ -102,7 +102,7 @@ export default async function AdminDashboardPage() {
                   <tr key={b.id}>
                     <td>
                       <strong>{b.name}</strong>
-                      <div style={{ fontSize: "0.76rem", color: "#6e6e73" }}>
+                      <div style={{ fontSize: "0.76rem", color: "var(--tt-text-muted)" }}>
                         {b.phone || b.email || "No direct contact"}
                       </div>
                     </td>
@@ -110,11 +110,11 @@ export default async function AdminDashboardPage() {
                       <div style={{ maxWidth: 260, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
                         {b.pickup} → {b.dropoff}
                       </div>
-                      <div style={{ fontSize: "0.74rem", color: "#8b6a2b" }}>{b.service}</div>
+                      <div style={{ fontSize: "0.74rem", color: "var(--tt-gold-dark)" }}>{b.service}</div>
                     </td>
                     <td>
                       <div>{b.date || "-"}</div>
-                      <div style={{ fontSize: "0.76rem", color: "#6e6e73" }}>{b.time}</div>
+                      <div style={{ fontSize: "0.76rem", color: "var(--tt-text-muted)" }}>{b.time}</div>
                     </td>
                     <td>{b.vehicle}</td>
                     <td><strong>&euro;{b.price.toFixed(2)}</strong></td>
@@ -148,7 +148,7 @@ export default async function AdminDashboardPage() {
         <div className="tt-card" style={{ marginBottom: 0 }}>
           <div className="tt-card-header"><div className="tt-card-title">Website Content & Pages</div></div>
           <div className="tt-card-body">
-            <p style={{ fontSize: "0.86rem", color: "#4b5560", marginBottom: 14 }}>
+            <p style={{ fontSize: "0.86rem", color: "var(--tt-text-secondary)", marginBottom: 14 }}>
               Edit headings, paragraphs, and translations for all 6 languages across the website.
             </p>
             <Link href="/admin/cms/" className="tt-btn tt-btn-navy tt-btn-sm">Open Page Editor →</Link>
@@ -157,7 +157,7 @@ export default async function AdminDashboardPage() {
         <div className="tt-card" style={{ marginBottom: 0 }}>
           <div className="tt-card-header"><div className="tt-card-title">Blog CMS & SEO Hub</div></div>
           <div className="tt-card-body">
-            <p style={{ fontSize: "0.86rem", color: "#4b5560", marginBottom: 14 }}>
+            <p style={{ fontSize: "0.86rem", color: "var(--tt-text-secondary)", marginBottom: 14 }}>
               Publish luxury travel guides and manage Google SERP snippets with database sync.
             </p>
             <Link href="/admin/blogs/" className="tt-btn tt-btn-gold tt-btn-sm">Open Blog Manager →</Link>

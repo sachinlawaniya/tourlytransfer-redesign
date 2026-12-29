@@ -62,18 +62,18 @@ export function TranslationsView({
             style={{
               textAlign: "left",
               padding: 14,
-              borderRadius: 8,
-              border: `1px solid ${lang === info.code ? "#c9a35b" : "#e5e5ea"}`,
-              background: lang === info.code ? "#17191C" : "#fff",
-              color: lang === info.code ? "#fff" : "#0f1319",
+              borderRadius: 12,
+              border: `1px solid ${lang === info.code ? "var(--tt-azure)" : "var(--tt-border)"}`,
+              background: lang === info.code ? "var(--tt-ink-deep)" : "var(--tt-white)",
+              color: lang === info.code ? "#f4faff" : "var(--tt-ink)",
               cursor: "pointer",
             }}
           >
             <div style={{ fontSize: "1.4rem", marginBottom: 4 }}>{info.flag}</div>
-            <div style={{ fontWeight: 600, fontSize: "0.86rem", color: lang === info.code ? "#c9a35b" : "#0f1319" }}>
+            <div style={{ fontWeight: 600, fontSize: "0.86rem", color: lang === info.code ? "var(--tt-sky)" : "var(--tt-ink)" }}>
               {info.name}
             </div>
-            <div style={{ fontSize: "0.72rem", color: "#8C877E" }}>/{info.code}/ · {info.dir.toUpperCase()}</div>
+            <div style={{ fontSize: "0.72rem", color: lang === info.code ? "#b7d3e8" : "var(--tt-text-muted)" }}>/{info.code}/ · {info.dir.toUpperCase()}</div>
           </button>
         ))}
       </div>

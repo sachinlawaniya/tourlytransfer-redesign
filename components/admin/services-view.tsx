@@ -85,10 +85,10 @@ export function ServicesView({ initialServices }: { initialServices: ServiceItem
                 <tr key={s.id}>
                   <td>
                     <strong>{s.name}</strong>
-                    <div style={{ fontSize: "0.76rem", color: "#6e6e73", maxWidth: 420 }}>{s.summary}</div>
+                    <div style={{ fontSize: "0.76rem", color: "var(--tt-text-muted)", maxWidth: 420 }}>{s.summary}</div>
                   </td>
                   <td><span className="tt-badge tt-badge-gold">{s.category}</span></td>
-                  <td><strong>{s.base_price}</strong><div style={{ fontSize: "0.74rem", color: "#6e6e73" }}>{s.pricing_type}</div></td>
+                  <td><strong>{s.base_price}</strong><div style={{ fontSize: "0.74rem", color: "var(--tt-text-muted)" }}>{s.pricing_type}</div></td>
                   <td><span className="tt-badge tt-badge-paid">{s.status}</span></td>
                   <td style={{ textAlign: "right" }}>
                     <div style={{ display: "inline-flex", gap: 6 }}>

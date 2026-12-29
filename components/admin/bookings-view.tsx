@@ -111,7 +111,7 @@ export function BookingsView({ initialBookings }: { initialBookings: BookingReco
             <tbody>
               {filtered.length === 0 ? (
                 <tr>
-                  <td colSpan={7} style={{ textAlign: "center", padding: 32, color: "#6e6e73" }}>
+                  <td colSpan={7} style={{ textAlign: "center", padding: 32, color: "var(--tt-text-muted)" }}>
                     No bookings match your search.
                   </td>
                 </tr>
@@ -120,14 +120,14 @@ export function BookingsView({ initialBookings }: { initialBookings: BookingReco
                   <tr key={b.id}>
                     <td>
                       <div style={{ fontWeight: 600, fontSize: "0.78rem" }}>{b.id.slice(0, 16)}</div>
-                      <div style={{ fontSize: "0.75rem", color: "#6e6e73" }}>
+                      <div style={{ fontSize: "0.75rem", color: "var(--tt-text-muted)" }}>
                         {b.date ? `${b.date} ${b.time}` : b.recorded_at.slice(0, 10)}
                       </div>
                     </td>
                     <td>
                       <strong>{b.name}</strong>
-                      <div style={{ fontSize: "0.76rem", color: "#4b5560" }}>{b.phone || "No phone"}</div>
-                      {b.email && <div style={{ fontSize: "0.74rem", color: "#6e6e73" }}>{b.email}</div>}
+                      <div style={{ fontSize: "0.76rem", color: "var(--tt-text-secondary)" }}>{b.phone || "No phone"}</div>
+                      {b.email && <div style={{ fontSize: "0.74rem", color: "var(--tt-text-muted)" }}>{b.email}</div>}
                     </td>
                     <td>
                       <div style={{ maxWidth: 260, fontSize: "0.82rem" }}>
@@ -138,7 +138,7 @@ export function BookingsView({ initialBookings }: { initialBookings: BookingReco
                     </td>
                     <td>
                       <div style={{ fontWeight: 500 }}>{b.vehicle}</div>
-                      <div style={{ fontSize: "0.75rem", color: "#8b6a2b" }}>{b.service}</div>
+                      <div style={{ fontSize: "0.75rem", color: "var(--tt-gold-dark)" }}>{b.service}</div>
                     </td>
                     <td><strong>&euro;{b.price.toFixed(2)}</strong></td>
                     <td>
@@ -174,15 +174,15 @@ export function BookingsView({ initialBookings }: { initialBookings: BookingReco
           <div className="tt-modal-card" onClick={(e) => e.stopPropagation()}>
             <div className="tt-modal-header">
               <div>
-                <div style={{ fontSize: "0.7rem", color: "#c9a35b", fontWeight: 700 }}>TRANSFER SPECIFICATIONS</div>
-                <h3 style={{ color: "#fff", fontSize: "1.3rem" }}>{selected.name}</h3>
+                <div style={{ fontSize: "0.7rem", color: "var(--tt-sky)", fontWeight: 700, letterSpacing: "0.1em" }}>TRANSFER SPECIFICATIONS</div>
+                <h3 style={{ color: "#f4faff", fontSize: "1.3rem" }}>{selected.name}</h3>
               </div>
               <button type="button" className="tt-modal-close" onClick={() => setSelected(null)}>×</button>
             </div>
             <div className="tt-modal-body">
-              <div style={{ background: "#fbf8f2", border: "1px solid #e5e5ea", borderRadius: 8, padding: 14, display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 16 }}>
+              <div className="tt-inset-box" style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 16 }}>
                 <div>
-                  <div style={{ fontSize: "0.72rem", color: "#6e6e73", fontWeight: 700 }}>FIXED PRICE QUOTE</div>
+                  <div style={{ fontSize: "0.72rem", color: "var(--tt-text-muted)", fontWeight: 700, letterSpacing: "0.06em" }}>FIXED PRICE QUOTE</div>
                   <div style={{ fontSize: "1.6rem", fontWeight: 700 }}>&euro;{selected.price.toFixed(2)}</div>
                 </div>
                 <span className="tt-badge tt-badge-gold">{selected.status}</span>

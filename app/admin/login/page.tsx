@@ -37,6 +37,11 @@ export default function AdminLoginPage() {
   return (
     <div className="tt-login-page">
       <div className="tt-login-card">
+        <div className="tt-login-mark-wrap">
+          <div className="tt-brand-mark" aria-hidden="true">
+            T<span>T</span>
+          </div>
+        </div>
         <div className="tt-login-logo">
           Tourly<span>Transfer</span>
         </div>
@@ -44,16 +49,8 @@ export default function AdminLoginPage() {
 
         {error && (
           <div
-            style={{
-              background: "rgba(239, 68, 68, 0.15)",
-              border: "1px solid rgba(239, 68, 68, 0.4)",
-              color: "#fca5a5",
-              padding: "12px 14px",
-              borderRadius: 8,
-              fontSize: "0.85rem",
-              marginBottom: "1.25rem",
-              textAlign: "left",
-            }}
+            className="tt-alert tt-alert-danger"
+            style={{ textAlign: "left", marginBottom: "1.25rem" }}
           >
             {error}
           </div>
@@ -61,7 +58,7 @@ export default function AdminLoginPage() {
 
         <form onSubmit={handleSubmit} style={{ textAlign: "left" }}>
           <div className="tt-form-group">
-            <label className="tt-label" style={{ color: "#d1d5db" }} htmlFor="email">
+            <label className="tt-label" htmlFor="email">
               Administrator Email / Username
             </label>
             <input
@@ -72,19 +69,14 @@ export default function AdminLoginPage() {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               autoComplete="username"
-              style={{
-                background: "#1A222D",
-                borderColor: "rgba(201, 163, 91, 0.3)",
-                color: "#fff",
-              }}
             />
-            <div style={{ fontSize: "0.75rem", color: "#9ca3af", marginTop: 4 }}>
+            <div className="tt-login-hint">
               Or leave blank and enter master password below.
             </div>
           </div>
 
           <div className="tt-form-group">
-            <label className="tt-label" style={{ color: "#d1d5db" }} htmlFor="password">
+            <label className="tt-label" htmlFor="password">
               Password
             </label>
             <input
@@ -96,11 +88,6 @@ export default function AdminLoginPage() {
               onChange={(e) => setPassword(e.target.value)}
               required
               autoComplete="current-password"
-              style={{
-                background: "#1A222D",
-                borderColor: "rgba(201, 163, 91, 0.3)",
-                color: "#fff",
-              }}
             />
           </div>
 
@@ -108,13 +95,13 @@ export default function AdminLoginPage() {
             type="submit"
             disabled={loading}
             className="tt-btn tt-btn-gold"
-            style={{ width: "100%", marginTop: 10, height: 44, fontSize: "0.95rem" }}
+            style={{ width: "100%", marginTop: 10, height: 46, fontSize: "0.92rem" }}
           >
             {loading ? "Signing In..." : "Sign In to Portal →"}
           </button>
         </form>
 
-        <div style={{ marginTop: "1.75rem", fontSize: "0.75rem", color: "#6b7280" }}>
+        <div className="tt-login-foot">
           &copy; {new Date().getFullYear()} TourlyTransfer Vienna. Protected Enterprise Portal.
         </div>
       </div>

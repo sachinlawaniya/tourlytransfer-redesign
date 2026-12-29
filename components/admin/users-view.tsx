@@ -128,7 +128,7 @@ export function UsersView({
             <tbody>
               {users.map((u) => (
                 <tr key={u.id}>
-                  <td><strong>{u.name}</strong><div style={{ fontSize: "0.76rem", color: "#6e6e73" }}>{u.email}</div></td>
+                  <td><strong>{u.name}</strong><div style={{ fontSize: "0.76rem", color: "var(--tt-text-muted)" }}>{u.email}</div></td>
                   <td><span className="tt-badge tt-badge-gold">{u.role}</span></td>
                   <td style={{ fontSize: "0.78rem" }}>{u.permissions.includes("*") ? "All Modules (*)" : u.permissions.join(", ")}</td>
                   <td><span className={`tt-badge ${u.isActive ? "tt-badge-paid" : "tt-badge-danger"}`}>{u.isActive ? "ACTIVE" : "DISABLED"}</span></td>
@@ -184,7 +184,7 @@ export function UsersView({
                 {Object.entries(permissionsCatalog).map(([key, info]) => {
                   const checked = editing.role === "SUPER_ADMIN" || editing.permissions.includes("*") || editing.permissions.includes(key);
                   return (
-                    <label key={key} style={{ display: "flex", gap: 8, fontSize: "0.8rem", background: "#fbf8f2", padding: 8, borderRadius: 6, border: "1px solid #e5e5ea" }}>
+                    <label key={key} className="tt-inset-box" style={{ display: "flex", gap: 8, fontSize: "0.8rem", padding: 8 }}>
                       <input type="checkbox" checked={checked} disabled={editing.role === "SUPER_ADMIN"} onChange={() => togglePerm(key)} />
                       <span><strong>{info.label}</strong></span>
                     </label>

@@ -93,23 +93,23 @@ export function FleetView({ initialFleet }: { initialFleet: FleetItem[] }) {
       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(320px, 1fr))", gap: 18 }}>
         {filtered.map((v) => (
           <div key={v.id} className="tt-card" style={{ marginBottom: 0, display: "flex", flexDirection: "column" }}>
-            <div style={{ height: 180, background: "#111820", position: "relative", overflow: "hidden" }}>
+            <div style={{ height: 180, background: "var(--tt-ink-soft)", position: "relative", overflow: "hidden" }}>
               <img
                 src={`/${v.image.replace(/^\/+/, "").replace(/_/g, "-")}`}
                 alt={v.name}
                 style={{ width: "100%", height: "100%", objectFit: "cover" }}
                 onError={(e) => { (e.currentTarget as HTMLImageElement).src = "/assets/s-class.webp"; }}
               />
-              <span className="tt-badge tt-badge-gold" style={{ position: "absolute", top: 10, left: 10, background: "#111820", color: "#c9a35b" }}>
+              <span className="tt-badge tt-badge-gold" style={{ position: "absolute", top: 10, left: 10, background: "var(--tt-ink-deep)", color: "var(--tt-sky-soft)", borderColor: "#478bc5" }}>
                 {v.badge}
               </span>
             </div>
             <div className="tt-card-body" style={{ flex: 1, display: "flex", flexDirection: "column" }}>
               <h3 style={{ fontSize: "1.25rem", marginBottom: 6 }}>{v.name}</h3>
-              <div style={{ fontSize: "0.82rem", color: "#6e6e73", marginBottom: 10 }}>
+              <div style={{ fontSize: "0.82rem", color: "var(--tt-text-muted)", marginBottom: 10 }}>
                 {v.passengers} Guests · {v.luggage} Bags · {v.status}
               </div>
-              <p style={{ fontSize: "0.82rem", color: "#4b5560", flex: 1, marginBottom: 12 }}>{v.description}</p>
+              <p style={{ fontSize: "0.82rem", color: "var(--tt-text-secondary)", flex: 1, marginBottom: 12 }}>{v.description}</p>
               <div style={{ display: "flex", justifyContent: "flex-end", gap: 8 }}>
                 <button type="button" className="tt-btn tt-btn-outline tt-btn-sm" onClick={() => openEdit(v)}>Edit</button>
                 <button type="button" className="tt-btn tt-btn-danger tt-btn-sm" onClick={() => handleDelete(v.id)}>Delete</button>

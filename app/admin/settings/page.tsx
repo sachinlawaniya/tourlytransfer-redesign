@@ -26,7 +26,7 @@ export default async function AdminSettingsPage() {
                 {telemetry.dbConnected ? "✓ MariaDB Connected" : "Local JSON Fallback Active"}
               </span>
             </div>
-            <div style={{ fontSize: "0.85rem", color: "#4b5560" }}>
+            <div style={{ fontSize: "0.85rem", color: "var(--tt-text-secondary)" }}>
               <div><strong>Host:</strong> {telemetry.dbHost}</div>
               <div><strong>Database:</strong> {telemetry.dbName}</div>
               <div><strong>Archived Backups:</strong> {telemetry.backupCount} snapshots</div>
@@ -37,7 +37,7 @@ export default async function AdminSettingsPage() {
         <div className="tt-card" style={{ marginBottom: 0 }}>
           <div className="tt-card-header"><div className="tt-card-title">Payments & Dispatch Notifications</div></div>
           <div className="tt-card-body">
-            <div style={{ fontSize: "0.85rem", color: "#4b5560", display: "grid", gap: 8 }}>
+            <div style={{ fontSize: "0.85rem", color: "var(--tt-text-secondary)", display: "grid", gap: 8 }}>
               <div>
                 <strong>Dispatch Inbox:</strong> {telemetry.notifyEmail}
               </div>

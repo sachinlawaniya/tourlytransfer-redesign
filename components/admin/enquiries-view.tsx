@@ -109,7 +109,7 @@ export function EnquiriesView({ initialEnquiries }: { initialEnquiries: EnquiryR
             <tbody>
               {filtered.length === 0 ? (
                 <tr>
-                  <td colSpan={6} style={{ textAlign: "center", padding: 32, color: "#6e6e73" }}>
+                  <td colSpan={6} style={{ textAlign: "center", padding: 32, color: "var(--tt-text-muted)" }}>
                     No enquiries recorded.
                   </td>
                 </tr>
@@ -118,23 +118,23 @@ export function EnquiriesView({ initialEnquiries }: { initialEnquiries: EnquiryR
                   <tr key={enq.id}>
                     <td>
                       <strong>{enq.reference}</strong>
-                      <div style={{ fontSize: "0.74rem", color: "#6e6e73" }}>{enq.created_at}</div>
+                      <div style={{ fontSize: "0.74rem", color: "var(--tt-text-muted)" }}>{enq.created_at}</div>
                     </td>
                     <td>
                       <strong>{enq.name}</strong>
-                      <div style={{ fontSize: "0.78rem", color: "#4b5560" }}>{enq.email}</div>
-                      <div style={{ fontSize: "0.74rem", color: "#6e6e73" }}>{enq.phone}</div>
+                      <div style={{ fontSize: "0.78rem", color: "var(--tt-text-secondary)" }}>{enq.email}</div>
+                      <div style={{ fontSize: "0.74rem", color: "var(--tt-text-muted)" }}>{enq.phone}</div>
                     </td>
                     <td>
                       <div style={{ fontWeight: 600 }}>{enq.service}</div>
-                      <div style={{ fontSize: "0.78rem", color: "#4b5560", maxWidth: 280 }}>{enq.route}</div>
-                      <div style={{ fontSize: "0.74rem", color: "#8b6a2b" }}>{enq.vehicle}</div>
+                      <div style={{ fontSize: "0.78rem", color: "var(--tt-text-secondary)", maxWidth: 280 }}>{enq.route}</div>
+                      <div style={{ fontSize: "0.74rem", color: "var(--tt-gold-dark)" }}>{enq.vehicle}</div>
                     </td>
                     <td>
                       <div>{enq.date}</div>
-                      <div style={{ fontSize: "0.74rem", color: "#6e6e73" }}>{enq.time} • {enq.pax} Guests</div>
+                      <div style={{ fontSize: "0.74rem", color: "var(--tt-text-muted)" }}>{enq.time} • {enq.pax} Guests</div>
                       {enq.quote_amount > 0 && (
-                        <div style={{ fontSize: "0.78rem", fontWeight: 700, color: "#059669" }}>
+                        <div style={{ fontSize: "0.78rem", fontWeight: 700, color: "#1b5e32" }}>
                           &euro;{enq.quote_amount.toFixed(2)}
                         </div>
                       )}
@@ -178,7 +178,7 @@ export function EnquiriesView({ initialEnquiries }: { initialEnquiries: EnquiryR
               <button type="button" className="tt-modal-close" onClick={() => setSelected(null)}>×</button>
             </div>
             <div className="tt-modal-body">
-              <div style={{ background: "#fbf8f2", padding: 14, borderRadius: 8, marginBottom: 16, fontSize: "0.85rem" }}>
+              <div className="tt-inset-box" style={{ marginBottom: 16, fontSize: "0.85rem" }}>
                 <div><strong>Customer:</strong> {selected.name}</div>
                 <div><strong>Email:</strong> {selected.email}</div>
                 <div><strong>Phone:</strong> {selected.phone}</div>

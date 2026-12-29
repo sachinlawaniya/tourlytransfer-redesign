@@ -70,7 +70,7 @@ export function PricingView({ initialRoutes }: { initialRoutes: PricingRouteItem
                   <td><strong>{r.route}</strong></td>
                   <td>{r.dist}</td>
                   <td>{r.time}</td>
-                  <td><strong style={{ color: "#8b6a2b" }}>{r.sedan}</strong></td>
+                  <td><strong style={{ color: "var(--tt-gold-dark)" }}>{r.sedan}</strong></td>
                   <td><strong>{r.van}</strong></td>
                   <td style={{ textAlign: "right" }}>
                     <div style={{ display: "inline-flex", gap: 6 }}>
@@ -88,25 +88,25 @@ export function PricingView({ initialRoutes }: { initialRoutes: PricingRouteItem
       <div className="tt-card">
         <div className="tt-card-header"><div className="tt-card-title">Cross-Border Surcharges & Add-on Extras</div></div>
         <div className="tt-card-body" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))", gap: 14 }}>
-          <div style={{ background: "#fbf8f2", padding: 14, borderRadius: 8, border: "1px solid #e5e5ea" }}>
-            <div style={{ fontSize: "0.75rem", fontWeight: 700, color: "#6e6e73" }}>HUNGARY CROSS-BORDER</div>
+          <div className="tt-inset-box">
+            <div style={{ fontSize: "0.75rem", fontWeight: 700, color: "var(--tt-text-muted)" }}>HUNGARY CROSS-BORDER</div>
             <div style={{ fontSize: "1.35rem", fontWeight: 700, margin: "4px 0" }}>+ &euro;80.00</div>
-            <p style={{ fontSize: "0.8rem", color: "#4b5560", margin: 0 }}>Matrica highway toll, vignette & border compliance</p>
+            <p style={{ fontSize: "0.8rem", color: "var(--tt-text-secondary)", margin: 0 }}>Matrica highway toll, vignette & border compliance</p>
           </div>
-          <div style={{ background: "#fbf8f2", padding: 14, borderRadius: 8, border: "1px solid #e5e5ea" }}>
-            <div style={{ fontSize: "0.75rem", fontWeight: 700, color: "#6e6e73" }}>CENTRAL EUROPE CROSS-BORDER</div>
+          <div className="tt-inset-box">
+            <div style={{ fontSize: "0.75rem", fontWeight: 700, color: "var(--tt-text-muted)" }}>CENTRAL EUROPE CROSS-BORDER</div>
             <div style={{ fontSize: "1.35rem", fontWeight: 700, margin: "4px 0" }}>+ &euro;15.00</div>
-            <p style={{ fontSize: "0.8rem", color: "#4b5560", margin: 0 }}>Slovakia, Czechia, Germany, Slovenia, Italy, Switzerland</p>
+            <p style={{ fontSize: "0.8rem", color: "var(--tt-text-secondary)", margin: 0 }}>Slovakia, Czechia, Germany, Slovenia, Italy, Switzerland</p>
           </div>
-          <div style={{ background: "#fbf8f2", padding: 14, borderRadius: 8, border: "1px solid #e5e5ea" }}>
-            <div style={{ fontSize: "0.75rem", fontWeight: 700, color: "#6e6e73" }}>CHILD / BABY SEAT</div>
+          <div className="tt-inset-box">
+            <div style={{ fontSize: "0.75rem", fontWeight: 700, color: "var(--tt-text-muted)" }}>CHILD / BABY SEAT</div>
             <div style={{ fontSize: "1.35rem", fontWeight: 700, margin: "4px 0" }}>&euro;10.00 / seat</div>
-            <p style={{ fontSize: "0.8rem", color: "#4b5560", margin: 0 }}>ECE R44/04 certified infant, toddler & booster seats</p>
+            <p style={{ fontSize: "0.8rem", color: "var(--tt-text-secondary)", margin: 0 }}>ECE R44/04 certified infant, toddler & booster seats</p>
           </div>
-          <div style={{ background: "#fbf8f2", padding: 14, borderRadius: 8, border: "1px solid #e5e5ea" }}>
-            <div style={{ fontSize: "0.75rem", fontWeight: 700, color: "#6e6e73" }}>PROMO CODE</div>
+          <div className="tt-inset-box">
+            <div style={{ fontSize: "0.75rem", fontWeight: 700, color: "var(--tt-text-muted)" }}>PROMO CODE</div>
             <div style={{ fontSize: "1.35rem", fontWeight: 700, margin: "4px 0" }}>WELCOME10 (-10%)</div>
-            <p style={{ fontSize: "0.8rem", color: "#4b5560", margin: 0 }}>10% discount on base vehicle fare</p>
+            <p style={{ fontSize: "0.8rem", color: "var(--tt-text-secondary)", margin: 0 }}>10% discount on base vehicle fare</p>
           </div>
         </div>
       </div>

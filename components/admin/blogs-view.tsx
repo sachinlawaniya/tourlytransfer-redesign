@@ -133,7 +133,7 @@ export function BlogsView({ initialBlogs }: { initialBlogs: BlogPostItem[] }) {
                 <tr key={b.slug}>
                   <td>
                     <strong>{b.title}</strong>
-                    <div style={{ fontSize: "0.75rem", color: "#6e6e73" }}>/{b.slug}.html</div>
+                    <div style={{ fontSize: "0.75rem", color: "var(--tt-text-muted)" }}>/{b.slug}.html</div>
                   </td>
                   <td><span className="tt-badge tt-badge-gold">{b.category}</span></td>
                   <td>{b.date}</td>
@@ -154,8 +154,8 @@ export function BlogsView({ initialBlogs }: { initialBlogs: BlogPostItem[] }) {
             </tbody>
           </table>
         </div>
-        <div style={{ padding: "12px 18px", display: "flex", justifyContent: "space-between", alignItems: "center", borderTop: "1px solid #f0f0f4" }}>
-          <span style={{ fontSize: "0.8rem", color: "#6e6e73" }}>
+        <div style={{ padding: "12px 18px", display: "flex", justifyContent: "space-between", alignItems: "center", borderTop: "1px solid var(--tt-border)" }}>
+          <span style={{ fontSize: "0.8rem", color: "var(--tt-text-muted)" }}>
             Page {page} of {totalPages} ({filtered.length} matching articles)
           </span>
           <div style={{ display: "flex", gap: 8 }}>

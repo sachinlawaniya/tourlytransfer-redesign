@@ -92,14 +92,14 @@ export function SeoView({ initialRoutes }: { initialRoutes: SeoRouteItem[] }) {
                 style={{
                   textAlign: "left",
                   padding: "10px 12px",
-                  borderRadius: 6,
-                  border: `1px solid ${r.path === active?.path ? "#c9a35b" : "#e5e5ea"}`,
-                  background: r.path === active?.path ? "rgba(201, 163, 91, 0.14)" : "#fbf8f2",
+                  borderRadius: 2,
+                  border: `1px solid ${r.path === active?.path ? "var(--tt-gold-frame)" : "var(--tt-border)"}`,
+                  background: r.path === active?.path ? "var(--tt-gold-soft)" : "var(--tt-paper)",
                   cursor: "pointer",
                 }}
               >
-                <div style={{ fontWeight: 600, fontSize: "0.85rem" }}>{r.name}</div>
-                <div style={{ fontSize: "0.74rem", color: "#6e6e73" }}>{r.path}</div>
+                <div style={{ fontWeight: 600, fontSize: "0.85rem", color: "var(--tt-ink)" }}>{r.name}</div>
+                <div style={{ fontSize: "0.74rem", color: "var(--tt-text-muted)" }}>{r.path}</div>
               </button>
             ))}
           </div>
@@ -135,8 +135,8 @@ export function SeoView({ initialRoutes }: { initialRoutes: SeoRouteItem[] }) {
               />
             </div>
 
-            <div style={{ background: "#fbf8f2", border: "1px solid #e5e5ea", borderRadius: 8, padding: 14, marginTop: 16 }}>
-              <div style={{ fontSize: "0.72rem", fontWeight: 700, color: "#6e6e73", marginBottom: 6 }}>GOOGLE SERP PREVIEW</div>
+            <div className="tt-inset-box" style={{ marginTop: 16 }}>
+              <div style={{ fontSize: "0.72rem", fontWeight: 700, color: "var(--tt-text-muted)", marginBottom: 6 }}>GOOGLE SERP PREVIEW</div>
               <div style={{ color: "#1a0dab", fontSize: "1.05rem", fontWeight: 600 }}>{title}</div>
               <div style={{ color: "#006621", fontSize: "0.8rem", margin: "2px 0" }}>{canonical}</div>
               <div style={{ color: "#545454", fontSize: "0.82rem" }}>{desc}</div>

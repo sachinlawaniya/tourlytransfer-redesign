@@ -66,15 +66,22 @@ export function AdminShell({
 
   return (
     <div className="tt-admin-shell">
+      <div
+        className={`tt-sidebar-backdrop ${sidebarOpen ? "open" : ""}`}
+        onClick={() => setSidebarOpen(false)}
+        aria-hidden="true"
+      />
       <aside className={`tt-sidebar ${sidebarOpen ? "open" : ""}`}>
         <div className="tt-sidebar-header">
           <Link href="/admin/dashboard/" className="tt-sidebar-brand">
-            <div className="tt-sidebar-logo-frame">
-              <span style={{ color: "#c9a35b", fontWeight: 700 }}>TT</span>
+            <div className="tt-brand-mark" aria-hidden="true">
+              T<span>T</span>
             </div>
             <div>
-              <span className="tt-sidebar-title">TOURLYTRANSFER</span>
-              <span className="tt-sidebar-sub">MANAGEMENT CONSOLE</span>
+              <span className="tt-sidebar-title">
+                Tourly<em>Transfer</em>
+              </span>
+              <span className="tt-sidebar-sub">EXECUTIVE CONSOLE</span>
             </div>
           </Link>
         </div>
@@ -137,14 +144,15 @@ export function AdminShell({
             <button
               type="button"
               className="tt-menu-toggle"
+              aria-label="Toggle navigation"
               onClick={() => setSidebarOpen((v) => !v)}
             >
               ☰
             </button>
-            <strong style={{ fontSize: "0.95rem" }}>{title}</strong>
+            <strong className="tt-topbar-title">{title}</strong>
           </div>
           <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
-            <span style={{ fontSize: "0.78rem", color: "#6e6e73" }}>{clock}</span>
+            <span className="tt-topbar-clock">{clock}</span>
             <Link href="/" className="tt-btn tt-btn-outline tt-btn-sm" target="_blank">
               View Live Site ↗
             </Link>

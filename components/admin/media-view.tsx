@@ -57,12 +57,12 @@ export function MediaView({ initialItems }: { initialItems: MediaAssetItem[] }) 
       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(220px, 1fr))", gap: 16 }}>
         {items.map((item) => (
           <div key={item.name} className="tt-card" style={{ marginBottom: 0 }}>
-            <div style={{ height: 150, background: "#111820" }}>
+            <div style={{ height: 150, background: "var(--tt-ink-soft)" }}>
               <img src={item.url} alt={item.name} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
             </div>
             <div className="tt-card-body" style={{ padding: 12 }}>
               <div style={{ fontWeight: 600, fontSize: "0.8rem", wordBreak: "break-all" }}>{item.name}</div>
-              <div style={{ fontSize: "0.72rem", color: "#6e6e73", margin: "4px 0 10px" }}>
+              <div style={{ fontSize: "0.72rem", color: "var(--tt-text-muted)", margin: "4px 0 10px" }}>
                 {(item.size / 1024).toFixed(1)} KB
               </div>
               <div style={{ display: "flex", justifyContent: "space-between", gap: 6 }}>
