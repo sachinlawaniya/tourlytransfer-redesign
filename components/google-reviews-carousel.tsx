@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { prefixInternalHref, translateUiLabel, type SiteLocale } from "@/lib/i18n-shared";
 import "./google-reviews.css";
 
 export interface CarouselReviewItem {
@@ -19,6 +20,7 @@ interface GoogleReviewsCarouselProps {
   totalReviews: number;
   googleMapsUrl: string;
   isReviewsPage?: boolean;
+  lang?: SiteLocale;
 }
 
 const AVATAR_COLORS = [
@@ -71,9 +73,9 @@ function VerifiedBadgeSvg() {
   );
 }
 
-function GoogleGoldStars({ count, size = 17 }: { count: number; size?: number }) {
+function GoogleGoldStars({ count, size = 17, label }: { count: number; size?: number; label?: string }) {
   return (
-    <div className="gr-stars-svg-row" aria-label={`${count} out of 5 stars`}>
+    <div className="gr-stars-svg-row" aria-label={label || `${count} out of 5 stars`}>
       {Array.from({ length: count }, (_, i) => (
         <svg key={i} width={size} height={size} viewBox="0 0 24 24" aria-hidden="true">
           <path
@@ -92,6 +94,7 @@ export function GoogleReviewsCarousel({
   totalReviews,
   googleMapsUrl,
   isReviewsPage = false,
+  lang = "en",
 }: GoogleReviewsCarouselProps) {
   const trackRef = useRef<HTMLDivElement | null>(null);
   const rafRef = useRef<number | null>(null);
@@ -189,7 +192,7 @@ export function GoogleReviewsCarousel({
       setActiveIndex(current);
       if (userInteractedRef.current && current !== settledIndexRef.current) {
         settledIndexRef.current = current;
-        setLiveStatus(`Showing review ${current + 1} of ${total}`);
+        setLiveStatus(`${translateUiLabel("Showing review", lang)} ${current + 1} ${translateUiLabel("of", lang)} ${total}`);
       }
     };
 
@@ -274,7 +277,7 @@ export function GoogleReviewsCarousel({
       className="gr-section"
       id="google-reviews"
       aria-roledescription="carousel"
-      aria-label="Google Customer Reviews"
+      aria-label={translateUiLabel("Google Customer Reviews", lang)}
       onMouseEnter={() => setIsHoveredOrFocused(true)}
       onMouseLeave={() => setIsHoveredOrFocused(false)}
       onFocusCapture={() => setIsHoveredOrFocused(true)}
@@ -298,13 +301,17 @@ export function GoogleReviewsCarousel({
                   <span style={{ color: "#34A853" }}>l</span>
                   <span style={{ color: "#EA4335" }}>e</span>
                 </span>
-                <span>Reviews</span>
+                <span>{translateUiLabel("Reviews", lang)}</span>
               </div>
-              <h2>What our customers say</h2>
+              <h2>{translateUiLabel("What our customers say", lang)}</h2>
               <div className="gr-rating-inline">
                 <span className="gr-score-num">{ratingLabel}</span>
-                <GoogleGoldStars count={5} size={20} />
-                <span className="gr-rating-count">Based on {totalReviews}+ Google reviews</span>
+                <GoogleGoldStars count={5} size={20} label={`5 ${translateUiLabel("out of 5 stars", lang)}`} />
+                <span className="gr-rating-count">
+                  {lang === "en"
+                    ? `Based on ${totalReviews}+ Google reviews`
+                    : translateUiLabel("Based on 100+ Google reviews", lang)}
+                </span>
               </div>
             </div>
           </div>
@@ -314,7 +321,7 @@ export function GoogleReviewsCarousel({
               <button
                 type="button"
                 className="gr-ctrl-btn"
-                aria-label="Previous review"
+                aria-label={translateUiLabel("Previous review", lang)}
                 onClick={() => handleStep(-1)}
               >
                 <span aria-hidden="true">&#8592;</span>
@@ -322,7 +329,7 @@ export function GoogleReviewsCarousel({
               <button
                 type="button"
                 className="gr-ctrl-btn"
-                aria-label="Next review"
+                aria-label={translateUiLabel("Next review", lang)}
                 onClick={() => handleStep(1)}
               >
                 <span aria-hidden="true">&#8594;</span>
@@ -333,7 +340,7 @@ export function GoogleReviewsCarousel({
                   className="gr-ctrl-btn gr-pause-btn"
                   onClick={() => setIsPaused((p) => !p)}
                 >
-                  {isPaused ? "Play" : "Pause"}
+                  {translateUiLabel(isPaused ? "Play" : "Pause", lang)}
                 </button>
               )}
             </div>
@@ -345,11 +352,11 @@ export function GoogleReviewsCarousel({
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                View on Google
+                {translateUiLabel("View on Google", lang)}
               </a>
             ) : (
-              <a className="gr-google-btn" href="/reviews/">
-                See all reviews
+              <a className="gr-google-btn" href={prefixInternalHref("/reviews/", lang)}>
+                {translateUiLabel("Read All Reviews", lang)}
               </a>
             )}
           </div>
@@ -360,7 +367,7 @@ export function GoogleReviewsCarousel({
           className="gr-track"
           tabIndex={0}
           role="group"
-          aria-label="Customer review slides"
+          aria-label={translateUiLabel("Customer review slides", lang)}
         >
           {reviews.map((rev, idx) => {
             const starsCount = Math.max(1, Math.min(5, Number(rev.rating || 5)));
@@ -374,7 +381,7 @@ export function GoogleReviewsCarousel({
                 className="gr-card"
                 role="group"
                 aria-roledescription="slide"
-                aria-label={`${idx + 1} of ${total}`}
+                aria-label={`${idx + 1} ${translateUiLabel("of", lang)} ${total}`}
               >
                 <div className="gr-card-top">
                   <div
@@ -389,19 +396,23 @@ export function GoogleReviewsCarousel({
                       <strong>{rev.author}</strong>
                       <VerifiedBadgeSvg />
                     </div>
-                    <small>{isTranslated ? "Translated by Google" : "Verified Google Review"}</small>
+                    <small>
+                      {isTranslated
+                        ? translateUiLabel("Translated by Google", lang)
+                        : translateUiLabel("Verified Google Review", lang)}
+                    </small>
                   </div>
-                  <span className="gr-card-g-corner" title="Google Review">
+                  <span className="gr-card-g-corner" title={translateUiLabel("Google Review", lang)}>
                     <GoogleLogoSvg size={20} />
                   </span>
                 </div>
 
-                <GoogleGoldStars count={starsCount} size={17} />
+                <GoogleGoldStars count={starsCount} size={17} label={`${starsCount} ${translateUiLabel("out of 5 stars", lang)}`} />
 
                 <p className="gr-quote">“{rev.content}”</p>
 
                 <div className="gr-card-footer">
-                  <span>{metaParts || "TourlyTransfer Chauffeur Service"}</span>
+                  <span>{metaParts || translateUiLabel("TourlyTransfer Chauffeur Service", lang)}</span>
                   <span>Google</span>
                 </div>
               </article>
@@ -414,13 +425,13 @@ export function GoogleReviewsCarousel({
         </p>
 
         <div className="gr-footer-row">
-          <nav className="gr-dots" aria-label="Choose a review slide">
+          <nav className="gr-dots" aria-label={translateUiLabel("Choose a review slide", lang)}>
             {dotIndices.map((idx) => (
               <button
                 key={idx}
                 type="button"
                 className="gr-dot"
-                aria-label={`Go to review ${idx + 1}`}
+                aria-label={`${translateUiLabel("Go to review", lang)} ${idx + 1}`}
                 aria-current={activeDotIndex === idx ? "true" : undefined}
                 onClick={() => scrollToSlide(idx, true)}
               />
@@ -429,12 +440,12 @@ export function GoogleReviewsCarousel({
 
           <div className="gr-actions">
             {!isReviewsPage && (
-              <a className="gr-google-btn" href="/reviews/">
-                See all reviews
+              <a className="gr-google-btn" href={prefixInternalHref("/reviews/", lang)}>
+                {translateUiLabel("Read All Reviews", lang)}
               </a>
             )}
-            <a className="gr-outline-btn" href="/booking/">
-              Book your transfer
+            <a className="gr-outline-btn" href={prefixInternalHref("/booking/", lang)}>
+              {translateUiLabel("Book your transfer", lang)}
             </a>
           </div>
         </div>

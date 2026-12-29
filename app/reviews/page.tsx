@@ -5,19 +5,28 @@ import { LegacyInteractions } from "@/components/legacy-interactions";
 import { trees } from "@/content/routes";
 import { getReviewsData } from "@/lib/admin-data";
 import { buildMetadataForRoute, getPublicSeoForRoute } from "@/lib/public-seo";
+import { getRequestLocale, localizeMarkupTree, prefixInternalHref, translateUiLabel } from "@/lib/i18n";
+import { translateReviewContent } from "@/lib/review-translations";
 
 export const dynamic = "force-dynamic";
 
 export async function generateMetadata(): Promise<Metadata> {
-  return buildMetadataForRoute("/reviews/");
+  const [{ lang }, baseMeta] = await Promise.all([
+    getRequestLocale(),
+    buildMetadataForRoute("/reviews/"),
+  ]);
+  return lang === "en"
+    ? baseMeta
+    : { ...baseMeta, alternates: { canonical: `https://tourlytransfer.com/${lang}/reviews/` } };
 }
 
 const EXCLUDED_SEEDED_REVIEWS = new Set(["rev-1", "rev-2", "rev-3", "rev-4", "rev-5"]);
 
 export default async function ReviewsPage() {
-  const [{ config, items }, seo] = await Promise.all([
+  const [{ config, items }, seo, { lang }] = await Promise.all([
     getReviewsData(),
     getPublicSeoForRoute("/reviews/"),
+    getRequestLocale(),
   ]);
   const visible = items.filter(
     (r) =>
@@ -35,8 +44,8 @@ export default async function ReviewsPage() {
           dangerouslySetInnerHTML={{ __html: seo.schemaJson }}
         />
       )}
-      <Markup tree={trees["35d7cdf31b1976ee0cd7"]} />
-      <Markup tree={trees["38aeb547d855d427204c"]} />
+      <Markup tree={localizeMarkupTree(trees["35d7cdf31b1976ee0cd7"], lang)} />
+      <Markup tree={localizeMarkupTree(trees["38aeb547d855d427204c"], lang)} />
       <main className="inner-main">
         <section
           className="page-hero "
@@ -44,17 +53,19 @@ export default async function ReviewsPage() {
         >
           <div className="wrap page-hero-content">
             <div className="breadcrumbs">
-              <a href="/">Home</a>
+              <a href={prefixInternalHref("/", lang)}>{translateUiLabel("Home", lang)}</a>
               <span>/</span>
-              <span>Guest reviews</span>
+              <span>{translateUiLabel("Reviews", lang)}</span>
             </div>
             <p className="eyebrow hero-eyebrow">
-              <span></span>TRAVELLER EXPERIENCES
+              <span></span>{translateUiLabel("TRAVELLER EXPERIENCES", lang)}
             </p>
-            <h1>Every Journey, A Lasting Impression</h1>
+            <h1>{translateUiLabel("Every Journey, A Lasting Impression", lang)}</h1>
             <p>
-              From a warm welcome inside Vienna Airport arrivals to smooth door-to-door drives across
-              Austria and Central Europe, read real feedback from TourlyTransfer passengers.
+              {translateUiLabel(
+                "From a warm welcome inside Vienna Airport arrivals to smooth door-to-door drives across Austria and Central Europe, read real feedback from TourlyTransfer passengers.",
+                lang
+              )}
             </p>
             <div className="page-hero-actions">
               <a
@@ -66,10 +77,10 @@ export default async function ReviewsPage() {
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                Read Google Reviews
+                {translateUiLabel("Read Google Reviews", lang)}
               </a>
-              <a className="btn outline-white" href="/booking/">
-                Book a transfer
+              <a className="btn outline-white" href={prefixInternalHref("/booking/", lang)}>
+                {translateUiLabel("Book a transfer", lang)}
               </a>
             </div>
           </div>
@@ -79,27 +90,27 @@ export default async function ReviewsPage() {
           <div className="wrap">
             <div className="page-facts">
               <div>
-                <span>Google rating</span>
+                <span>{translateUiLabel("Google rating", lang)}</span>
                 <strong>5.0 ★</strong>
               </div>
               <div>
-                <span>Published reviews</span>
+                <span>{translateUiLabel("Published reviews", lang)}</span>
                 <strong>{visible.length}</strong>
               </div>
               <div>
-                <span>Google reviews</span>
+                <span>{translateUiLabel("Google reviews", lang)}</span>
                 <strong>100+</strong>
               </div>
               <div>
-                <span>Service area</span>
-                <strong>Central Europe</strong>
+                <span>{translateUiLabel("Service area", lang)}</span>
+                <strong>{translateUiLabel("Central Europe", lang)}</strong>
               </div>
             </div>
 
             <div className="page-section-head">
-              <span className="detail-card-kicker">VERIFIED FEEDBACK</span>
-              <h2>All traveller reviews</h2>
-              <p>Synced live with the TourlyTransfer reviews database.</p>
+              <span className="detail-card-kicker">{translateUiLabel("VERIFIED FEEDBACK", lang)}</span>
+              <h2>{translateUiLabel("All traveller reviews", lang)}</h2>
+              <p>{translateUiLabel("Synced live with the TourlyTransfer reviews database.", lang)}</p>
             </div>
 
             <div className="review-card-grid">
@@ -128,7 +139,11 @@ export default async function ReviewsPage() {
                             <path d="M9.5 15.3L6.4 12.2l1.4-1.4 1.7 1.7 4.7-4.7 1.4 1.4-6.1 6.1z" fill="#ffffff" />
                           </svg>
                         </div>
-                        <small>{isTranslated ? "Translated by Google" : "Verified Google Review"}</small>
+                        <small>
+                          {isTranslated
+                            ? translateUiLabel("Translated by Google", lang)
+                            : translateUiLabel("Verified Google Review", lang)}
+                        </small>
                       </div>
                       <svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true" style={{ flexShrink: 0 }}>
                         <path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.2l6.8-6.8C35.8 2.2 30.2 0 24 0 14.7 0 6.7 5.4 2.9 13.3l7.9 6.1C12.6 13.1 17.9 9.5 24 9.5z" />
@@ -137,16 +152,16 @@ export default async function ReviewsPage() {
                         <path fill="#34A853" d="M24 48c6.2 0 11.4-2 15.2-5.5l-7.5-5.8c-2 1.4-4.6 2.2-7.7 2.2-6.1 0-11.3-3.6-13.2-9l-8.3 6.2C6.7 42.6 14.7 48 24 48z" />
                       </svg>
                     </div>
-                    <div className="gr-stars-svg-row" aria-label={`${starsCount} out of 5 stars`}>
+                    <div className="gr-stars-svg-row" aria-label={`${starsCount} ${translateUiLabel("out of 5 stars", lang)}`}>
                       {Array.from({ length: starsCount }, (_, i) => (
                         <svg key={i} width="17" height="17" viewBox="0 0 24 24" aria-hidden="true">
                           <path fill="#FBBC04" d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" />
                         </svg>
                       ))}
                     </div>
-                    <p>“{rev.content}”</p>
+                    <p>“{translateReviewContent(rev.id, rev.content, lang)}”</p>
                     <div className="gr-card-footer">
-                      <span>{metaParts || "TourlyTransfer Chauffeur Service"}</span>
+                      <span>{metaParts || translateUiLabel("TourlyTransfer Chauffeur Service", lang)}</span>
                       <span>Google</span>
                     </div>
                   </article>
@@ -159,16 +174,16 @@ export default async function ReviewsPage() {
         <section className="inner-cta">
           <div className="wrap">
             <div>
-              <h2>Ready for your Vienna transfer?</h2>
-              <p>Reserve a Mercedes-Benz vehicle and dedicated chauffeur at a confirmed fixed rate.</p>
+              <h2>{translateUiLabel("Ready for your Vienna transfer?", lang)}</h2>
+              <p>{translateUiLabel("Reserve a Mercedes-Benz vehicle and dedicated chauffeur at a confirmed fixed rate.", lang)}</p>
             </div>
-            <a className="btn gold" href="/booking/">
-              Book your transfer
+            <a className="btn gold" href={prefixInternalHref("/booking/", lang)}>
+              {translateUiLabel("Book your transfer", lang)}
             </a>
           </div>
         </section>
       </main>
-      <Markup tree={trees["1642ad044cef9d114ceb"]} />
+      <Markup tree={localizeMarkupTree(trees["1642ad044cef9d114ceb"], lang)} />
       <LegacyInteractions scripts={["site.js"]} />
     </>
   );

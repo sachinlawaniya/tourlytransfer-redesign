@@ -542,3 +542,11 @@ dialog::backdrop{background:#10253f8c;backdrop-filter:blur(7px)}
 @media(max-width:540px){
  .blog-card h3{font-size:15px;line-height:1.35;margin:0 0 12px}
 }
+[dir="rtl"] .locale-menu{right:auto;left:0;text-align:right}
+[dir="rtl"] .nav-dropdown{left:auto;right:0;text-align:right}
+[dir="rtl"] .nav .brand{margin-right:0;margin-left:auto}
+[dir="rtl"] .breadcrumbs,[dir="rtl"] .hero-actions,[dir="rtl"] .page-hero-actions{direction:rtl}
+@media(max-width:850px){
+ [dir="rtl"] .mobile-float-book{right:auto;left:16px}
+ [dir="rtl"] .back-top{right:auto;left:16px}
+}

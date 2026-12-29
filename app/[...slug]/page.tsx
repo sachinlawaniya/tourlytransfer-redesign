@@ -9,6 +9,7 @@ import { GoogleReviewsSection } from "@/components/google-reviews-section";
 import { pageForSlug, trees } from "@/content/routes";
 import { getPublishedPublicBlog, getRelatedPublicBlogs, parseValidJsonLd } from "@/lib/public-blogs";
 import { getPublicSeoForRoute } from "@/lib/public-seo";
+import { getRequestLocale, localizeMarkupTree, prefixInternalHref, translateUiLabel } from "@/lib/i18n";
 import "@/components/blog-article.css";
 
 type Props = { params: Promise<{ slug: string[] }> };
@@ -36,11 +37,18 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const page = pageForSlug(slug);
   if (!page) return {};
   const canonPath = `/${slug.join("/")}/`;
-  const seo = await getPublicSeoForRoute(canonPath);
+  const [{ lang }, seo] = await Promise.all([
+    getRequestLocale(),
+    getPublicSeoForRoute(canonPath),
+  ]);
+  const localizedCanonical =
+    lang === "en"
+      ? seo?.canonical || `https://tourlytransfer.com${canonPath}`
+      : `https://tourlytransfer.com/${lang}${canonPath}`;
   return {
     title: seo?.title || page.title,
     description: seo?.description || page.description,
-    alternates: { canonical: seo?.canonical || `https://tourlytransfer.com${canonPath}` },
+    alternates: { canonical: localizedCanonical },
   };
 }
 
@@ -50,9 +58,10 @@ export default async function SiteRoute({ params }: Props) {
   if (isBlogArticleSlug(slug)) {
     const { post, dbOnline } = await getPublishedPublicBlog(slug[0]);
     if (post) {
-      const [schemaJson, relatedBlogs] = await Promise.all([
+      const [schemaJson, relatedBlogs, { lang }] = await Promise.all([
         Promise.resolve(parseValidJsonLd(post.schema_json)),
         getRelatedPublicBlogs(post.slug, post.category, 5),
+        getRequestLocale(),
       ]);
       return (
         <>
@@ -62,8 +71,8 @@ export default async function SiteRoute({ params }: Props) {
               dangerouslySetInnerHTML={{ __html: schemaJson }}
             />
           )}
-          <Markup tree={trees["35d7cdf31b1976ee0cd7"]} />
-          <Markup tree={trees["38aeb547d855d427204c"]} />
+          <Markup tree={localizeMarkupTree(trees["35d7cdf31b1976ee0cd7"], lang)} />
+          <Markup tree={localizeMarkupTree(trees["38aeb547d855d427204c"], lang)} />
           <main className="inner-main">
             <section
               className="page-hero compact"
@@ -71,9 +80,9 @@ export default async function SiteRoute({ params }: Props) {
             >
               <div className="wrap page-hero-content">
                 <div className="breadcrumbs">
-                  <a href="/">Home</a>
+                  <a href={prefixInternalHref("/", lang)}>{translateUiLabel("Home", lang)}</a>
                   <span>/</span>
-                  <a href="/blog/">Blog</a>
+                  <a href={prefixInternalHref("/blog/", lang)}>{translateUiLabel("Blog", lang)}</a>
                   <span>/</span>
                   <span>{post.title}</span>
                 </div>
@@ -84,11 +93,11 @@ export default async function SiteRoute({ params }: Props) {
                 <h1>{post.title}</h1>
                 {post.meta_desc && <p>{post.meta_desc}</p>}
                 <div className="page-hero-actions">
-                  <a className="btn gold" href="/booking/">
-                    Book your chauffeur
+                  <a className="btn gold" href={prefixInternalHref("/booking/", lang)}>
+                    {translateUiLabel("Book your chauffeur", lang)}
                   </a>
-                  <a className="btn outline-white" href="/blog/">
-                    All travel guides
+                  <a className="btn outline-white" href={prefixInternalHref("/blog/", lang)}>
+                    {translateUiLabel("All travel guides", lang)}
                   </a>
                 </div>
               </div>
@@ -125,7 +134,7 @@ export default async function SiteRoute({ params }: Props) {
                           {relatedBlogs.map((rel) => (
                             <a
                               key={rel.slug}
-                              href={`/${rel.slug}.html/`}
+                              href={prefixInternalHref(`/${rel.slug}.html/`, lang)}
                               className="blog-related-item"
                             >
                               <img src={rel.image} alt={rel.image_alt || rel.title} loading="lazy" />
@@ -139,8 +148,8 @@ export default async function SiteRoute({ params }: Props) {
                           ))}
                         </div>
                         <div style={{ marginTop: 14 }}>
-                          <a href="/blog/" className="text-link">
-                            View all travel guides
+                          <a href={prefixInternalHref("/blog/", lang)} className="text-link">
+                            {translateUiLabel("All travel guides", lang)}
                           </a>
                         </div>
                       </div>
@@ -149,34 +158,34 @@ export default async function SiteRoute({ params }: Props) {
                 </div>
 
                 <div className="page-section-head">
-                  <h2>Continue exploring</h2>
+                  <h2>{translateUiLabel("Explore every journey", lang)}</h2>
                 </div>
                 <div className="detail-card-grid">
-                  <a className="detail-card" href="/airport-transfer/">
-                    <span className="detail-card-kicker">Airport</span>
-                    <h3>Airport transfers</h3>
-                    <p>Vienna International Airport.</p>
-                    <span className="text-link">View details</span>
+                  <a className="detail-card" href={prefixInternalHref("/airport-transfer/", lang)}>
+                    <span className="detail-card-kicker">{translateUiLabel("Airport Transfers", lang)}</span>
+                    <h3>{translateUiLabel("Vienna Airport Transfer", lang)}</h3>
+                    <p>{translateUiLabel("Flight-tracked meet & greet at VIE, luggage assistance and 60 minutes of free waiting.", lang)}</p>
+                    <span className="text-link">{translateUiLabel("View details", lang)}</span>
                   </a>
-                  <a className="detail-card" href="/austria-private-transfers/">
-                    <span className="detail-card-kicker">Transfers</span>
-                    <h3>City transfers</h3>
-                    <p>Private journeys across Central Europe.</p>
-                    <span className="text-link">View details</span>
+                  <a className="detail-card" href={prefixInternalHref("/austria-private-transfers/", lang)}>
+                    <span className="detail-card-kicker">{translateUiLabel("City Transfers", lang)}</span>
+                    <h3>{translateUiLabel("Austria Private Transfers", lang)}</h3>
+                    <p>{translateUiLabel("Private door-to-door journeys to cities and alpine resorts across Austria.", lang)}</p>
+                    <span className="text-link">{translateUiLabel("View details", lang)}</span>
                   </a>
-                  <a className="detail-card" href="/blog/">
-                    <span className="detail-card-kicker">Journal</span>
-                    <h3>All travel guides</h3>
-                    <p>Return to the travel journal.</p>
-                    <span className="text-link">View details</span>
+                  <a className="detail-card" href={prefixInternalHref("/blog/", lang)}>
+                    <span className="detail-card-kicker">{translateUiLabel("Journal", lang)}</span>
+                    <h3>{translateUiLabel("All travel guides", lang)}</h3>
+                    <p>{translateUiLabel("Vienna travel guides", lang)}</p>
+                    <span className="text-link">{translateUiLabel("View details", lang)}</span>
                   </a>
                 </div>
               </div>
             </section>
           </main>
           <GoogleReviewsSection />
-          <Markup tree={trees["1642ad044cef9d114ceb"]} />
-          <Markup tree={trees["adea026a3b8e2b4901fc"]} />
+          <Markup tree={localizeMarkupTree(trees["1642ad044cef9d114ceb"], lang)} />
+          <Markup tree={localizeMarkupTree(trees["adea026a3b8e2b4901fc"], lang)} />
           <LegacyInteractions scripts={["site.js", "data.js", "app.js"]} />
         </>
       );

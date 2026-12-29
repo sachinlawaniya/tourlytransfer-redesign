@@ -5,6 +5,9 @@ import { LegacyInteractions } from "@/components/legacy-interactions";
 import { BookingSuccessClient } from "@/components/booking-success-client";
 import { GoogleReviewsSection } from "@/components/google-reviews-section";
 import { trees } from "@/content/routes";
+import { getRequestLocale, localizeMarkupTree, prefixInternalHref, translateUiLabel } from "@/lib/i18n";
+
+export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: "Booking Confirmed | TourlyTransfer",
@@ -12,11 +15,12 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 };
 
-export default function BookingSuccessPage() {
+export default async function BookingSuccessPage() {
+  const { lang } = await getRequestLocale();
   return (
     <>
-      <Markup tree={trees["35d7cdf31b1976ee0cd7"]} />
-      <Markup tree={trees["38aeb547d855d427204c"]} />
+      <Markup tree={localizeMarkupTree(trees["35d7cdf31b1976ee0cd7"], lang)} />
+      <Markup tree={localizeMarkupTree(trees["38aeb547d855d427204c"], lang)} />
       <main className="inner-main">
         <section
           className="page-hero compact"
@@ -24,23 +28,23 @@ export default function BookingSuccessPage() {
         >
           <div className="wrap page-hero-content">
             <div className="breadcrumbs">
-              <a href="/">Home</a>
+              <a href={prefixInternalHref("/", lang)}>{translateUiLabel("Home", lang)}</a>
               <span>/</span>
-              <span>Booking confirmation</span>
+              <span>{translateUiLabel("Booking confirmation", lang)}</span>
             </div>
             <p className="eyebrow hero-eyebrow">
-              <span></span>BOOKING CONFIRMATION
+              <span></span>{translateUiLabel("BOOKING CONFIRMATION", lang)}
             </p>
-            <h1>Thank you for your reservation</h1>
-            <p>Your Vienna chauffeur itinerary and confirmation details.</p>
+            <h1>{translateUiLabel("Thank you for your reservation", lang)}</h1>
+            <p>{translateUiLabel("Your Vienna chauffeur itinerary and confirmation details.", lang)}</p>
           </div>
         </section>
         <Suspense fallback={<div className="wrap" style={{ paddingBlock: 48 }}>Loading booking details…</div>}>
-          <BookingSuccessClient />
+          <BookingSuccessClient lang={lang} />
         </Suspense>
       </main>
       <GoogleReviewsSection />
-      <Markup tree={trees["1642ad044cef9d114ceb"]} />
+      <Markup tree={localizeMarkupTree(trees["1642ad044cef9d114ceb"], lang)} />
       <LegacyInteractions scripts={["site.js"]} />
     </>
   );

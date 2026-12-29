@@ -3,6 +3,8 @@ import { attrsToProps, Markup, type MarkupNode } from "./markup";
 import { LegacyInteractions } from "./legacy-interactions";
 import { GoogleReviewsSection } from "./google-reviews-section";
 import { trees, type TourPage as TourPageData } from "@/content/routes";
+import { getTranslationsData } from "@/lib/admin-data";
+import { getRequestLocale, localizeMarkupTree } from "@/lib/i18n";
 
 const FOOTER_FRAGMENT_ID = "1642ad044cef9d114ceb";
 
@@ -28,13 +30,26 @@ function findReviewsInsertionIndex(children: MarkupNode[]): number {
   return children.length;
 }
 
-export function TourPage({ page }: { page: TourPageData }) {
+export async function TourPage({
+  page,
+  isHome = false,
+}: {
+  page: TourPageData;
+  isHome?: boolean;
+}) {
+  const [{ lang }, allDict] = await Promise.all([
+    getRequestLocale(),
+    getTranslationsData(),
+  ]);
+  const dbLexicon = lang !== "en" ? allDict[lang] || {} : {};
   let reviewsInserted = false;
 
   return (
     <>
       {page.parts.map((part, index) => {
-        const tree = trees[part.fragment];
+        const rawTree = trees[part.fragment];
+        const tree = localizeMarkupTree(rawTree, lang, { isHome, dbLexicon });
+
         if (tree && typeof tree !== "string" && tree.tag === "main" && !reviewsInserted) {
           reviewsInserted = true;
           const insertIdx = findReviewsInsertionIndex(tree.children);

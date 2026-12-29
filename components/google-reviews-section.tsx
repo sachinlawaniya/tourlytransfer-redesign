@@ -1,4 +1,6 @@
 import { getReviewsData } from "@/lib/admin-data";
+import { getRequestLocale } from "@/lib/i18n";
+import { translateReviewContent } from "@/lib/review-translations";
 import { GoogleReviewsCarousel, type CarouselReviewItem } from "./google-reviews-carousel";
 
 const EXCLUDED_SEEDED_REVIEWS = new Set(["rev-1", "rev-2", "rev-3", "rev-4", "rev-5"]);
@@ -8,7 +10,10 @@ export async function GoogleReviewsSection({
 }: {
   isReviewsPage?: boolean;
 }) {
-  const { config, items } = await getReviewsData();
+  const [{ config, items }, { lang }] = await Promise.all([
+    getReviewsData(),
+    getRequestLocale(),
+  ]);
 
   const published = items.filter(
     (r) =>
@@ -30,7 +35,7 @@ export async function GoogleReviewsSection({
         id: r.id,
         author: r.author,
         rating: Number(r.rating || 5),
-        content: r.content,
+        content: translateReviewContent(r.id, r.content, lang),
         country: r.country || undefined,
         trip: r.trip || undefined,
         vehicle: r.vehicle || undefined,
@@ -55,6 +60,7 @@ export async function GoogleReviewsSection({
       totalReviews={100}
       googleMapsUrl={googleMapsUrl}
       isReviewsPage={isReviewsPage}
+      lang={lang}
     />
   );
 }

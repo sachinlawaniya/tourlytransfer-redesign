@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { MobileBookFloat } from "@/components/mobile-book-float";
+import { getLocaleDictionary, getRequestLocale } from "@/lib/i18n";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://tourlytransfer.com"),
@@ -10,12 +11,26 @@ export const metadata: Metadata = {
     "Book a private chauffeur in Vienna for airport transfers, hourly hire, corporate travel and private day tours in Mercedes-Benz vehicles with fixed pricing.",
 };
 
-export default function RootLayout({ children }: { children: ReactNode }) {
-  return <html lang="en">
-    <head>
-      <link rel="stylesheet" href="/style.css" />
-      <link rel="stylesheet" href="/pages.css" />
-    </head>
-    <body>{children}<MobileBookFloat /></body>
-  </html>;
+export default async function RootLayout({ children }: { children: ReactNode }) {
+  const { lang, dir } = await getRequestLocale();
+  const clientDict = lang === "en" ? null : getLocaleDictionary(lang);
+  const bootstrapScript =
+    clientDict &&
+    `window.__TT_LANG__=${JSON.stringify(lang)};window.__TT_I18N__=${JSON.stringify(clientDict).replace(/</g, "\\u003c")};`;
+
+  return (
+    <html lang={lang} dir={dir}>
+      <head>
+        <link rel="stylesheet" href="/style.css" />
+        <link rel="stylesheet" href="/pages.css" />
+      </head>
+      <body>
+        {bootstrapScript && (
+          <script dangerouslySetInnerHTML={{ __html: bootstrapScript }} />
+        )}
+        {children}
+        <MobileBookFloat />
+      </body>
+    </html>
+  );
 }

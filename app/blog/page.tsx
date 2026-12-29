@@ -7,17 +7,25 @@ import { GoogleReviewsSection } from "@/components/google-reviews-section";
 import { trees } from "@/content/routes";
 import { listPublishedPublicBlogs } from "@/lib/public-blogs";
 import { buildMetadataForRoute, getPublicSeoForRoute } from "@/lib/public-seo";
+import { getRequestLocale, localizeMarkupTree, prefixInternalHref, translateUiLabel } from "@/lib/i18n";
 
 export const dynamic = "force-dynamic";
 
 export async function generateMetadata(): Promise<Metadata> {
-  return buildMetadataForRoute("/blog/");
+  const [{ lang }, baseMeta] = await Promise.all([
+    getRequestLocale(),
+    buildMetadataForRoute("/blog/"),
+  ]);
+  return lang === "en"
+    ? baseMeta
+    : { ...baseMeta, alternates: { canonical: `https://tourlytransfer.com/${lang}/blog/` } };
 }
 
 export default async function BlogIndexPage() {
-  const [{ blogs, categories }, seo] = await Promise.all([
+  const [{ blogs, categories }, seo, { lang }] = await Promise.all([
     listPublishedPublicBlogs(),
     getPublicSeoForRoute("/blog/"),
+    getRequestLocale(),
   ]);
 
   return (
@@ -28,8 +36,8 @@ export default async function BlogIndexPage() {
           dangerouslySetInnerHTML={{ __html: seo.schemaJson }}
         />
       )}
-      <Markup tree={trees["35d7cdf31b1976ee0cd7"]} />
-      <Markup tree={trees["38aeb547d855d427204c"]} />
+      <Markup tree={localizeMarkupTree(trees["35d7cdf31b1976ee0cd7"], lang)} />
+      <Markup tree={localizeMarkupTree(trees["38aeb547d855d427204c"], lang)} />
       <main className="inner-main">
         <section
           className="page-hero "
@@ -37,7 +45,7 @@ export default async function BlogIndexPage() {
         >
           <div className="wrap page-hero-content">
             <div className="breadcrumbs">
-              <a href="/">Home</a>
+              <a href={prefixInternalHref("/", lang)}>{translateUiLabel("Home", lang)}</a>
               <span>/</span>
               <span>Vienna travel guides &amp; chauffeur insights</span>
             </div>
@@ -50,11 +58,11 @@ export default async function BlogIndexPage() {
               Austria and Central Europe.
             </p>
             <div className="page-hero-actions">
-              <a className="btn gold" href="/booking/">
-                Book a transfer
+              <a className="btn gold" href={prefixInternalHref("/booking/", lang)}>
+                {translateUiLabel("Book your transfer", lang)}
               </a>
-              <a className="btn outline-white" href="/contact/">
-                Custom tour enquiry
+              <a className="btn outline-white" href={prefixInternalHref("/contact/", lang)}>
+                {translateUiLabel("Custom tour enquiry", lang)}
               </a>
             </div>
           </div>
@@ -70,12 +78,12 @@ export default async function BlogIndexPage() {
               </p>
             </div>
 
-            <BlogDirectoryClient blogs={blogs} categories={categories} />
+            <BlogDirectoryClient blogs={blogs} categories={categories} lang={lang} />
           </div>
         </section>
       </main>
       <GoogleReviewsSection />
-      <Markup tree={trees["1642ad044cef9d114ceb"]} />
+      <Markup tree={localizeMarkupTree(trees["1642ad044cef9d114ceb"], lang)} />
       <LegacyInteractions scripts={["site.js"]} />
     </>
   );

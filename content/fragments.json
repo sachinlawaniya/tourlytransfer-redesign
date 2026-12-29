@@ -650,7 +650,7 @@
                       {
                         "tag": "a",
                         "attrs": {
-                          "href": "https://tourlytransfer.com/de/",
+                          "href": "/de/",
                           "lang": "de"
                         },
                         "children": [
@@ -660,7 +660,7 @@
                       {
                         "tag": "a",
                         "attrs": {
-                          "href": "https://tourlytransfer.com/fr/",
+                          "href": "/fr/",
                           "lang": "fr"
                         },
                         "children": [
@@ -670,7 +670,7 @@
                       {
                         "tag": "a",
                         "attrs": {
-                          "href": "https://tourlytransfer.com/es/",
+                          "href": "/es/",
                           "lang": "es"
                         },
                         "children": [
@@ -680,7 +680,7 @@
                       {
                         "tag": "a",
                         "attrs": {
-                          "href": "https://tourlytransfer.com/it/",
+                          "href": "/it/",
                           "lang": "it"
                         },
                         "children": [
@@ -690,7 +690,7 @@
                       {
                         "tag": "a",
                         "attrs": {
-                          "href": "https://tourlytransfer.com/zh/",
+                          "href": "/zh/",
                           "lang": "zh"
                         },
                         "children": [
@@ -700,7 +700,7 @@
                       {
                         "tag": "a",
                         "attrs": {
-                          "href": "https://tourlytransfer.com/ar/",
+                          "href": "/ar/",
                           "lang": "ar"
                         },
                         "children": [

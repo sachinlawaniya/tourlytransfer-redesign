@@ -58,13 +58,13 @@ const tourData = {
     notes: d.notes,
   })),
   language_selector: [
-    { code: "en", label: "English", url: "https://tourlytransfer.com/", direction: "ltr" },
-    { code: "de", label: "Deutsch", url: "https://tourlytransfer.com/de/", direction: "ltr" },
-    { code: "fr", label: "Français", url: "https://tourlytransfer.com/fr/", direction: "ltr" },
-    { code: "es", label: "Español", url: "https://tourlytransfer.com/es/", direction: "ltr" },
-    { code: "it", label: "Italiano", url: "https://tourlytransfer.com/it/", direction: "ltr" },
-    { code: "zh", label: "中文", url: "https://tourlytransfer.com/zh/", direction: "ltr" },
-    { code: "ar", label: "العربية", url: "https://tourlytransfer.com/ar/", direction: "rtl" },
+    { code: "en", label: "English", url: "/", direction: "ltr" },
+    { code: "de", label: "Deutsch", url: "/de/", direction: "ltr" },
+    { code: "fr", label: "Français", url: "/fr/", direction: "ltr" },
+    { code: "es", label: "Español", url: "/es/", direction: "ltr" },
+    { code: "it", label: "Italiano", url: "/it/", direction: "ltr" },
+    { code: "zh", label: "中文", url: "/zh/", direction: "ltr" },
+    { code: "ar", label: "العربية", url: "/ar/", direction: "rtl" },
   ],
 };
 fs.writeFileSync("public/scripts/data.js", "window.TOUR_DATA=" + JSON.stringify(tourData) + ";\n", "utf8");

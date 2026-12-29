@@ -18,11 +18,12 @@
       b.setAttribute('aria-pressed', String(active));
     });
   };
+  const t = (s) => (window.__TT_I18N__ && window.__TT_I18N__[s]) || s;
   const schedule = () => {
     clearInterval(timer);
     timer = null;
     toggle.classList.toggle('is-paused', paused);
-    toggle.setAttribute('aria-label', paused ? 'Play showcase' : 'Pause showcase');
+    toggle.setAttribute('aria-label', paused ? t('Play showcase') : t('Pause showcase'));
     toggle.setAttribute('aria-pressed', String(paused));
     if (!paused && !document.hidden) {
       timer = setInterval(() => show(current === 'front' ? 'rear' : 'front'), 6500);
