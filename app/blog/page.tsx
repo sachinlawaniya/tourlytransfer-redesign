@@ -7,18 +7,14 @@ import { GoogleReviewsSection } from "@/components/google-reviews-section";
 import { trees } from "@/content/routes";
 import { listPublishedPublicBlogs } from "@/lib/public-blogs";
 import { buildMetadataForRoute, getPublicSeoForRoute } from "@/lib/public-seo";
-import { getRequestLocale, localizeMarkupTree, prefixInternalHref, translateUiLabel } from "@/lib/i18n";
+import { getRequestLocale, localizeMarkupTree, prefixInternalHref } from "@/lib/i18n";
+import { getPageDictionary, translatePageText } from "@/lib/page-translations";
 
 export const dynamic = "force-dynamic";
 
+/** The journal is English only, so every language version points to the English URL. */
 export async function generateMetadata(): Promise<Metadata> {
-  const [{ lang }, baseMeta] = await Promise.all([
-    getRequestLocale(),
-    buildMetadataForRoute("/blog/"),
-  ]);
-  return lang === "en"
-    ? baseMeta
-    : { ...baseMeta, alternates: { canonical: `https://tourlytransfer.com/${lang}/blog/` } };
+  return buildMetadataForRoute("/blog/");
 }
 
 export default async function BlogIndexPage() {
@@ -27,6 +23,7 @@ export default async function BlogIndexPage() {
     getPublicSeoForRoute("/blog/"),
     getRequestLocale(),
   ]);
+  const pageDict = getPageDictionary(lang);
 
   return (
     <>
@@ -36,8 +33,8 @@ export default async function BlogIndexPage() {
           dangerouslySetInnerHTML={{ __html: seo.schemaJson }}
         />
       )}
-      <Markup tree={localizeMarkupTree(trees["35d7cdf31b1976ee0cd7"], lang)} />
-      <Markup tree={localizeMarkupTree(trees["38aeb547d855d427204c"], lang)} />
+      <Markup tree={localizeMarkupTree(trees["35d7cdf31b1976ee0cd7"], lang, { pageDict })} />
+      <Markup tree={localizeMarkupTree(trees["38aeb547d855d427204c"], lang, { pageDict })} />
       <main className="inner-main">
         <section
           className="page-hero "
@@ -45,7 +42,7 @@ export default async function BlogIndexPage() {
         >
           <div className="wrap page-hero-content">
             <div className="breadcrumbs">
-              <a href={prefixInternalHref("/", lang)}>{translateUiLabel("Home", lang)}</a>
+              <a href={prefixInternalHref("/", lang)}>{translatePageText("Home", lang)}</a>
               <span>/</span>
               <span>Vienna travel guides &amp; chauffeur insights</span>
             </div>
@@ -59,10 +56,10 @@ export default async function BlogIndexPage() {
             </p>
             <div className="page-hero-actions">
               <a className="btn gold" href={prefixInternalHref("/booking/", lang)}>
-                {translateUiLabel("Book your transfer", lang)}
+                {translatePageText("Book your transfer", lang)}
               </a>
               <a className="btn outline-white" href={prefixInternalHref("/contact/", lang)}>
-                {translateUiLabel("Custom tour enquiry", lang)}
+                {translatePageText("Custom tour enquiry", lang)}
               </a>
             </div>
           </div>
@@ -83,7 +80,7 @@ export default async function BlogIndexPage() {
         </section>
       </main>
       <GoogleReviewsSection />
-      <Markup tree={localizeMarkupTree(trees["1642ad044cef9d114ceb"], lang)} />
+      <Markup tree={localizeMarkupTree(trees["1642ad044cef9d114ceb"], lang, { pageDict })} />
       <LegacyInteractions scripts={["site.js"]} />
     </>
   );

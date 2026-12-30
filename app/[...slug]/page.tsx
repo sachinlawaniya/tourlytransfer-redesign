@@ -10,6 +10,8 @@ import { pageForSlug, trees } from "@/content/routes";
 import { getPublishedPublicBlog, getRelatedPublicBlogs, parseValidJsonLd } from "@/lib/public-blogs";
 import { getPublicSeoForRoute } from "@/lib/public-seo";
 import { getRequestLocale, localizeMarkupTree, prefixInternalHref, translateUiLabel } from "@/lib/i18n";
+import { isTranslatedRoute, languageAlternates, localizedUrl } from "@/lib/locale-routes";
+import { getPageDictionary, localizeSchemaJson, translatePageText } from "@/lib/page-translations";
 import "@/components/blog-article.css";
 
 type Props = { params: Promise<{ slug: string[] }> };
@@ -41,14 +43,21 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     getRequestLocale(),
     getPublicSeoForRoute(canonPath),
   ]);
-  const localizedCanonical =
-    lang === "en"
-      ? seo?.canonical || `https://tourlytransfer.com${canonPath}`
-      : `https://tourlytransfer.com/${lang}${canonPath}`;
+  const translated = isTranslatedRoute(canonPath);
+  const canonical =
+    lang !== "en" && translated
+      ? localizedUrl(canonPath, lang)
+      : seo?.canonical || localizedUrl(canonPath, "en");
+  const localize = (primary: string | undefined, fallback: string) => {
+    const source = primary || fallback;
+    if (lang === "en" || !translated) return source;
+    const direct = translatePageText(source, lang);
+    return direct !== source ? direct : translatePageText(fallback, lang);
+  };
   return {
-    title: seo?.title || page.title,
-    description: seo?.description || page.description,
-    alternates: { canonical: localizedCanonical },
+    title: localize(seo?.title, page.title),
+    description: localize(seo?.description, page.description),
+    alternates: { canonical, languages: languageAlternates(canonPath) },
   };
 }
 
@@ -71,8 +80,8 @@ export default async function SiteRoute({ params }: Props) {
               dangerouslySetInnerHTML={{ __html: schemaJson }}
             />
           )}
-          <Markup tree={localizeMarkupTree(trees["35d7cdf31b1976ee0cd7"], lang)} />
-          <Markup tree={localizeMarkupTree(trees["38aeb547d855d427204c"], lang)} />
+          <Markup tree={localizeMarkupTree(trees["35d7cdf31b1976ee0cd7"], lang, { pageDict: getPageDictionary(lang) })} />
+          <Markup tree={localizeMarkupTree(trees["38aeb547d855d427204c"], lang, { pageDict: getPageDictionary(lang) })} />
           <main className="inner-main">
             <section
               className="page-hero compact"
@@ -184,8 +193,8 @@ export default async function SiteRoute({ params }: Props) {
             </section>
           </main>
           <GoogleReviewsSection />
-          <Markup tree={localizeMarkupTree(trees["1642ad044cef9d114ceb"], lang)} />
-          <Markup tree={localizeMarkupTree(trees["adea026a3b8e2b4901fc"], lang)} />
+          <Markup tree={localizeMarkupTree(trees["1642ad044cef9d114ceb"], lang, { pageDict: getPageDictionary(lang) })} />
+          <Markup tree={localizeMarkupTree(trees["adea026a3b8e2b4901fc"], lang, { pageDict: getPageDictionary(lang) })} />
           <LegacyInteractions scripts={["site.js", "data.js", "app.js"]} />
         </>
       );
@@ -199,13 +208,19 @@ export default async function SiteRoute({ params }: Props) {
   const page = pageForSlug(slug);
   if (!page) notFound();
   const canonPath = `/${slug.join("/")}/`;
-  const seo = await getPublicSeoForRoute(canonPath);
+  const [seo, { lang }] = await Promise.all([
+    getPublicSeoForRoute(canonPath),
+    getRequestLocale(),
+  ]);
+  const schemaJson = isTranslatedRoute(canonPath)
+    ? localizeSchemaJson(seo?.schemaJson, lang)
+    : seo?.schemaJson;
   return (
     <>
-      {seo?.schemaJson && (
+      {schemaJson && (
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: seo.schemaJson }}
+          dangerouslySetInnerHTML={{ __html: schemaJson }}
         />
       )}
       <TourPage page={page} />

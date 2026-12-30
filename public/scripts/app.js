@@ -31,7 +31,7 @@ const faqs=[
  ['How does airport pick-up work?','Your chauffeur meets you at Vienna International Airport with flight monitoring and up to 60 minutes of free airport waiting time.'],
  ['Is the fare fixed?','All published airport, city-to-city, hourly and day-trip fares are fixed and all-inclusive, confirmed upfront before you book.'],
  ['Can I cancel or modify my ride?','Free cancellation with a full refund 24 hours or more before pickup; cancellations less than 24 hours before pickup or no-shows are non-refundable. Please consult the current cancellation policy for full terms.'],
- ['Are child seats and larger vehicles available?','Child seats are available (€10 per seat) and the V-Class accommodates up to seven passengers and seven bags.'],
+ ['Are child seats and larger vehicles available?','Child seats are available (€10 per seat) and the V-Class accommodates up to seven passengers and six bags.'],
  ['Can I book a private day trip?','Yes. Private trips include Hallstatt, Salzburg, Wachau Valley, Bratislava, Budapest, Prague and Vienna sightseeing. Custom itineraries are also available.'],
  ['Which payments and invoices are available?','You can pay securely online by card via Stripe or choose request-only booking. Business accounts can arrange consolidated VAT invoicing.']
 ];
@@ -46,7 +46,7 @@ if($('benefitList')&&!$('benefitList').children.length)$('benefitList').innerHTM
 if($('faqList')&&!$('faqList').children.length)$('faqList').innerHTML=faqs.map(f=>'<details><summary>'+esc(t(f[0]))+'</summary><p>'+esc(t(f[1]))+'</p></details>').join('');
 if($('fleetList')&&!$('fleetList').children.length)$('fleetList').innerHTML=data.fleet.map((f,i)=>'<article class="fleet-card"><img loading="lazy" class="fleet-photo" src="/assets/'+images[i]+'.webp" alt="Mercedes-Benz '+names[i]+'"><div class="fleet-data"><span class="vehicle-type">'+esc(t(f.class))+'</span><h3>'+names[i]+'</h3><div class="vehicle-cap"><span>'+esc(t(f.passengers_max+' passengers'))+'</span><span>·</span><span>'+esc(t(f.bags_standard+' bags'))+'</span></div><p class="features">'+esc(f.features.slice(0,2).map(x=>t(x)).join(' · '))+'</p><p class="fleet-fare">'+esc(t('Airport from'))+' <strong>'+euro(f.airport_from_eur_fleet_page)+'</strong></p><button class="btn outline-white" data-fleet="'+i+'">'+esc(t('Select vehicle'))+'</button></div></article>').join('');
 
-$('duration').innerHTML=[2,3,4,5,6,8,10,12].map(h=>'<option value="'+h+'">'+h+' '+esc(t('hours'))+'</option>').join('');
+$('duration').innerHTML=[3,4,5,6,8,10,12].map(h=>'<option value="'+h+'">'+h+' '+esc(t('hours'))+'</option>').join('');
 $('tour').innerHTML=data.day_tours.slice(0,7).map((item,i)=>'<option value="'+i+'">'+esc(t(item.name))+'</option>').join('');
 
 function dateStr(d){return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')}
@@ -392,6 +392,7 @@ function priceFor(i){
 
 function modeName(){return trip.mode==='transfer'?t(trip.direction==='return'?'Return transfer':'One-way transfer'):trip.mode==='hourly'?t('Hourly chauffeur'):t('Private day trip')}
 function destination(){return trip.mode==='transfer'?trip.drop:trip.mode==='hourly'?trip.hours+' '+t('hours'):t(data.day_tours[trip.tour].name)}
+function backendDestination(){return trip.mode==='transfer'?trip.drop:trip.mode==='hourly'?trip.hours+' hours':data.day_tours[trip.tour].name}
 function tripLine(){return '<div class="mini-trip"><span><b>'+esc(modeName())+'</b> · '+esc(trip.pickup)+' / '+esc(destination())+'</span><span>'+esc(fmtDate(trip.date))+' · '+esc(trip.time)+'</span></div>'}
 function priceNote(){
   if(quoteLoading)return t('Calculating live route distance and fixed fare…');
@@ -414,7 +415,7 @@ async function fetchLiveQuote(includeContactExtras){
       body:JSON.stringify({
         tab:getBackendTab(),
         pickup:trip.pickup,
-        dropoff:trip.mode==='transfer'?trip.drop:destination(),
+        dropoff:backendDestination(),
         route:getBackendRoute(),
         hours:trip.hours,
         tripType:trip.direction==='return'?'return':'oneway',
@@ -452,8 +453,8 @@ $('tripForm').addEventListener('submit',e=>{
     $('dropoff').setCustomValidity(t('Choose a different drop-off location.'));$('dropoff').reportValidity();return;
   }
   const dt=new Date($('date').value+'T'+$('time').value);
-  if(!isNaN(dt.getTime())&&dt.getTime()<Date.now()+12*3600*1000-300*1000){
-    $('time').setCustomValidity(t('Bookings require at least 12 hours advance notice.'));$('time').reportValidity();return;
+  if(!isNaN(dt.getTime())&&dt.getTime()<Date.now()+(mode==='tour'?4:12)*3600*1000-300*1000){
+    $('time').setCustomValidity(t(mode==='tour'?'Bookings require at least 4 hours advance notice.':'Bookings require at least 12 hours advance notice.'));$('time').reportValidity();return;
   }
   $('time').setCustomValidity('');
   trip={
@@ -510,7 +511,7 @@ function renderStep(){
       if(bd.childSeatTotal>0)breakdownRows+=summary(t('Child safety seats')+' ('+bd.childSeatCount+'×)','+'+euro(bd.childSeatTotal));
       if(bd.promoDiscount>0)breakdownRows+=summary(t('Promo discount')+' ('+(bd.promoCode||'WELCOME10').toUpperCase()+')','-'+euro(bd.promoDiscount));
     }
-    html=tripLine()+'<div class="summary-box">'+summary(t('Service'),getDisplayServiceLabel())+summary(t('Pick-up'),trip.pickup)+summary(t('Destination / duration'),destination())+summary(t('Departure'),fmtDate(trip.date)+' · '+trip.time)+(trip.mode==='transfer'&&trip.direction==='return'?summary(t('Return'),fmtDate(trip.returnDate)+' · '+trip.returnTime):'')+(trip.extra?summary(t('Extra time'),trip.extra+' '+t('minutes')):'')+summary(t('Vehicle'),names[selected])+summary(t('Passenger'),contact.first+' '+contact.last)+summary(t('Travellers / bags'),contact.passengers+' / '+contact.bags)+(Number(contact.child)>0?summary(t('Child seats'),contact.child):'')+summary(t('Email'),contact.email)+breakdownRows+'<div class="summary-row total"><span>'+esc(t('Total fare'))+'</span><strong>'+(requiresEnquiry?esc(t('Request quote')):euro(total))+'</strong></div></div><p class="modal-note">'+esc(priceNote())+'</p><div style="display:flex;gap:8px;align-items:end;margin:10px 0"><label class="input-area" style="flex:1"><span>'+esc(t('Promo code (e.g. WELCOME10)'))+'</span><input id="promoCode" value="'+esc(appliedPromo)+'" placeholder="'+esc(t('Enter promo code'))+'"></label><button type="button" class="btn secondary" id="applyPromo" style="min-height:48px">'+esc(t('Apply'))+'</button></div>'+(promoMessage?'<p class="modal-note" style="color:'+(promoValid?'#166534':'#b42318')+'">'+esc(promoMessage)+'</p>':'')+(requiresEnquiry?'':'<div class="pay-options"><label><input name="pay" type="radio" value="request" checked> '+esc(t('Request-only / Pay later'))+'</label><label><input name="pay" type="radio" value="stripe"> '+esc(t('Pay online by card (Stripe)'))+'</label></div>')+'<label class="checkbox-label"><input type="checkbox" id="termsConsent"> '+esc(t('I accept the'))+' <a href="'+esc(activeLocalePrefix+'/terms/')+'" target="_blank" rel="noopener">'+esc(t('terms'))+'</a> '+esc(t('and'))+' <a href="'+esc(activeLocalePrefix+'/cancellation-policy/')+'" target="_blank" rel="noopener">'+esc(t('cancellation policy'))+'</a>.</label><label class="checkbox-label"><input type="checkbox" id="waitConsent"> '+esc(t('I acknowledge the airport (60 min) and city (15 min) waiting-time policy.'))+'</label><p class="modal-note" id="submitErr" style="color:#b42318;display:none"></p><div class="modal-actions"><button type="button" class="btn secondary" id="backContact">'+esc(t('Back'))+'</button><button type="button" class="btn gold" id="complete" disabled>'+esc(submitting?t('Submitting…'):(requiresEnquiry?t('Send quote enquiry'):t('Confirm booking')))+'</button></div>';
+    html=tripLine()+'<div class="summary-box">'+summary(t('Service'),getDisplayServiceLabel())+summary(t('Pick-up'),trip.pickup)+summary(t('Destination / duration'),destination())+summary(t('Departure'),fmtDate(trip.date)+' · '+trip.time)+(trip.mode==='transfer'&&trip.direction==='return'?summary(t('Return date'),fmtDate(trip.returnDate)+' · '+trip.returnTime):'')+(trip.extra?summary(t('Extra time'),trip.extra+' '+t('minutes')):'')+summary(t('Vehicle'),names[selected])+summary(t('Passenger'),contact.first+' '+contact.last)+summary(t('Travellers / bags'),contact.passengers+' / '+contact.bags)+(Number(contact.child)>0?summary(t('Child seats'),contact.child):'')+summary(t('Email'),contact.email)+breakdownRows+'<div class="summary-row total"><span>'+esc(t('Total fare'))+'</span><strong>'+(requiresEnquiry?esc(t('Request quote')):euro(total))+'</strong></div></div><p class="modal-note">'+esc(priceNote())+'</p><div style="display:flex;gap:8px;align-items:end;margin:10px 0"><label class="input-area" style="flex:1"><span>'+esc(t('Promo code (e.g. WELCOME10)'))+'</span><input id="promoCode" value="'+esc(appliedPromo)+'" placeholder="'+esc(t('Enter promo code'))+'"></label><button type="button" class="btn secondary" id="applyPromo" style="min-height:48px">'+esc(t('Apply'))+'</button></div>'+(promoMessage?'<p class="modal-note" style="color:'+(promoValid?'#166534':'#b42318')+'">'+esc(promoMessage)+'</p>':'')+(requiresEnquiry?'':'<div class="pay-options"><label><input name="pay" type="radio" value="request" checked> '+esc(t('Request-only / Pay later'))+'</label><label><input name="pay" type="radio" value="stripe"> '+esc(t('Pay online by card (Stripe)'))+'</label></div>')+'<label class="checkbox-label"><input type="checkbox" id="termsConsent"> '+esc(t('I accept the'))+' <a href="'+esc(activeLocalePrefix+'/terms/')+'" target="_blank" rel="noopener">'+esc(t('terms'))+'</a> '+esc(t('and'))+' <a href="'+esc(activeLocalePrefix+'/cancellation-policy/')+'" target="_blank" rel="noopener">'+esc(t('cancellation policy'))+'</a>.</label><label class="checkbox-label"><input type="checkbox" id="waitConsent"> '+esc(t('I acknowledge the airport (60 min) and city (15 min) waiting-time policy.'))+'</label><p class="modal-note" id="submitErr" style="color:#b42318;display:none"></p><div class="modal-actions"><button type="button" class="btn secondary" id="backContact">'+esc(t('Back'))+'</button><button type="button" class="btn gold" id="complete" disabled>'+esc(submitting?t('Submitting…'):(requiresEnquiry?t('Send quote enquiry'):t('Confirm booking')))+'</button></div>';
   }else{
     const ref=bookingResult?.reference||bookingResult?.id||'CONFIRMED';
     const waUrl=bookingResult?.whatsapp_url||('https://wa.me/436766663733?text='+encodeURIComponent('Hello TourlyTransfer, my booking reference is '+ref+' for '+trip.pickup+' to '+destination()+' on '+trip.date+' at '+trip.time+'.'));
@@ -567,9 +568,9 @@ function bindStep(){
         extraMinutes:trip.extra||0,
         service:getServiceLabel(),
         pickup:trip.pickup,
-        dropoff:trip.mode==='transfer'?trip.drop:destination(),
+        dropoff:backendDestination(),
         pickupExact:trip.pickup,
-        dropoffExact:trip.mode==='transfer'?trip.drop:destination(),
+        dropoffExact:backendDestination(),
         name:(contact.first+' '+contact.last).trim(),
         phone:contact.phone.trim(),
         email:contact.email.trim(),

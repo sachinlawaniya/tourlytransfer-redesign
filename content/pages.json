@@ -3452,7 +3452,7 @@
   },
   "/hourly-chauffeur/": {
     "title": "Hourly Chauffeur Service Vienna from €55/h | TourlyTransfer",
-    "description": "Book a private chauffeur in Vienna from €55 per hour. Mercedes-Benz vehicles, a 2-hour minimum, 20 km per booked hour and flexible multi-stop travel.",
+    "description": "Book a private chauffeur in Vienna from €55 per hour. Mercedes-Benz vehicles, a 3-hour minimum, 20 km per booked hour and flexible multi-stop travel.",
     "scripts": [
       "site.js",
       "data.js",
@@ -3490,8 +3490,8 @@
     ]
   },
   "/chauffeur-service/": {
-    "title": "Vienna Chauffeur Service from €52/h | TourlyTransfer",
-    "description": "Book a private Vienna chauffeur from €52 per hour (3-hour minimum). Choose a Mercedes-Benz E-Class, S-Class or V-Class for business or private travel.",
+    "title": "Vienna Chauffeur Service from €55/h | TourlyTransfer",
+    "description": "Book a private Vienna chauffeur from €55 per hour (3-hour minimum). Choose a Mercedes-Benz E-Class, S-Class or V-Class for business or private travel.",
     "scripts": [
       "site.js",
       "data.js",

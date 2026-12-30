@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { MobileBookFloat } from "@/components/mobile-book-float";
-import { getLocaleDictionary, getRequestLocale } from "@/lib/i18n";
+import { getRequestLocale } from "@/lib/i18n";
+import { getClientDictionary } from "@/lib/page-translations";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://tourlytransfer.com"),
@@ -13,7 +14,7 @@ export const metadata: Metadata = {
 
 export default async function RootLayout({ children }: { children: ReactNode }) {
   const { lang, dir } = await getRequestLocale();
-  const clientDict = lang === "en" ? null : getLocaleDictionary(lang);
+  const clientDict = lang === "en" ? null : getClientDictionary(lang);
   const bootstrapScript =
     clientDict &&
     `window.__TT_LANG__=${JSON.stringify(lang)};window.__TT_I18N__=${JSON.stringify(clientDict).replace(/</g, "\\u003c")};`;

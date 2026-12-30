@@ -5,6 +5,7 @@ import { GoogleReviewsSection } from "./google-reviews-section";
 import { trees, type TourPage as TourPageData } from "@/content/routes";
 import { getTranslationsData } from "@/lib/admin-data";
 import { getRequestLocale, localizeMarkupTree } from "@/lib/i18n";
+import { getPageDictionary } from "@/lib/page-translations";
 
 const FOOTER_FRAGMENT_ID = "1642ad044cef9d114ceb";
 
@@ -42,13 +43,14 @@ export async function TourPage({
     getTranslationsData(),
   ]);
   const dbLexicon = lang !== "en" ? allDict[lang] || {} : {};
+  const pageDict = getPageDictionary(lang);
   let reviewsInserted = false;
 
   return (
     <>
       {page.parts.map((part, index) => {
         const rawTree = trees[part.fragment];
-        const tree = localizeMarkupTree(rawTree, lang, { isHome, dbLexicon });
+        const tree = localizeMarkupTree(rawTree, lang, { isHome, dbLexicon, pageDict });
 
         if (tree && typeof tree !== "string" && tree.tag === "main" && !reviewsInserted) {
           reviewsInserted = true;

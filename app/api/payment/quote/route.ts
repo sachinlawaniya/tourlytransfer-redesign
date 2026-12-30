@@ -43,7 +43,7 @@ export async function POST(req: NextRequest) {
     if (DAY_TOUR_INDEX_TO_ROUTE[idx]) rawRoute = DAY_TOUR_INDEX_TO_ROUTE[idx];
   }
   const route = normalizeRouteKey(rawRoute);
-  const hours = Math.max(2, Math.min(12, Number(input.hours ?? 3) || 3));
+  const hours = Math.max(3, Math.min(12, Number(input.hours ?? 3) || 3));
   const tripType = input.tripType === "return" || input.direction === "return" ? "return" : "oneway";
   const extraMinutes = Math.max(0, Math.min(240, Number(input.extraMinutes ?? 0) || 0));
   const babySeat = Boolean(input.babySeat);

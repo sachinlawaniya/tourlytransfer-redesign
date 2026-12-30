@@ -63,7 +63,7 @@ export const FLEET_RATES: Record<VehicleKey, FleetRate> = {
     perKm: 2.03,
     perHour: 65.0,
     maxPassengers: 7,
-    maxLuggage: 7,
+    maxLuggage: 6,
   },
   sprinter_vip: {
     name: "VIP Group Minibus (Sprinter)",
@@ -433,6 +433,21 @@ export function lookupPublishedIntercityFare(
   const pu = pickup.trim();
   const dr = dropoff.trim();
   if (!pu || !dr) return null;
+  // Bratislava has one published fare for Vienna city and Vienna Airport, in both directions
+  if (/\bbratislava\b/i.test(`${pu} ${dr}`)) {
+    const isViennaSide = (s: string) =>
+      !/\bbratislava\b/i.test(s) && (isViennaCityText(s) || /\bvie\b/i.test(s));
+    const bratislava = pricingCatalog.intercity_routes.find((r) => r.route_key === "vienna_bratislava");
+    if (bratislava && canonVehicle !== "sprinter_vip" && (isViennaSide(pu) || isViennaSide(dr))) {
+      const fare =
+        canonVehicle === "van_business"
+          ? bratislava.fares["V-Class"]
+          : canonVehicle === "sedan_first"
+            ? bratislava.fares["S-Class"]
+            : bratislava.fares["E-Class"];
+      return { routeKey: "vienna_bratislava", fare };
+    }
+  }
   const puVienna = isViennaCityText(pu) && !isAirportText(pu);
   const drVienna = isViennaCityText(dr) && !isAirportText(dr);
   if (puVienna === drVienna) return null;
@@ -968,8 +983,8 @@ export function bookingFareBreakdown(
     if (!HOURLY_PACKAGES[canonVehicle] || rate === null || rate === undefined) {
       return null;
     }
-    if (hours < 2 || hours > 12) {
-      throw new Error("Hourly bookings must be between 2 and 12 hours.");
+    if (hours < 3 || hours > 12) {
+      throw new Error("Hourly bookings must be between 3 and 12 hours.");
     }
     basePrice = hours * rate;
     surcharge = null;

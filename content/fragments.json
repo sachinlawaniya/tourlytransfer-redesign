@@ -3691,7 +3691,7 @@
                             "tag": "p",
                             "attrs": {},
                             "children": [
-                              "Up to 7 passengers · 7 bags"
+                              "Up to 7 passengers · 6 bags"
                             ]
                           },
                           {
@@ -7551,7 +7551,7 @@
                               "style": "font-weight:700;color:var(--ink);font-size:14px;margin-top:auto;padding-top:12px;border-top:1px solid var(--line);"
                             },
                             "children": [
-                              "Listed capacity: up to 7 passengers and 7 standard bags."
+                              "Listed capacity: up to 7 passengers and 6 standard bags."
                             ]
                           }
                         ]
@@ -8017,7 +8017,7 @@
                         "tag": "p",
                         "attrs": {},
                         "children": [
-                          "The V-Class is listed for up to seven passengers and seven standard bags, but oversized luggage changes what fits. Send your suitcase sizes, stroller dimensions and ski-bag details before booking. We’ll confirm capacity for your group rather than assume everything fits."
+                          "The V-Class is listed for up to seven passengers and six standard bags, but oversized luggage changes what fits. Send your suitcase sizes, stroller dimensions and ski-bag details before booking. We’ll confirm capacity for your group rather than assume everything fits."
                         ]
                       }
                     ]
@@ -41905,7 +41905,7 @@
                                 "tag": "td",
                                 "attrs": {},
                                 "children": [
-                                  "€167"
+                                  "€140"
                                 ]
                               }
                             ]
@@ -42498,7 +42498,7 @@
                     "attrs": {},
                     "children": []
                   },
-                  "TOURLYTRANSFER · BOOKING PREVIEW"
+                  "TOURLYTRANSFER · YOUR BOOKING"
                 ]
               },
               {
@@ -49496,7 +49496,7 @@
                         "tag": "p",
                         "attrs": {},
                         "children": [
-                          "Book your day trip at least 48 hours ahead, and earlier for summer and December. Travelling sooner? Call our team, and we check what is available."
+                          "Book your day trip at least 4 hours ahead, and earlier for summer and December. Travelling sooner? Call our team, and we check what is available."
                         ]
                       }
                     ]
@@ -50847,7 +50847,7 @@
                       "hidden": ""
                     },
                     "children": [
-                      "Demo completed. Nothing has been sent to TourlyTransfer."
+                      "Your request has been received."
                     ]
                   }
                 ]
@@ -51421,7 +51421,7 @@
                 "tag": "h1",
                 "attrs": {},
                 "children": [
-                  "Private Vienna Chauffeur Service: Skip the Taxi Hunt, Hire from €52/h"
+                  "Private Vienna Chauffeur Service: Skip the Taxi Hunt, Hire from €55/h"
                 ]
               },
               {
@@ -51435,7 +51435,7 @@
                 "tag": "p",
                 "attrs": {},
                 "children": [
-                  "Three-hour chauffeur hire from €156 in an E-Class. Individual transfers and other chauffeur hire options are priced separately."
+                  "Three-hour chauffeur hire from €165 in an E-Class. Individual transfers and other chauffeur hire options are priced separately."
                 ]
               },
               {
@@ -52200,7 +52200,7 @@
                         "tag": "strong",
                         "attrs": {},
                         "children": [
-                          "From €52/h"
+                          "From €55/h"
                         ]
                       }
                     ]
@@ -52220,7 +52220,7 @@
                         "tag": "strong",
                         "attrs": {},
                         "children": [
-                          "3 hours · €156"
+                          "3 hours · €165"
                         ]
                       }
                     ]
@@ -52468,7 +52468,7 @@
                                   "hourly chauffeur service in Vienna"
                                 ]
                               },
-                              " offers reservations from two hours under a separate hourly rate schedule."
+                              " offers reservations from three hours at the same hourly rates."
                             ]
                           }
                         ]
@@ -52718,14 +52718,14 @@
                                 "tag": "li",
                                 "attrs": {},
                                 "children": [
-                                  "Hourly rate: €52"
+                                  "Hourly rate: €55"
                                 ]
                               },
                               {
                                 "tag": "li",
                                 "attrs": {},
                                 "children": [
-                                  "Three-hour base fare: €156"
+                                  "Three-hour base fare: €165"
                                 ]
                               }
                             ]
@@ -52740,14 +52740,14 @@
                                 "tag": "span",
                                 "attrs": {},
                                 "children": [
-                                  "Hourly rate: €52 · Three-hour base fare:"
+                                  "Hourly rate: €55 · Three-hour base fare:"
                                 ]
                               },
                               {
                                 "tag": "strong",
                                 "attrs": {},
                                 "children": [
-                                  "€156"
+                                  "€165"
                                 ]
                               }
                             ]
@@ -52838,14 +52838,14 @@
                                 "tag": "li",
                                 "attrs": {},
                                 "children": [
-                                  "Hourly rate: €74"
+                                  "Hourly rate: €85"
                                 ]
                               },
                               {
                                 "tag": "li",
                                 "attrs": {},
                                 "children": [
-                                  "Three-hour base fare: €222"
+                                  "Three-hour base fare: €255"
                                 ]
                               }
                             ]
@@ -52860,14 +52860,14 @@
                                 "tag": "span",
                                 "attrs": {},
                                 "children": [
-                                  "Hourly rate: €74 · Three-hour base fare:"
+                                  "Hourly rate: €85 · Three-hour base fare:"
                                 ]
                               },
                               {
                                 "tag": "strong",
                                 "attrs": {},
                                 "children": [
-                                  "€222"
+                                  "€255"
                                 ]
                               }
                             ]
@@ -52951,21 +52951,21 @@
                                 "tag": "li",
                                 "attrs": {},
                                 "children": [
-                                  "Luggage: 7 bags"
+                                  "Luggage: 6 bags"
                                 ]
                               },
                               {
                                 "tag": "li",
                                 "attrs": {},
                                 "children": [
-                                  "Hourly rate: €69"
+                                  "Hourly rate: €65"
                                 ]
                               },
                               {
                                 "tag": "li",
                                 "attrs": {},
                                 "children": [
-                                  "Three-hour base fare: €207"
+                                  "Three-hour base fare: €195"
                                 ]
                               }
                             ]
@@ -52980,14 +52980,14 @@
                                 "tag": "span",
                                 "attrs": {},
                                 "children": [
-                                  "Hourly rate: €69 · Three-hour base fare:"
+                                  "Hourly rate: €65 · Three-hour base fare:"
                                 ]
                               },
                               {
                                 "tag": "strong",
                                 "attrs": {},
                                 "children": [
-                                  "€207"
+                                  "€195"
                                 ]
                               }
                             ]
@@ -54712,7 +54712,7 @@
                       "hidden": ""
                     },
                     "children": [
-                      "Demo completed. Nothing has been sent to TourlyTransfer."
+                      "Your request has been received."
                     ]
                   }
                 ]
@@ -57313,7 +57313,7 @@
                                   "style": "font-size:15px;white-space:normal;"
                                 },
                                 "children": [
-                                  "E-Class €180 · V-Class €210 · S-Class €270"
+                                  "E-Class €140 · V-Class €177 · S-Class €231"
                                 ]
                               }
                             ]
@@ -57814,7 +57814,7 @@
                             "tag": "p",
                             "attrs": {},
                             "children": [
-                              "For a team that should arrive together, or guests with many bags. Up to 7 passengers and 7 large bags. Airport from €79, hourly from €65."
+                              "For a team that should arrive together, or guests with many bags. Up to 7 passengers and 6 large bags. Airport from €79, hourly from €65."
                             ]
                           },
                           {
@@ -61832,7 +61832,7 @@
                         "tag": "p",
                         "attrs": {},
                         "children": [
-                          "Book at least 48 hours ahead, and one to two weeks ahead for summer and December. Travelling sooner? Call our team."
+                          "Book at least 4 hours ahead, and one to two weeks ahead for summer and December. Travelling sooner? Call our team."
                         ]
                       }
                     ]
@@ -64346,7 +64346,7 @@
                                 "tag": "td",
                                 "attrs": {},
                                 "children": [
-                                  "7 guests, 7 bags"
+                                  "7 guests, 6 bags"
                                 ]
                               },
                               {
@@ -64596,7 +64596,7 @@
                               "style": "color:var(--muted);font-size:13.5px;line-height:1.5;margin-bottom:14px;"
                             },
                             "children": [
-                              "7 guests, 7 bags · Airport from €79 · Hourly from €65"
+                              "7 guests, 6 bags · Airport from €79 · Hourly from €65"
                             ]
                           },
                           {
@@ -66152,7 +66152,7 @@
                         "tag": "p",
                         "attrs": {},
                         "children": [
-                          "Our Mercedes-Benz E-Class, S-Class, and EQS sedans accommodate up to 2 large 23kg suitcases plus 2 carry-ons or a folded compact stroller. If you are travelling with 3 or more large suitcases, full-size prams, golf bags, or ski equipment, we recommend our Mercedes-Benz V-Class, which easily accommodates up to 7 large suitcases and multiple folded strollers."
+                          "Our Mercedes-Benz E-Class, S-Class, and EQS sedans accommodate up to 2 large 23kg suitcases plus 2 carry-ons or a folded compact stroller. If you are travelling with 3 or more large suitcases, full-size prams, golf bags, or ski equipment, we recommend our Mercedes-Benz V-Class, which easily accommodates up to 6 large suitcases and multiple folded strollers."
                         ]
                       }
                     ]
@@ -66307,7 +66307,7 @@
                         "tag": "p",
                         "attrs": {},
                         "children": [
-                          "Yes, our as-directed hourly service is available from a 2-hour minimum booking. Your dedicated Mercedes-Benz and private chauffeur remain on continuous standby for multiple meetings, shopping trips, diplomatic summits, or evening galas, with rates from €55/hour for E-Class, €65/hour for V-Class, and €85/hour for S-Class VIP."
+                          "Yes, our as-directed hourly service is available from a 3-hour minimum booking. Your dedicated Mercedes-Benz and private chauffeur remain on continuous standby for multiple meetings, shopping trips, diplomatic summits, or evening galas, with rates from €55/hour for E-Class, €65/hour for V-Class, and €85/hour for S-Class VIP."
                         ]
                       }
                     ]
@@ -67199,7 +67199,7 @@
                                 "tag": "li",
                                 "attrs": {},
                                 "children": [
-                                  "Accommodates up to 7 full-size suitcases plus ski equipment"
+                                  "Accommodates up to 6 full-size suitcases plus ski equipment"
                                 ]
                               },
                               {
@@ -67494,7 +67494,7 @@
                                 "tag": "td",
                                 "attrs": {},
                                 "children": [
-                                  "7 Large Suitcases + Bags"
+                                  "6 Large Suitcases + Bags"
                                 ]
                               }
                             ]
@@ -68012,7 +68012,7 @@
                         "tag": "p",
                         "attrs": {},
                         "children": [
-                          "For 1 to 3 passengers with standard luggage (up to 2 large suitcases and 2 hand bags), our E-Class, S-Class, or EQS sedans are ideal. If you are travelling with 3 or more large suitcases, bulky items, ski equipment, or more than 3 passengers, we strongly recommend reserving the Mercedes-Benz V-Class, which comfortably accommodates 7 large suitcases."
+                          "For 1 to 3 passengers with standard luggage (up to 2 large suitcases and 2 hand bags), our E-Class, S-Class, or EQS sedans are ideal. If you are travelling with 3 or more large suitcases, bulky items, ski equipment, or more than 3 passengers, we strongly recommend reserving the Mercedes-Benz V-Class, which comfortably accommodates 6 large suitcases."
                         ]
                       }
                     ]
@@ -72561,7 +72561,7 @@
                         "tag": "strong",
                         "attrs": {},
                         "children": [
-                          "Minimum hire of 2 hours"
+                          "Minimum hire of 3 hours"
                         ]
                       }
                     ]
@@ -72876,7 +72876,7 @@
                                 "tag": "li",
                                 "attrs": {},
                                 "children": [
-                                  "Two-hour base fare: €110"
+                                  "Three-hour base fare: €165"
                                 ]
                               }
                             ]
@@ -72891,14 +72891,14 @@
                                 "tag": "span",
                                 "attrs": {},
                                 "children": [
-                                  "Hourly rate: €55 · Two-hour base fare:"
+                                  "Hourly rate: €55 · Three-hour base fare:"
                                 ]
                               },
                               {
                                 "tag": "strong",
                                 "attrs": {},
                                 "children": [
-                                  "€110"
+                                  "€165"
                                 ]
                               }
                             ]
@@ -72996,7 +72996,7 @@
                                 "tag": "li",
                                 "attrs": {},
                                 "children": [
-                                  "Two-hour base fare: €170"
+                                  "Three-hour base fare: €255"
                                 ]
                               }
                             ]
@@ -73011,14 +73011,14 @@
                                 "tag": "span",
                                 "attrs": {},
                                 "children": [
-                                  "Hourly rate: €85 · Two-hour base fare:"
+                                  "Hourly rate: €85 · Three-hour base fare:"
                                 ]
                               },
                               {
                                 "tag": "strong",
                                 "attrs": {},
                                 "children": [
-                                  "€170"
+                                  "€255"
                                 ]
                               }
                             ]
@@ -73102,7 +73102,7 @@
                                 "tag": "li",
                                 "attrs": {},
                                 "children": [
-                                  "Luggage: 7 bags"
+                                  "Luggage: 6 bags"
                                 ]
                               },
                               {
@@ -73116,7 +73116,7 @@
                                 "tag": "li",
                                 "attrs": {},
                                 "children": [
-                                  "Two-hour base fare: €130"
+                                  "Three-hour base fare: €195"
                                 ]
                               }
                             ]
@@ -73131,14 +73131,14 @@
                                 "tag": "span",
                                 "attrs": {},
                                 "children": [
-                                  "Hourly rate: €65 · Two-hour base fare:"
+                                  "Hourly rate: €65 · Three-hour base fare:"
                                 ]
                               },
                               {
                                 "tag": "strong",
                                 "attrs": {},
                                 "children": [
-                                  "€130"
+                                  "€195"
                                 ]
                               }
                             ]
@@ -73233,7 +73233,7 @@
                         "tag": "p",
                         "attrs": {},
                         "children": [
-                          "Each booked hour includes 20 km of travel across your itinerary. A two-hour reservation includes 40 km, while a four-hour reservation includes 80 km."
+                          "Each booked hour includes 20 km of travel across your itinerary. A three-hour reservation includes 60 km, while a four-hour reservation includes 80 km."
                         ]
                       },
                       {
@@ -76290,7 +76290,7 @@
                                 "tag": "span",
                                 "attrs": {},
                                 "children": [
-                                  "7 bags"
+                                  "6 bags"
                                 ]
                               }
                             ]
@@ -76811,7 +76811,7 @@
                                       "From"
                                     ]
                                   },
-                                  "€167"
+                                  "€140"
                                 ]
                               },
                               {
@@ -77637,7 +77637,7 @@
                         "tag": "p",
                         "attrs": {},
                         "children": [
-                          "Child seats are available (€10 per seat) and the V-Class accommodates up to seven passengers and seven bags."
+                          "Child seats are available (€10 per seat) and the V-Class accommodates up to seven passengers and six bags."
                         ]
                       }
                     ]
@@ -81200,7 +81200,7 @@
                         "tag": "p",
                         "attrs": {},
                         "children": [
-                          "Book at least 48 hours ahead, and earlier for summer and December. Travelling sooner? Call our team."
+                          "Book at least 4 hours ahead, and earlier for summer and December. Travelling sooner? Call our team."
                         ]
                       }
                     ]
@@ -82235,7 +82235,7 @@
                 "tag": "p",
                 "attrs": {},
                 "children": [
-                  "Explore guest feedback and the rating displayed on TourlyTransfer’s existing website."
+                  "Explore guest feedback and the rating displayed on TourlyTransfer."
                 ]
               },
               {
@@ -82379,7 +82379,7 @@
                     "tag": "p",
                     "attrs": {},
                     "children": [
-                      "The names and topics below were identified in the homepage audit. Topic summaries are not verbatim reviews."
+                      "The topics below summarise guest feedback. They are not verbatim reviews."
                     ]
                   }
                 ]
@@ -90499,7 +90499,7 @@
                                 "tag": "td",
                                 "attrs": {},
                                 "children": [
-                                  "€167"
+                                  "€140"
                                 ]
                               }
                             ]
@@ -90560,7 +90560,7 @@
                                 "tag": "td",
                                 "attrs": {},
                                 "children": [
-                                  "V-Class · 7 guests · 7 bags"
+                                  "V-Class · 7 guests · 6 bags"
                                 ]
                               },
                               {
@@ -91489,7 +91489,7 @@
                         "tag": "p",
                         "attrs": {},
                         "children": [
-                          "The round-trip package starts from €223 for the Business Sedan (one-way transfer from €167), including the €15 Central Europe cross-border fee and Slovak highway tolls."
+                          "The round-trip package starts from €223 for the Business Sedan (one-way transfer from €140), including the €15 Central Europe cross-border fee and Slovak highway tolls."
                         ]
                       }
                     ]
@@ -91529,7 +91529,7 @@
                         "tag": "p",
                         "attrs": {},
                         "children": [
-                          "The Business Sedan (E-Class) and First Class Sedan (S-Class) carry 3 guests with 2 bags; the Business Van (V-Class) carries up to 7 guests with 7 bags."
+                          "The Business Sedan (E-Class) and First Class Sedan (S-Class) carry 3 guests with 2 bags; the Business Van (V-Class) carries up to 7 guests with 6 bags."
                         ]
                       }
                     ]
@@ -94492,7 +94492,7 @@
                             "tag": "p",
                             "attrs": {},
                             "children": [
-                              "Up to 7 guests, 7 large bags"
+                              "Up to 7 guests, 6 large bags"
                             ]
                           },
                           {
@@ -95105,7 +95105,7 @@
                         "tag": "p",
                         "attrs": {},
                         "children": [
-                          "The V-Class takes up to 7 large bags. The E-Class takes 2 large and 2 small bags, and the S-Class takes 2 large bags. Send us your list before you pay, and we check that everything fits."
+                          "The V-Class takes up to 6 large bags. The E-Class takes 2 large and 2 small bags, and the S-Class takes 2 large bags. Send us your list before you pay, and we check that everything fits."
                         ]
                       }
                     ]
@@ -98166,7 +98166,7 @@
                             "tag": "p",
                             "attrs": {},
                             "children": [
-                              "Up to 7 guests, 7 large bags"
+                              "Up to 7 guests, 6 large bags"
                             ]
                           },
                           {
@@ -98719,7 +98719,7 @@
                         "tag": "p",
                         "attrs": {},
                         "children": [
-                          "Send us the number and size of your bags and your folded stroller size. The V-Class takes up to 7 large bags."
+                          "Send us the number and size of your bags and your folded stroller size. The V-Class takes up to 6 large bags."
                         ]
                       }
                     ]
@@ -101904,7 +101904,7 @@
                             "tag": "p",
                             "attrs": {},
                             "children": [
-                              "Up to 7 guests, 7 large bags, room for skis"
+                              "Up to 7 guests, 6 large bags, room for skis"
                             ]
                           },
                           {
@@ -102497,7 +102497,7 @@
                         "tag": "p",
                         "attrs": {},
                         "children": [
-                          "The V-Class takes up to 7 large bags and has room for skis. A full group with full luggage leaves less space, so send us your list before you pay."
+                          "The V-Class takes up to 6 large bags and has room for skis. A full group with full luggage leaves less space, so send us your list before you pay."
                         ]
                       }
                     ]
@@ -105674,7 +105674,7 @@
                             "tag": "p",
                             "attrs": {},
                             "children": [
-                              "Up to 7 guests, 7 large bags plus ski bags"
+                              "Up to 7 guests, 6 large bags plus ski bags"
                             ]
                           },
                           {
@@ -106247,7 +106247,7 @@
                         "tag": "p",
                         "attrs": {},
                         "children": [
-                          "The V-Class takes up to 7 large bags plus ski bags. For three or four people with skis, we suggest the V-Class. A full group with full luggage leaves less room, so send us your list before you pay."
+                          "The V-Class takes up to 6 large bags plus ski bags. For three or four people with skis, we suggest the V-Class. A full group with full luggage leaves less room, so send us your list before you pay."
                         ]
                       }
                     ]
@@ -109268,7 +109268,7 @@
                             "tag": "p",
                             "attrs": {},
                             "children": [
-                              "Up to 7 guests, 7 large bags"
+                              "Up to 7 guests, 6 large bags"
                             ]
                           },
                           {
@@ -109821,7 +109821,7 @@
                         "tag": "p",
                         "attrs": {},
                         "children": [
-                          "Send us the number and size of your bags and your folded stroller size. The V-Class takes up to 7 large bags. Add the dimensions of anything oversized."
+                          "Send us the number and size of your bags and your folded stroller size. The V-Class takes up to 6 large bags. Add the dimensions of anything oversized."
                         ]
                       }
                     ]
@@ -111187,7 +111187,7 @@
                                 "tag": "td",
                                 "attrs": {},
                                 "children": [
-                                  "V-Class · 7 guests · 7 bags"
+                                  "V-Class · 7 guests · 6 bags"
                                 ]
                               },
                               {
@@ -111752,7 +111752,7 @@
                               "style": "color:var(--muted);font-size:14px;line-height:1.55;margin-bottom:12px;"
                             },
                             "children": [
-                              "80 km · One way from €167 including cross-border fee"
+                              "80 km · One way from €140 including cross-border fee"
                             ]
                           },
                           {
@@ -111772,7 +111772,7 @@
                                 "tag": "strong",
                                 "attrs": {},
                                 "children": [
-                                  "from €167"
+                                  "from €140"
                                 ]
                               }
                             ]
@@ -111785,7 +111785,7 @@
                               "style": "margin-top:auto;align-self:flex-start;"
                             },
                             "children": [
-                              "Vienna to Bratislava 80 km · One way from €167 including cross-border fee View transfer"
+                              "Vienna to Bratislava 80 km · One way from €140 including cross-border fee View transfer"
                             ]
                           }
                         ]
@@ -112156,7 +112156,7 @@
                         "tag": "p",
                         "attrs": {},
                         "children": [
-                          "The Business Sedan (E-Class) and First Class Sedan (S-Class) carry 3 guests with 2 bags; the Business Van (V-Class) carries up to 7 guests with 7 bags."
+                          "The Business Sedan (E-Class) and First Class Sedan (S-Class) carry 3 guests with 2 bags; the Business Van (V-Class) carries up to 7 guests with 6 bags."
                         ]
                       }
                     ]
@@ -115102,7 +115102,7 @@
                             "tag": "p",
                             "attrs": {},
                             "children": [
-                              "Up to 7 guests, 7 large bags"
+                              "Up to 7 guests, 6 large bags"
                             ]
                           },
                           {
@@ -115615,7 +115615,7 @@
                         "tag": "p",
                         "attrs": {},
                         "children": [
-                          "The V-Class takes up to 7 large bags. The E-Class takes 2 large and 2 small bags, and the S-Class takes 2 large bags. Send us your list before you pay, and we check that everything fits."
+                          "The V-Class takes up to 6 large bags. The E-Class takes 2 large and 2 small bags, and the S-Class takes 2 large bags. Send us your list before you pay, and we check that everything fits."
                         ]
                       }
                     ]
@@ -118829,7 +118829,7 @@
                             "tag": "p",
                             "attrs": {},
                             "children": [
-                              "Up to 7 guests, 7 large bags plus ski bags"
+                              "Up to 7 guests, 6 large bags plus ski bags"
                             ]
                           },
                           {
@@ -119302,7 +119302,7 @@
                         "tag": "p",
                         "attrs": {},
                         "children": [
-                          "The V-Class takes up to 7 large bags plus ski bags. A full group with full luggage leaves less room for skis, so send us the number and length of your skis or boards. We confirm the right vehicle before you pay."
+                          "The V-Class takes up to 6 large bags plus ski bags. A full group with full luggage leaves less room for skis, so send us the number and length of your skis or boards. We confirm the right vehicle before you pay."
                         ]
                       }
                     ]
@@ -123213,7 +123213,7 @@
                         "tag": "p",
                         "attrs": {},
                         "children": [
-                          "Book at least 48 hours ahead, and earlier for summer and December. Travelling sooner? Call our team, and we check what is available."
+                          "Book at least 4 hours ahead, and earlier for summer and December. Travelling sooner? Call our team, and we check what is available."
                         ]
                       }
                     ]
@@ -126507,7 +126507,7 @@
                             "tag": "p",
                             "attrs": {},
                             "children": [
-                              "Up to 7 guests, 7 large bags plus ski bags"
+                              "Up to 7 guests, 6 large bags plus ski bags"
                             ]
                           },
                           {
@@ -127060,7 +127060,7 @@
                         "tag": "p",
                         "attrs": {},
                         "children": [
-                          "The V-Class takes up to 7 large bags plus ski bags. A full group with full luggage leaves less room, so send us your list before you pay."
+                          "The V-Class takes up to 6 large bags plus ski bags. A full group with full luggage leaves less room, so send us your list before you pay."
                         ]
                       }
                     ]

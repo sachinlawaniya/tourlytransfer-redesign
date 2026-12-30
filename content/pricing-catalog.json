@@ -49,7 +49,7 @@
       "class": "Executive Van",
       "homepage_booking_url": "https://tourlytransfer.com/?vehicle=van_business#booking-calculator",
       "passengers_max": 7,
-      "bags_standard": 7,
+      "bags_standard": 6,
       "airport_from_eur": 79,
       "hourly_from_eur": 65,
       "per_km": 2.03,
@@ -235,8 +235,8 @@
       "url": "https://tourlytransfer.com/vienna-bratislava-transfer",
       "approx_distance_km": 80,
       "duration": "~1h",
-      "home_card_from_eur": 167,
-      "fares": { "E-Class": 167, "V-Class": 177, "S-Class": 231 }
+      "home_card_from_eur": 140,
+      "fares": { "E-Class": 140, "V-Class": 177, "S-Class": 231 }
     },
     {
       "route_key": "vienna_hallstatt",

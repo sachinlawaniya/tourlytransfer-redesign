@@ -4,6 +4,8 @@ import { routes } from "@/content/routes";
 import { buildMetadataForRoute, getPublicSeoForRoute } from "@/lib/public-seo";
 import { getRequestLocale } from "@/lib/i18n";
 import { getTranslationsData } from "@/lib/admin-data";
+import { languageAlternates, localizedUrl } from "@/lib/locale-routes";
+import { localizeSchemaJson, translatePageText } from "@/lib/page-translations";
 
 export const dynamic = "force-dynamic";
 
@@ -14,25 +16,29 @@ export async function generateMetadata(): Promise<Metadata> {
     getRequestLocale(),
     buildMetadataForRoute("/"),
   ]);
-  if (lang === "en") return baseMeta;
+  const languages = languageAlternates("/");
+  if (lang === "en") {
+    return { ...baseMeta, alternates: { ...baseMeta.alternates, languages } };
+  }
   const dict = await getTranslationsData();
   const lx = dict[lang] || {};
   return {
     ...baseMeta,
-    title: lx.meta_title || baseMeta.title,
-    description: lx.hero_subtitle || baseMeta.description,
-    alternates: { canonical: `https://tourlytransfer.com/${lang}/` },
+    title: lx.meta_title || translatePageText(home.title, lang),
+    description: lx.hero_subtitle || translatePageText(home.description, lang),
+    alternates: { canonical: localizedUrl("/", lang), languages },
   };
 }
 
 export default async function Home() {
-  const seo = await getPublicSeoForRoute("/");
+  const [seo, { lang }] = await Promise.all([getPublicSeoForRoute("/"), getRequestLocale()]);
+  const schemaJson = localizeSchemaJson(seo?.schemaJson, lang);
   return (
     <>
-      {seo?.schemaJson && (
+      {schemaJson && (
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: seo.schemaJson }}
+          dangerouslySetInnerHTML={{ __html: schemaJson }}
         />
       )}
       <TourPage page={home} isHome />

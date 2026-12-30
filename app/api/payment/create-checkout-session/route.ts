@@ -33,7 +33,7 @@ export async function POST(req: NextRequest) {
     if (DAY_TOUR_INDEX_TO_ROUTE[idx]) rawRoute = DAY_TOUR_INDEX_TO_ROUTE[idx];
   }
   const route = normalizeRouteKey(rawRoute);
-  const hours = Math.max(2, Math.min(12, Number(input.hours ?? 3) || 3));
+  const hours = Math.max(3, Math.min(12, Number(input.hours ?? 3) || 3));
   const tripType = input.tripType === "return" || input.direction === "return" ? "return" : "oneway";
   const extraMinutes = Math.max(0, Math.min(240, Number(input.extraMinutes ?? 0) || 0));
 
@@ -119,10 +119,12 @@ export async function POST(req: NextRequest) {
   }
 
   if (date && time) {
+    // Day trips can be booked 4 hours ahead, all other rides 12 hours ahead
+    const leadHours = tab === "intercity" ? 4 : 12;
     const pickupTs = Date.parse(`${date}T${time}`);
-    if (!Number.isNaN(pickupTs) && pickupTs < Date.now() + 12 * 3600 * 1000 - 300 * 1000) {
+    if (!Number.isNaN(pickupTs) && pickupTs < Date.now() + leadHours * 3600 * 1000 - 300 * 1000) {
       return NextResponse.json(
-        { error: "Bookings require at least 12 hours advance notice." },
+        { error: `Bookings require at least ${leadHours} hours advance notice.` },
         { status: 400 }
       );
     }

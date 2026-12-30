@@ -61,6 +61,14 @@ const LOCALE_HREF_MAP: Record<string, string> = {
 export interface TranslateNodeOpts {
   isHome?: boolean;
   dbLexicon?: Record<string, string>;
+  /** Page copy, used when the shared UI dictionary has no entry. */
+  pageDict?: Record<string, string>;
+}
+
+function translateNodeText(text: string, lang: SiteLocale, opts: TranslateNodeOpts): string {
+  const ui = translateUiLabel(text, lang);
+  if (ui !== text) return ui;
+  return opts.pageDict?.[text] || text;
 }
 
 export function localizeMarkupTree(
@@ -77,9 +85,9 @@ export function localizeMarkupTree(
     if (lang === "en") return node;
     const trimmed = node.trim();
     if (!trimmed) return node;
-    const translated = translateUiLabel(trimmed, lang);
+    const translated = translateNodeText(trimmed, lang, opts);
     if (translated !== trimmed) {
-      return node.replace(trimmed, translated);
+      return node.replace(trimmed, () => translated);
     }
     return node;
   }
@@ -92,6 +100,16 @@ export function localizeMarkupTree(
     ctx.inHero ||
     cls.split(/\s+/).includes("hero") ||
     cls.split(/\s+/).includes("page-hero");
+
+  // The "TourlyTransfer" logo is a brand name: translate only its small tagline
+  if (cls.split(/\s+/).includes("wordmark")) {
+    return {
+      ...node,
+      children: node.children.map((c) =>
+        typeof c !== "string" && c.tag === "small" ? localizeMarkupTree(c, lang, opts, ctx) : c
+      ),
+    };
+  }
 
   // Handle #locale-menu anchors: always normalize away external https://tourlytransfer.com/de/ URLs
   if (isLocaleMenu && node.tag === "a") {
@@ -170,14 +188,20 @@ export function localizeMarkupTree(
     }
   }
   if (lang !== "en" && nextAttrs) {
-    for (const attrName of ["placeholder", "aria-label", "title"] as const) {
-      const rawVal = nextAttrs[attrName];
+    for (const attrName of ["placeholder", "aria-label", "title", "alt"] as const) {
+      const rawVal = nextAttrs[attrName]?.trim();
       if (!rawVal) continue;
-      const transVal = translateUiLabel(rawVal, lang);
+      const transVal = translateNodeText(rawVal, lang, opts);
       if (transVal !== rawVal) {
         nextAttrs = { ...nextAttrs, [attrName]: transVal };
       }
     }
+  }
+
+  // Options without a value submit their text, so keep the English text as the value
+  if (lang !== "en" && node.tag === "option" && node.attrs?.value === undefined) {
+    const label = node.children.filter((c) => typeof c === "string").join("").trim();
+    if (label) nextAttrs = { ...nextAttrs, value: label };
   }
 
   const nextChildren = node.children.map((ch) =>
