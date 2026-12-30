@@ -51,6 +51,8 @@ $('tour').innerHTML=data.day_tours.slice(0,7).map((item,i)=>'<option value="'+i+
 
 function dateStr(d){return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')}
 const tomorrow=new Date();tomorrow.setDate(tomorrow.getDate()+1);
+// Late in the evening tomorrow 10:00 is inside the 12-hour notice, so start one day later.
+{const first=new Date(tomorrow);first.setHours(10,0,0,0);if(first-Date.now()<13*36e5)tomorrow.setDate(tomorrow.getDate()+1)}
 $('date').min=dateStr(new Date());$('date').value=dateStr(tomorrow);
 $('returnDate').min=$('date').value;$('returnDate').value=$('date').value;
 $('date').addEventListener('change',()=>{$('returnDate').min=$('date').value;if($('returnDate').value<$('date').value)$('returnDate').value=$('date').value});
@@ -118,6 +120,9 @@ const POPULAR_LOCATIONS=[
   'Bratislava, Slovakia',
   'Budapest, Hungary',
   'Salzburg, Austria',
+  'Salzburg Airport (SZG)',
+  'Budapest Airport (BUD)',
+  'Munich Airport (MUC)',
   'Hallstatt, Austria',
   'Prague, Czech Republic',
   'Graz, Austria',
@@ -648,6 +653,18 @@ if(topBtn){
 }
 
 const PAGE_PREFILLS={
+  '/salzburg':{mode:'transfer',pickup:'Salzburg Airport (SZG)',drop:'Salzburg, Austria'},
+  '/salzburg/airport-chauffeur':{mode:'transfer',pickup:'Salzburg Airport (SZG)',drop:'Salzburg, Austria'},
+  '/salzburg/transfers-with-stops':{mode:'transfer',pickup:'Salzburg, Austria',drop:'Vienna City Center'},
+  '/salzburg/hourly-chauffeur':{mode:'hourly',pickup:'Salzburg, Austria'},
+  '/salzburg/festival-business-chauffeur':{mode:'hourly',pickup:'Salzburg, Austria'},
+  '/salzburg/private-driver-for-a-day':{mode:'hourly',pickup:'Salzburg, Austria',hours:'8'},
+  '/budapest':{mode:'transfer',pickup:'Budapest Airport (BUD)',drop:'Budapest, Hungary'},
+  '/budapest/airport-chauffeur':{mode:'transfer',pickup:'Budapest Airport (BUD)',drop:'Budapest, Hungary'},
+  '/budapest/transfers-with-stops':{mode:'transfer',pickup:'Budapest, Hungary',drop:'Vienna City Center'},
+  '/budapest/hourly-chauffeur':{mode:'hourly',pickup:'Budapest, Hungary'},
+  '/budapest/business-event-chauffeur':{mode:'hourly',pickup:'Budapest, Hungary'},
+  '/budapest/private-driver-for-a-day':{mode:'hourly',pickup:'Budapest, Hungary',hours:'8'},
   '/airport-transfer':{mode:'transfer',pickup:'Vienna Airport (VIE)',drop:'Vienna City Center'},
   '/services/vienna-airport-transfers':{mode:'transfer',pickup:'Vienna Airport (VIE)',drop:'Vienna City Center'},
   '/hourly-chauffeur':{mode:'hourly',pickup:'Vienna City Center'},

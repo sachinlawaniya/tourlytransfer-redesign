@@ -199,6 +199,9 @@ export const CANONICAL_BOOKING_LOCATIONS = [
   "Zell am See & Kaprun",
   "Semmering & Rax",
   "Munich, Germany",
+  "Salzburg Airport (SZG)",
+  "Budapest Airport (BUD)",
+  "Munich Airport (MUC)",
 ];
 
 export interface GeoPoint {
@@ -208,6 +211,12 @@ export interface GeoPoint {
 }
 
 export const KNOWN_LOCATIONS: Record<string, GeoPoint> = {
+  "salzburg airport (szg)": { lat: 47.7933, lon: 13.0043, country: "at" },
+  "salzburg airport": { lat: 47.7933, lon: 13.0043, country: "at" },
+  "budapest airport (bud)": { lat: 47.4337, lon: 19.2611, country: "hu" },
+  "budapest airport": { lat: 47.4337, lon: 19.2611, country: "hu" },
+  "munich airport (muc)": { lat: 48.3538, lon: 11.7861, country: "de" },
+  "munich airport": { lat: 48.3538, lon: 11.7861, country: "de" },
   "vienna international airport (vie), schwechat": { lat: 48.1103, lon: 16.5697, country: "at" },
   "vienna airport (vie)": { lat: 48.1103, lon: 16.5697, country: "at" },
   "vienna international airport": { lat: 48.1103, lon: 16.5697, country: "at" },
@@ -395,6 +404,19 @@ const CATALOG_DAY_TRIP_MAP = Object.fromEntries(
     ])
 );
 
+/** Trips from, to and around Salzburg, except the published Vienna fares. */
+const SALZBURG_KM_RATES: Record<string, number> = { sedan_business: 2.5, van_business: 3, sedan_first: 4 };
+/** Lowest one-way fare outside the fixed Vienna zones. */
+const MINIMUM_FARES: Record<string, number> = { sedan_business: 55, van_business: 60, sedan_first: 75 };
+
+function isSalzburgAreaTrip(pickup: string, dropoff: string): boolean {
+  const text = `${pickup} ${dropoff}`;
+  if (!/\b(salzburg|szg)\b/i.test(text) || /\b(budapest|bud)\b/i.test(text)) return false;
+  const isVienna = (v: string) =>
+    !/\b(salzburg|szg)\b/i.test(v) && (isAirportText(v) || isViennaCityText(v));
+  return !isVienna(pickup) && !isVienna(dropoff);
+}
+
 export const DAY_TRIP_PRICES: Record<string, Record<string, number | null>> = CATALOG_DAY_TRIP_MAP;
 
 const fleetMap = Object.fromEntries(pricingCatalog.fleet.map((f) => [f.key, f]));
@@ -486,6 +508,8 @@ export interface AirportQuoteResult {
   pickup: string;
   dropoff: string;
   surcharge: SurchargeInfo | null;
+  /** Both ends are in the same country, so no border fee applies. */
+  domestic?: boolean;
 }
 
 export interface FareBreakdown {
@@ -516,8 +540,13 @@ export function canonicalBookingLocation(location: string): string | null {
   return null;
 }
 
+const OTHER_AIRPORT_CITY =
+  /\b(salzburg|szg|budapest|bud|munich|m[uü]nchen|muc|bratislava|bts|prague|praha|prg|linz|graz|innsbruck|klagenfurt|zagreb|ljubljana|brno)\b/i;
+
+/** True only for Vienna Airport (VIE). Other airports are priced by their real distance. */
 export function isAirportText(s: string): boolean {
-  return /airport|flughafen|\bvie\b/i.test(s);
+  if (/\bvie\b/i.test(s)) return true;
+  return /airport|flughafen/i.test(s) && !OTHER_AIRPORT_CITY.test(s);
 }
 
 export function isViennaCityText(address: string): boolean {
@@ -626,6 +655,7 @@ export function getRouteSurchargeInfo(
     return detectCrossBorderSurcharge("", "", r);
   }
   if (tab === "airport" && airportQuoteData) {
+    if (airportQuoteData.domestic) return null;
     if (airportQuoteData.surcharge) return airportQuoteData.surcharge;
     return detectCrossBorderSurcharge(airportQuoteData.pickup, airportQuoteData.dropoff);
   }
@@ -760,7 +790,8 @@ export async function roadRoute(
   const drKnown = Boolean(KNOWN_LOCATIONS[normalizedBookingLocation(dropoffText)]);
   if (puKnown && drKnown) {
     const combined = `${pickupText} ${dropoffText}`.toLowerCase();
-    for (const [needle, info] of Object.entries(KNOWN_PAIR_FALLBACK_KM)) {
+    const viennaSide = [pickupText, dropoffText].some((v) => isAirportText(v) || isViennaCityText(v));
+    if (viennaSide) for (const [needle, info] of Object.entries(KNOWN_PAIR_FALLBACK_KM)) {
       if (combined.includes(needle)) return info;
     }
     const straight = haversineKm(from.lat, from.lon, to.lat, to.lon);
@@ -916,7 +947,9 @@ export async function airportQuote(pickup: string, dropoff: string): Promise<Air
   const route = await roadRoute(from, to, pickup, dropoff);
   if (!route) return null;
 
-  if (!crossSurcharge) {
+  const domestic = from.country.toLowerCase() === to.country.toLowerCase();
+  if (domestic) crossSurcharge = null;
+  if (!crossSurcharge && !domestic) {
     const codes = [from.country.toLowerCase(), to.country.toLowerCase()].filter(Boolean);
     if (codes.includes("hu")) {
       crossSurcharge = surchargeForCountryCode("hu");
@@ -954,6 +987,7 @@ export async function airportQuote(pickup: string, dropoff: string): Promise<Air
   return {
     local: false,
     direction: "",
+    domestic,
     pickup,
     dropoff,
     surcharge: crossSurcharge,
@@ -1034,17 +1068,21 @@ export function bookingFareBreakdown(
         detectCrossBorderSurcharge(quoteData?.pickup ?? "", quoteData?.dropoff ?? "");
       if (surcharge) surcharge = { ...surcharge, included: true };
     } else {
-      const kmRate = PER_KM_RATES[canonVehicle];
+      const kmRate =
+        quoteData && isSalzburgAreaTrip(quoteData.pickup ?? "", quoteData.dropoff ?? "")
+          ? (SALZBURG_KM_RATES[canonVehicle] ?? null)
+          : PER_KM_RATES[canonVehicle];
       if (!quoteData || kmRate === null || kmRate === undefined) return null;
       const kmPrice = (quoteData.km || 0) * kmRate;
       const oneWayPrice =
         kmPrice > 0
-          ? Math.round(kmPrice * 100) / 100
+          ? Math.max(MINIMUM_FARES[canonVehicle] ?? 0, Math.round(kmPrice * 100) / 100)
           : (AIRPORT_FIXED_PRICES[canonVehicle]?.airport_to_city ?? 65.0);
       basePrice = tripType === "return" ? Math.round(oneWayPrice * 2 * 100) / 100 : oneWayPrice;
-      surcharge =
-        quoteData.surcharge ??
-        detectCrossBorderSurcharge(quoteData.pickup ?? "", quoteData.dropoff ?? "");
+      surcharge = quoteData.domestic
+        ? null
+        : (quoteData.surcharge ??
+          detectCrossBorderSurcharge(quoteData.pickup ?? "", quoteData.dropoff ?? ""));
       if (surcharge) surcharge = { ...surcharge, included: false };
     }
   }
