@@ -212,9 +212,12 @@ export default async function SiteRoute({ params }: Props) {
     getPublicSeoForRoute(canonPath),
     getRequestLocale(),
   ]);
+  // The admin panel wins; pages without a saved schema use the one in content/pages.json.
+  const builtIn = (page as { schema?: unknown }).schema;
+  const sourceSchema = seo?.schemaJson || (builtIn ? JSON.stringify(builtIn) : undefined);
   const schemaJson = isTranslatedRoute(canonPath)
-    ? localizeSchemaJson(seo?.schemaJson, lang)
-    : seo?.schemaJson;
+    ? localizeSchemaJson(sourceSchema, lang)
+    : sourceSchema;
   return (
     <>
       {schemaJson && (
