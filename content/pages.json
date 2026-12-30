@@ -3547,7 +3547,7 @@
       },
       {
         "kind": "main",
-        "fragment": "0ef74634768364e72bc0"
+        "fragment": "cdf18dd5e6f3c9071739"
       },
       {
         "kind": "footer",
@@ -3706,6 +3706,38 @@
               "acceptedAnswer": {
                 "@type": "Answer",
                 "text": "Yes. Child seats and boosters cost €10 each. Tell us the age of each child when you book."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Should I fly to Salzburg or to Munich?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Salzburg Airport is 15 minutes from the Old Town. Munich has far more flights and is about two hours away by car. Compare the fares, and we pick you up at either one."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Can I change my pickup time after booking?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. Send us the new time on WhatsApp or by email as early as you can, and we confirm the change."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Do you drive at night?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. Early flights and late arrivals are normal for us. Please book them at least 12 hours ahead."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Is it usual to tip a chauffeur in Austria?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "It is welcome but never expected. Many guests round up the amount or give around 10 percent for good service."
               }
             }
           ]
@@ -4607,7 +4639,7 @@
       },
       {
         "kind": "main",
-        "fragment": "a73d3c3060a802e6ff1f"
+        "fragment": "ac92acaa8dc18431fe86"
       },
       {
         "kind": "footer",
@@ -4766,6 +4798,38 @@
               "acceptedAnswer": {
                 "@type": "Answer",
                 "text": "Yes. Child seats and boosters cost €10 each. Tell us the age of each child when you book."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Do I need a rental car in Budapest?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Not for the city. Parking is hard to find, and the Chain Bridge is closed to private cars. For trips outside the city, a car with a driver saves you both problems."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Can I change my pickup time after booking?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. Send us the new time on WhatsApp or by email as early as you can, and we confirm the change."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Do you pick up at the cruise ships?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. Budapest has several landing places on both sides of the river. Send us the name of your ship, and we find the right pier."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Is it usual to tip a chauffeur in Hungary?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "It is welcome but never expected. Many guests round up the amount or give around 10 percent for good service."
               }
             }
           ]
