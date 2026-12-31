@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import type { CSSProperties } from "react";
-import { notFound } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
 import { TourPage } from "@/components/tour-page";
 import { Markup } from "@/components/markup";
 import { LegacyInteractions } from "@/components/legacy-interactions";
@@ -12,6 +12,7 @@ import { getPublicSeoForRoute } from "@/lib/public-seo";
 import { getRequestLocale, localizeMarkupTree, prefixInternalHref, translateUiLabel } from "@/lib/i18n";
 import { isTranslatedRoute, languageAlternates, localizedUrl } from "@/lib/locale-routes";
 import { getPageDictionary, localizeSchemaJson, translatePageText } from "@/lib/page-translations";
+import { movedPath } from "@/lib/blog-links";
 import { currentBlog, currentSchema, currentSeoText, firstImage } from "@/lib/current-prices";
 import "@/components/blog-article.css";
 
@@ -49,7 +50,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       const post = currentBlog(savedPost);
       const title = post.meta_title || `${post.title} | TourlyTransfer`;
       const description = post.meta_desc || post.title;
-      const url = `${SITE_URL}/${post.slug}.html/`;
+      const url = `${SITE_URL}/${post.slug}.html`;
       return {
         title,
         description,
@@ -170,7 +171,7 @@ export default async function SiteRoute({ params }: Props) {
                           {relatedBlogs.map((rel) => (
                             <a
                               key={rel.slug}
-                              href={prefixInternalHref(`/${rel.slug}.html/`, lang)}
+                              href={prefixInternalHref(`/${rel.slug}.html`, lang)}
                               className="blog-related-item"
                             >
                               <img src={rel.image} alt={rel.image_alt || rel.title} loading="lazy" />
@@ -228,12 +229,18 @@ export default async function SiteRoute({ params }: Props) {
     }
 
     if (dbOnline) {
+      const moved = movedPath(slug, () => false);
+      if (moved) permanentRedirect(moved);
       notFound();
     }
   }
 
   const page = pageForSlug(slug);
-  if (!page) notFound();
+  if (!page) {
+    const moved = movedPath(slug, (path) => Boolean(pageForSlug(path.split("/").filter(Boolean))));
+    if (moved) permanentRedirect(moved);
+    notFound();
+  }
   const canonPath = `/${slug.join("/")}/`;
   const [seo, { lang }] = await Promise.all([
     getPublicSeoForRoute(canonPath),

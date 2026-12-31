@@ -785,6 +785,9 @@ export interface AirportQuoteResult {
   surcharge: SurchargeInfo | null;
   /** Both ends are in the same country, so no border fee applies. */
   domestic?: boolean;
+  /** City names used to find the printed fare when the guest typed a full address. */
+  farePickup?: string;
+  fareDropoff?: string;
 }
 
 export interface FareBreakdown {
@@ -1174,7 +1177,38 @@ function surchargeForCountryCode(country: string): SurchargeInfo | null {
   return null;
 }
 
+const HUB_CITIES = [
+  { name: "Vienna City Center", lat: 48.2082, lon: 16.3738, country: "at", km: 13 },
+  { name: "Salzburg, Austria", lat: 47.8095, lon: 13.055, country: "at", km: 7 },
+  { name: "Budapest, Hungary", lat: 47.4979, lon: 19.0402, country: "hu", km: 13 },
+  { name: "Prague, Czechia", lat: 50.0755, lon: 14.4378, country: "cz", km: 11 },
+];
+
+/** The hub city around a typed address. Airports and named places keep their own fare. */
+async function hubCityOf(address: string): Promise<string | null> {
+  const key = normalizedBookingLocation(address);
+  if (HUB_NAMES[key] || /airport|flughafen|letišt|repülőt|\b(?:vie|szg|bud|prg)\b/i.test(key)) return null;
+  if (Object.values(HUB_FARES).some((fares) => fares[key])) return null;
+  const point = await geocodeNominatim(address);
+  if (!point) return null;
+  const hub = HUB_CITIES.find(
+    (city) =>
+      city.country === point.country.toLowerCase() &&
+      haversineKm(city.lat, city.lon, point.lat, point.lon) <= city.km
+  );
+  return hub?.name ?? null;
+}
+
 export async function airportQuote(pickup: string, dropoff: string): Promise<AirportQuoteResult | null> {
+  const quote = await distanceQuote(pickup, dropoff);
+  if (!quote || quote.local) return quote;
+  const from = await hubCityOf(pickup);
+  const to = await hubCityOf(dropoff);
+  if ((!from && !to) || from === to) return quote;
+  return { ...quote, farePickup: from ?? pickup, fareDropoff: to ?? dropoff };
+}
+
+async function distanceQuote(pickup: string, dropoff: string): Promise<AirportQuoteResult | null> {
   const airport: GeoPoint = { lat: VIE_AIRPORT_LAT, lon: VIE_AIRPORT_LON, country: "at" };
   const pickupIsAirport = isAirportText(pickup);
   const dropoffIsAirport = isAirportText(dropoff);
@@ -1371,7 +1405,11 @@ export function bookingFareBreakdown(
     if (surcharge) surcharge = { ...surcharge, included: false };
   } else {
     const published = quoteData
-      ? lookupPublishedIntercityFare(quoteData.pickup ?? "", quoteData.dropoff ?? "", canonVehicle)
+      ? lookupPublishedIntercityFare(
+          quoteData.farePickup ?? quoteData.pickup ?? "",
+          quoteData.fareDropoff ?? quoteData.dropoff ?? "",
+          canonVehicle
+        )
       : null;
     if (published) {
       basePrice = tripType === "return" ? published.fare * 2 : published.fare;

@@ -24,7 +24,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   const { blogs } = await listPublishedPublicBlogs();
   const blogEntries: MetadataRoute.Sitemap = blogs.map((b) => ({
-    url: `https://tourlytransfer.com/${b.slug}.html/`,
+    url: `https://tourlytransfer.com/${b.slug}.html`,
     lastModified: b.date ? new Date(b.date) : now,
     changeFrequency: "monthly",
     priority: 0.7,

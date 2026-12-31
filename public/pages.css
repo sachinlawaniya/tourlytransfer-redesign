@@ -594,3 +594,6 @@ dialog::backdrop{background:#10253f8c;backdrop-filter:blur(7px)}
  html:not([lang="en"]) :is(h1,h2,h3){hyphens:auto}
  html:not([lang="en"]) .source-note a{white-space:normal}
 }
+.booking-fields .input-area input::placeholder{font-size:.88em;opacity:1;color:#5d7288}
+.booking-fields .input-area input:placeholder-shown{text-overflow:ellipsis}
+@media(min-width:851px) and (max-width:1000px){.booking-fields .input-area input::placeholder{font-size:.78em}}

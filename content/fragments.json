@@ -185633,7 +185633,7 @@
                             "tag": "a",
                             "attrs": {
                               "class": "btn dark",
-                              "href": "/tours",
+                              "href": "/bratislava-day-trip/",
                               "style": "margin-top:auto;align-self:flex-start;"
                             },
                             "children": [
@@ -206320,7 +206320,7 @@
                             "tag": "a",
                             "attrs": {
                               "class": "btn dark",
-                              "href": "/tours",
+                              "href": "/prague-day-trip/",
                               "style": "margin-top:auto;align-self:flex-start;"
                             },
                             "children": [

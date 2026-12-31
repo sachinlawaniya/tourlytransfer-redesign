@@ -65,7 +65,7 @@ export function BlogDirectoryClient({
         {filtered.map((blog) => (
           <a
             key={blog.slug}
-            href={prefixInternalHref(`/${blog.slug}.html/`, lang)}
+            href={prefixInternalHref(`/${blog.slug}.html`, lang)}
             className="blog-card blog-card-link"
           >
             <img loading="lazy" src={blog.image} alt={blog.image_alt || blog.title} />

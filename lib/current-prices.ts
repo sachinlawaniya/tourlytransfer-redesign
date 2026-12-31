@@ -1,3 +1,5 @@
+import { currentLinks, currentSchemaLinks } from "@/lib/blog-links";
+
 /**
  * One place that keeps prices and rules the same on every page.
  *
@@ -266,16 +268,17 @@ export function currentSchema(
   return out;
 }
 
-/** Returns the same blog post with current prices in its title, summary, content and JSON-LD. */
+/** Returns the same blog post with current prices and working links. */
 export function currentBlog<T extends { slug: string }>(post: T): T {
   const slug = post.slug.replace(/^\/?blog-/, "").replace(/\.html\/?$/, "");
   const pairs = BLOG_TEXT[slug];
-  if (!pairs) return post;
   return Object.fromEntries(
-    Object.entries(post).map(([key, value]) => [
-      key,
-      typeof value === "string" && !/slug|image|url|date/i.test(key) ? applyPairs(value, pairs) : value,
-    ])
+    Object.entries(post).map(([key, value]) => {
+      if (typeof value !== "string" || /slug|image|url|date/i.test(key)) return [key, value];
+      const text = applyPairs(value, pairs);
+      if (key === "content") return [key, currentLinks(text)];
+      return [key, key === "schema_json" ? currentSchemaLinks(text) : text];
+    })
   ) as T;
 }
 
