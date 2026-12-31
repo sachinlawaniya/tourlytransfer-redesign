@@ -6144,5 +6144,7 @@
  "These fares are for rides from or to Vienna city. From or to Vienna Airport the fixed fare is €671 in the E-Class, €715 in the V-Class and €947 in the S-Class.": "Queste tariffe valgono per i viaggi da o per la città di Vienna. Da o per l'aeroporto di Vienna la tariffa fissa è di €671 in Classe E, €715 in Classe V e €947 in Classe S.",
  "City routes are priced from or to Vienna city. Rides from or to Vienna Airport can have a different fixed fare. You see it on the route page and in the booking form before you pay.": "I prezzi delle tratte tra città valgono da o per la città di Vienna. I viaggi da o per l'aeroporto di Vienna possono avere un'altra tariffa fissa. La vede nella pagina della tratta e nel modulo di prenotazione prima di pagare.",
  "E-Class €781 · V-Class €833 · S-Class €1,103": "Classe E €781 · Classe V €833 · Classe S €1.103",
- "From €408 per vehicle": "Da €408 a veicolo"
+ "From €408 per vehicle": "Da €408 a veicolo",
+ "Enter your pick-up location": "Inserisca il luogo di partenza",
+ "Enter your drop-off location": "Inserisca la destinazione"
 }

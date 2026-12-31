@@ -993,11 +993,48 @@ async function fetchJsonWithTimeout(url: string): Promise<unknown | null> {
   }
 }
 
+const BOOKING_COUNTRIES = new Set(["at", "de", "hu", "cz", "sk", "it", "si", "ch", "hr"]);
+
+/** A known place typed without its country, for example "Leipzig" for "Leipzig, Germany". */
+function knownPlace(key: string): GeoPoint | null {
+  if (KNOWN_LOCATIONS[key]) return KNOWN_LOCATIONS[key];
+  if (!key || key.includes(",")) return null;
+  const full = Object.keys(KNOWN_LOCATIONS).find((name) => name.startsWith(`${key}, `));
+  return full ? KNOWN_LOCATIONS[full] : null;
+}
+
+/** Second address search. It is used when the first one does not answer. */
+async function geocodePhoton(query: string): Promise<GeoPoint | null> {
+  const url =
+    "https://photon.komoot.io/api/?" +
+    new URLSearchParams({ q: query.trim(), limit: "5", lat: "48.2082", lon: "16.3738", lang: "en" }).toString();
+  const data = (await fetchJsonWithTimeout(url)) as {
+    features?: Array<{ geometry?: { coordinates?: number[] }; properties?: { countrycode?: string } }>;
+  } | null;
+  for (const feature of data?.features ?? []) {
+    const country = (feature.properties?.countrycode || "").toLowerCase();
+    const [lon, lat] = feature.geometry?.coordinates ?? [];
+    if (BOOKING_COUNTRIES.has(country) && Number.isFinite(lat) && Number.isFinite(lon)) {
+      return { lat, lon, country };
+    }
+  }
+  return null;
+}
+
 export async function geocodeNominatim(query: string): Promise<GeoPoint | null> {
   const key = normalizedBookingLocation(query);
-  if (KNOWN_LOCATIONS[key]) {
-    return KNOWN_LOCATIONS[key];
+  const known = knownPlace(key);
+  if (known) return known;
+  const found = await searchAddress(query, key);
+  if (found) return found;
+  // An address with a Vienna postcode is always inside the city, even when no search answers.
+  if (/\b1(?:0[1-9]|1\d|2[0-3])0\b/.test(key) && /\b(?:wien|vienna)\b/.test(key)) {
+    return { lat: 48.2082, lon: 16.3738, country: "at" };
   }
+  return null;
+}
+
+function searchAddress(query: string, key: string): Promise<GeoPoint | null> {
   return pricingCache<GeoPoint>(`geo:${key}`, async () => {
     let q = query.trim();
     const parts = q.split(",").map((p) => p.trim());
@@ -1034,7 +1071,7 @@ export async function geocodeNominatim(query: string): Promise<GeoPoint | null> 
         country,
       };
     }
-    return null;
+    return geocodePhoton(query);
   });
 }
 

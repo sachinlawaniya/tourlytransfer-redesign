@@ -84,7 +84,7 @@ function setMode(m){
   q('.booking-fields').classList.toggle('no-swap',m!=='transfer');
   syncExtraTimeUI(m);
   updateReturn();
-  if(m!=='transfer'&&$('pickup').value==='Vienna Airport (VIE)')$('pickup').value='Vienna City Center';
+  if(m!=='transfer'&&['','Vienna Airport (VIE)'].includes($('pickup').value.trim()))$('pickup').value='Vienna City Center';
 }
 function updateReturn(){
   const show=mode==='transfer'&&q('[name=direction]:checked').value==='return';
@@ -709,16 +709,16 @@ const PAGE_PREFILLS={
   '/budapest/day-lake-balaton':{mode:'hourly',pickup:'Budapest, Hungary (Lake Balaton day trip)',hours:'10'},
   '/budapest/day-eger-wine':{mode:'hourly',pickup:'Budapest, Hungary (Eger day trip)',hours:'10'},
   '/budapest/day-goedoelloe-palace':{mode:'hourly',pickup:'Budapest, Hungary',hours:'5'},
-  '/airport-transfer':{mode:'transfer',pickup:'Vienna Airport (VIE)',drop:'Vienna City Center'},
-  '/services/vienna-airport-transfers':{mode:'transfer',pickup:'Vienna Airport (VIE)',drop:'Vienna City Center'},
+  '/airport-transfer':{mode:'transfer',pickup:'',drop:''},
+  '/services/vienna-airport-transfers':{mode:'transfer',pickup:'',drop:''},
   '/hourly-chauffeur':{mode:'hourly',pickup:'Vienna City Center'},
   '/services/hourly-chauffeur-service-vienna':{mode:'hourly',pickup:'Vienna City Center'},
   '/chauffeur-service':{mode:'hourly',pickup:'Vienna City Center',hours:'3'},
   '/services/vienna-chauffeur-service':{mode:'hourly',pickup:'Vienna City Center',hours:'3'},
   '/corporate-chauffeur':{mode:'hourly',pickup:'Vienna City Center'},
-  '/event-transportation':{mode:'transfer',pickup:'Vienna Airport (VIE)',drop:'Vienna City Center'},
-  '/austria-private-transfers':{mode:'transfer',pickup:'Vienna Airport (VIE)',drop:''},
-  '/services':{mode:'transfer',pickup:'Vienna Airport (VIE)',drop:'Vienna City Center'},
+  '/event-transportation':{mode:'transfer',pickup:'',drop:''},
+  '/austria-private-transfers':{mode:'transfer',pickup:'',drop:''},
+  '/services':{mode:'transfer',pickup:'',drop:''},
   '/vienna-sightseeing-tour':{mode:'tour',tour:'6',pickup:'Vienna City Center'},
   '/hallstatt-day-trip':{mode:'tour',tour:'0',pickup:'Vienna City Center'},
   '/salzburg-day-trip':{mode:'tour',tour:'1',pickup:'Vienna City Center'},

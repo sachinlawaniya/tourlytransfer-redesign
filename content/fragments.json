@@ -34351,7 +34351,7 @@
                                 "attrs": {
                                   "id": "pickup",
                                   "list": "locations",
-                                  "placeholder": "Airport, hotel or address",
+                                  "placeholder": "Enter your pick-up location",
                                   "value": "",
                                   "required": ""
                                 },
@@ -34390,7 +34390,7 @@
                                 "attrs": {
                                   "id": "dropoff",
                                   "list": "locations",
-                                  "placeholder": "Where to?",
+                                  "placeholder": "Enter your drop-off location",
                                   "value": "",
                                   "required": ""
                                 },
@@ -45607,8 +45607,8 @@
                                     "attrs": {
                                       "id": "pickup",
                                       "list": "locations",
-                                      "placeholder": "Airport, hotel or address",
-                                      "value": "Vienna Airport (VIE)",
+                                      "placeholder": "Enter your pick-up location",
+                                      "value": "",
                                       "required": ""
                                     },
                                     "children": []
@@ -45646,8 +45646,8 @@
                                     "attrs": {
                                       "id": "dropoff",
                                       "list": "locations",
-                                      "placeholder": "Where to?",
-                                      "value": "Vienna City Center",
+                                      "placeholder": "Enter your drop-off location",
+                                      "value": "",
                                       "required": ""
                                     },
                                     "children": []
@@ -51328,7 +51328,7 @@
                                 "attrs": {
                                   "id": "pickup",
                                   "list": "locations",
-                                  "placeholder": "Airport, hotel or address",
+                                  "placeholder": "Enter your pick-up location",
                                   "value": "",
                                   "required": ""
                                 },
@@ -51367,7 +51367,7 @@
                                 "attrs": {
                                   "id": "dropoff",
                                   "list": "locations",
-                                  "placeholder": "Where to?",
+                                  "placeholder": "Enter your drop-off location",
                                   "value": "",
                                   "required": ""
                                 },
@@ -57973,7 +57973,7 @@
                                 "attrs": {
                                   "id": "pickup",
                                   "list": "locations",
-                                  "placeholder": "Airport, hotel or address",
+                                  "placeholder": "Enter your pick-up location",
                                   "value": "",
                                   "required": ""
                                 },
@@ -58012,7 +58012,7 @@
                                 "attrs": {
                                   "id": "dropoff",
                                   "list": "locations",
-                                  "placeholder": "Where to?",
+                                  "placeholder": "Enter your drop-off location",
                                   "value": "",
                                   "required": ""
                                 },
@@ -60222,7 +60222,7 @@
                                 "attrs": {
                                   "id": "pickup",
                                   "list": "locations",
-                                  "placeholder": "Airport, hotel or address",
+                                  "placeholder": "Enter your pick-up location",
                                   "value": "",
                                   "required": ""
                                 },
@@ -60261,7 +60261,7 @@
                                 "attrs": {
                                   "id": "dropoff",
                                   "list": "locations",
-                                  "placeholder": "Where to?",
+                                  "placeholder": "Enter your drop-off location",
                                   "value": "",
                                   "required": ""
                                 },
@@ -62420,7 +62420,7 @@
                                 "attrs": {
                                   "id": "pickup",
                                   "list": "locations",
-                                  "placeholder": "Airport, hotel or address",
+                                  "placeholder": "Enter your pick-up location",
                                   "value": "",
                                   "required": ""
                                 },
@@ -62459,7 +62459,7 @@
                                 "attrs": {
                                   "id": "dropoff",
                                   "list": "locations",
-                                  "placeholder": "Where to?",
+                                  "placeholder": "Enter your drop-off location",
                                   "value": "",
                                   "required": ""
                                 },
@@ -64235,7 +64235,7 @@
                                 "attrs": {
                                   "id": "pickup",
                                   "list": "locations",
-                                  "placeholder": "Airport, hotel or address",
+                                  "placeholder": "Enter your pick-up location",
                                   "value": "",
                                   "required": ""
                                 },
@@ -64274,7 +64274,7 @@
                                 "attrs": {
                                   "id": "dropoff",
                                   "list": "locations",
-                                  "placeholder": "Where to?",
+                                  "placeholder": "Enter your drop-off location",
                                   "value": "",
                                   "required": ""
                                 },
@@ -66072,7 +66072,7 @@
                                 "attrs": {
                                   "id": "pickup",
                                   "list": "locations",
-                                  "placeholder": "Airport, hotel or address",
+                                  "placeholder": "Enter your pick-up location",
                                   "value": "",
                                   "required": ""
                                 },
@@ -66111,7 +66111,7 @@
                                 "attrs": {
                                   "id": "dropoff",
                                   "list": "locations",
-                                  "placeholder": "Where to?",
+                                  "placeholder": "Enter your drop-off location",
                                   "value": "",
                                   "required": ""
                                 },
@@ -67893,7 +67893,7 @@
                                 "attrs": {
                                   "id": "pickup",
                                   "list": "locations",
-                                  "placeholder": "Airport, hotel or address",
+                                  "placeholder": "Enter your pick-up location",
                                   "value": "",
                                   "required": ""
                                 },
@@ -67932,7 +67932,7 @@
                                 "attrs": {
                                   "id": "dropoff",
                                   "list": "locations",
-                                  "placeholder": "Where to?",
+                                  "placeholder": "Enter your drop-off location",
                                   "value": "",
                                   "required": ""
                                 },
@@ -73992,7 +73992,7 @@
                                 "attrs": {
                                   "id": "pickup",
                                   "list": "locations",
-                                  "placeholder": "Airport, hotel or address",
+                                  "placeholder": "Enter your pick-up location",
                                   "value": "",
                                   "required": ""
                                 },
@@ -74031,7 +74031,7 @@
                                 "attrs": {
                                   "id": "dropoff",
                                   "list": "locations",
-                                  "placeholder": "Where to?",
+                                  "placeholder": "Enter your drop-off location",
                                   "value": "",
                                   "required": ""
                                 },
@@ -76062,7 +76062,7 @@
                                 "attrs": {
                                   "id": "pickup",
                                   "list": "locations",
-                                  "placeholder": "Airport, hotel or address",
+                                  "placeholder": "Enter your pick-up location",
                                   "value": "",
                                   "required": ""
                                 },
@@ -76101,7 +76101,7 @@
                                 "attrs": {
                                   "id": "dropoff",
                                   "list": "locations",
-                                  "placeholder": "Where to?",
+                                  "placeholder": "Enter your drop-off location",
                                   "value": "",
                                   "required": ""
                                 },
@@ -78166,7 +78166,7 @@
                                 "attrs": {
                                   "id": "pickup",
                                   "list": "locations",
-                                  "placeholder": "Airport, hotel or address",
+                                  "placeholder": "Enter your pick-up location",
                                   "value": "",
                                   "required": ""
                                 },
@@ -78205,7 +78205,7 @@
                                 "attrs": {
                                   "id": "dropoff",
                                   "list": "locations",
-                                  "placeholder": "Where to?",
+                                  "placeholder": "Enter your drop-off location",
                                   "value": "",
                                   "required": ""
                                 },
@@ -79990,7 +79990,7 @@
                                 "attrs": {
                                   "id": "pickup",
                                   "list": "locations",
-                                  "placeholder": "Airport, hotel or address",
+                                  "placeholder": "Enter your pick-up location",
                                   "value": "",
                                   "required": ""
                                 },
@@ -80029,7 +80029,7 @@
                                 "attrs": {
                                   "id": "dropoff",
                                   "list": "locations",
-                                  "placeholder": "Where to?",
+                                  "placeholder": "Enter your drop-off location",
                                   "value": "",
                                   "required": ""
                                 },
@@ -81836,7 +81836,7 @@
                                 "attrs": {
                                   "id": "pickup",
                                   "list": "locations",
-                                  "placeholder": "Airport, hotel or address",
+                                  "placeholder": "Enter your pick-up location",
                                   "value": "",
                                   "required": ""
                                 },
@@ -81875,7 +81875,7 @@
                                 "attrs": {
                                   "id": "dropoff",
                                   "list": "locations",
-                                  "placeholder": "Where to?",
+                                  "placeholder": "Enter your drop-off location",
                                   "value": "",
                                   "required": ""
                                 },
@@ -83682,7 +83682,7 @@
                                 "attrs": {
                                   "id": "pickup",
                                   "list": "locations",
-                                  "placeholder": "Airport, hotel or address",
+                                  "placeholder": "Enter your pick-up location",
                                   "value": "",
                                   "required": ""
                                 },
@@ -83721,7 +83721,7 @@
                                 "attrs": {
                                   "id": "dropoff",
                                   "list": "locations",
-                                  "placeholder": "Where to?",
+                                  "placeholder": "Enter your drop-off location",
                                   "value": "",
                                   "required": ""
                                 },
@@ -86637,7 +86637,7 @@
                                 "attrs": {
                                   "id": "pickup",
                                   "list": "locations",
-                                  "placeholder": "Airport, hotel or address",
+                                  "placeholder": "Enter your pick-up location",
                                   "value": "",
                                   "required": ""
                                 },
@@ -86676,7 +86676,7 @@
                                 "attrs": {
                                   "id": "dropoff",
                                   "list": "locations",
-                                  "placeholder": "Where to?",
+                                  "placeholder": "Enter your drop-off location",
                                   "value": "",
                                   "required": ""
                                 },
@@ -89592,7 +89592,7 @@
                                 "attrs": {
                                   "id": "pickup",
                                   "list": "locations",
-                                  "placeholder": "Airport, hotel or address",
+                                  "placeholder": "Enter your pick-up location",
                                   "value": "",
                                   "required": ""
                                 },
@@ -89631,7 +89631,7 @@
                                 "attrs": {
                                   "id": "dropoff",
                                   "list": "locations",
-                                  "placeholder": "Where to?",
+                                  "placeholder": "Enter your drop-off location",
                                   "value": "",
                                   "required": ""
                                 },
@@ -92547,7 +92547,7 @@
                                 "attrs": {
                                   "id": "pickup",
                                   "list": "locations",
-                                  "placeholder": "Airport, hotel or address",
+                                  "placeholder": "Enter your pick-up location",
                                   "value": "",
                                   "required": ""
                                 },
@@ -92586,7 +92586,7 @@
                                 "attrs": {
                                   "id": "dropoff",
                                   "list": "locations",
-                                  "placeholder": "Where to?",
+                                  "placeholder": "Enter your drop-off location",
                                   "value": "",
                                   "required": ""
                                 },
@@ -95502,7 +95502,7 @@
                                 "attrs": {
                                   "id": "pickup",
                                   "list": "locations",
-                                  "placeholder": "Airport, hotel or address",
+                                  "placeholder": "Enter your pick-up location",
                                   "value": "",
                                   "required": ""
                                 },
@@ -95541,7 +95541,7 @@
                                 "attrs": {
                                   "id": "dropoff",
                                   "list": "locations",
-                                  "placeholder": "Where to?",
+                                  "placeholder": "Enter your drop-off location",
                                   "value": "",
                                   "required": ""
                                 },
@@ -98457,7 +98457,7 @@
                                 "attrs": {
                                   "id": "pickup",
                                   "list": "locations",
-                                  "placeholder": "Airport, hotel or address",
+                                  "placeholder": "Enter your pick-up location",
                                   "value": "",
                                   "required": ""
                                 },
@@ -98496,7 +98496,7 @@
                                 "attrs": {
                                   "id": "dropoff",
                                   "list": "locations",
-                                  "placeholder": "Where to?",
+                                  "placeholder": "Enter your drop-off location",
                                   "value": "",
                                   "required": ""
                                 },
@@ -101412,7 +101412,7 @@
                                 "attrs": {
                                   "id": "pickup",
                                   "list": "locations",
-                                  "placeholder": "Airport, hotel or address",
+                                  "placeholder": "Enter your pick-up location",
                                   "value": "",
                                   "required": ""
                                 },
@@ -101451,7 +101451,7 @@
                                 "attrs": {
                                   "id": "dropoff",
                                   "list": "locations",
-                                  "placeholder": "Where to?",
+                                  "placeholder": "Enter your drop-off location",
                                   "value": "",
                                   "required": ""
                                 },
@@ -104367,7 +104367,7 @@
                                 "attrs": {
                                   "id": "pickup",
                                   "list": "locations",
-                                  "placeholder": "Airport, hotel or address",
+                                  "placeholder": "Enter your pick-up location",
                                   "value": "",
                                   "required": ""
                                 },
@@ -104406,7 +104406,7 @@
                                 "attrs": {
                                   "id": "dropoff",
                                   "list": "locations",
-                                  "placeholder": "Where to?",
+                                  "placeholder": "Enter your drop-off location",
                                   "value": "",
                                   "required": ""
                                 },
@@ -107322,7 +107322,7 @@
                                 "attrs": {
                                   "id": "pickup",
                                   "list": "locations",
-                                  "placeholder": "Airport, hotel or address",
+                                  "placeholder": "Enter your pick-up location",
                                   "value": "",
                                   "required": ""
                                 },
@@ -107361,7 +107361,7 @@
                                 "attrs": {
                                   "id": "dropoff",
                                   "list": "locations",
-                                  "placeholder": "Where to?",
+                                  "placeholder": "Enter your drop-off location",
                                   "value": "",
                                   "required": ""
                                 },
@@ -110277,7 +110277,7 @@
                                 "attrs": {
                                   "id": "pickup",
                                   "list": "locations",
-                                  "placeholder": "Airport, hotel or address",
+                                  "placeholder": "Enter your pick-up location",
                                   "value": "",
                                   "required": ""
                                 },
@@ -110316,7 +110316,7 @@
                                 "attrs": {
                                   "id": "dropoff",
                                   "list": "locations",
-                                  "placeholder": "Where to?",
+                                  "placeholder": "Enter your drop-off location",
                                   "value": "",
                                   "required": ""
                                 },
@@ -113232,7 +113232,7 @@
                                 "attrs": {
                                   "id": "pickup",
                                   "list": "locations",
-                                  "placeholder": "Airport, hotel or address",
+                                  "placeholder": "Enter your pick-up location",
                                   "value": "",
                                   "required": ""
                                 },
@@ -113271,7 +113271,7 @@
                                 "attrs": {
                                   "id": "dropoff",
                                   "list": "locations",
-                                  "placeholder": "Where to?",
+                                  "placeholder": "Enter your drop-off location",
                                   "value": "",
                                   "required": ""
                                 },
@@ -116196,7 +116196,7 @@
                                 "attrs": {
                                   "id": "pickup",
                                   "list": "locations",
-                                  "placeholder": "Airport, hotel or address",
+                                  "placeholder": "Enter your pick-up location",
                                   "value": "",
                                   "required": ""
                                 },
@@ -116235,7 +116235,7 @@
                                 "attrs": {
                                   "id": "dropoff",
                                   "list": "locations",
-                                  "placeholder": "Where to?",
+                                  "placeholder": "Enter your drop-off location",
                                   "value": "",
                                   "required": ""
                                 },
@@ -119151,7 +119151,7 @@
                                 "attrs": {
                                   "id": "pickup",
                                   "list": "locations",
-                                  "placeholder": "Airport, hotel or address",
+                                  "placeholder": "Enter your pick-up location",
                                   "value": "",
                                   "required": ""
                                 },
@@ -119190,7 +119190,7 @@
                                 "attrs": {
                                   "id": "dropoff",
                                   "list": "locations",
-                                  "placeholder": "Where to?",
+                                  "placeholder": "Enter your drop-off location",
                                   "value": "",
                                   "required": ""
                                 },
@@ -122106,7 +122106,7 @@
                                 "attrs": {
                                   "id": "pickup",
                                   "list": "locations",
-                                  "placeholder": "Airport, hotel or address",
+                                  "placeholder": "Enter your pick-up location",
                                   "value": "",
                                   "required": ""
                                 },
@@ -122145,7 +122145,7 @@
                                 "attrs": {
                                   "id": "dropoff",
                                   "list": "locations",
-                                  "placeholder": "Where to?",
+                                  "placeholder": "Enter your drop-off location",
                                   "value": "",
                                   "required": ""
                                 },
@@ -125061,7 +125061,7 @@
                                 "attrs": {
                                   "id": "pickup",
                                   "list": "locations",
-                                  "placeholder": "Airport, hotel or address",
+                                  "placeholder": "Enter your pick-up location",
                                   "value": "",
                                   "required": ""
                                 },
@@ -125100,7 +125100,7 @@
                                 "attrs": {
                                   "id": "dropoff",
                                   "list": "locations",
-                                  "placeholder": "Where to?",
+                                  "placeholder": "Enter your drop-off location",
                                   "value": "",
                                   "required": ""
                                 },
@@ -128016,7 +128016,7 @@
                                 "attrs": {
                                   "id": "pickup",
                                   "list": "locations",
-                                  "placeholder": "Airport, hotel or address",
+                                  "placeholder": "Enter your pick-up location",
                                   "value": "",
                                   "required": ""
                                 },
@@ -128055,7 +128055,7 @@
                                 "attrs": {
                                   "id": "dropoff",
                                   "list": "locations",
-                                  "placeholder": "Where to?",
+                                  "placeholder": "Enter your drop-off location",
                                   "value": "",
                                   "required": ""
                                 },
@@ -130971,7 +130971,7 @@
                                 "attrs": {
                                   "id": "pickup",
                                   "list": "locations",
-                                  "placeholder": "Airport, hotel or address",
+                                  "placeholder": "Enter your pick-up location",
                                   "value": "",
                                   "required": ""
                                 },
@@ -131010,7 +131010,7 @@
                                 "attrs": {
                                   "id": "dropoff",
                                   "list": "locations",
-                                  "placeholder": "Where to?",
+                                  "placeholder": "Enter your drop-off location",
                                   "value": "",
                                   "required": ""
                                 },
@@ -133262,7 +133262,7 @@
                                 "attrs": {
                                   "id": "pickup",
                                   "list": "locations",
-                                  "placeholder": "Airport, hotel or address",
+                                  "placeholder": "Enter your pick-up location",
                                   "value": "",
                                   "required": ""
                                 },
@@ -133301,7 +133301,7 @@
                                 "attrs": {
                                   "id": "dropoff",
                                   "list": "locations",
-                                  "placeholder": "Where to?",
+                                  "placeholder": "Enter your drop-off location",
                                   "value": "",
                                   "required": ""
                                 },
@@ -135553,7 +135553,7 @@
                                 "attrs": {
                                   "id": "pickup",
                                   "list": "locations",
-                                  "placeholder": "Airport, hotel or address",
+                                  "placeholder": "Enter your pick-up location",
                                   "value": "",
                                   "required": ""
                                 },
@@ -135592,7 +135592,7 @@
                                 "attrs": {
                                   "id": "dropoff",
                                   "list": "locations",
-                                  "placeholder": "Where to?",
+                                  "placeholder": "Enter your drop-off location",
                                   "value": "",
                                   "required": ""
                                 },
@@ -137834,7 +137834,7 @@
                                 "attrs": {
                                   "id": "pickup",
                                   "list": "locations",
-                                  "placeholder": "Airport, hotel or address",
+                                  "placeholder": "Enter your pick-up location",
                                   "value": "",
                                   "required": ""
                                 },
@@ -137873,7 +137873,7 @@
                                 "attrs": {
                                   "id": "dropoff",
                                   "list": "locations",
-                                  "placeholder": "Where to?",
+                                  "placeholder": "Enter your drop-off location",
                                   "value": "",
                                   "required": ""
                                 },
@@ -140068,7 +140068,7 @@
                                 "attrs": {
                                   "id": "pickup",
                                   "list": "locations",
-                                  "placeholder": "Airport, hotel or address",
+                                  "placeholder": "Enter your pick-up location",
                                   "value": "",
                                   "required": ""
                                 },
@@ -140107,7 +140107,7 @@
                                 "attrs": {
                                   "id": "dropoff",
                                   "list": "locations",
-                                  "placeholder": "Where to?",
+                                  "placeholder": "Enter your drop-off location",
                                   "value": "",
                                   "required": ""
                                 },
@@ -142358,7 +142358,7 @@
                                 "attrs": {
                                   "id": "pickup",
                                   "list": "locations",
-                                  "placeholder": "Airport, hotel or address",
+                                  "placeholder": "Enter your pick-up location",
                                   "value": "",
                                   "required": ""
                                 },
@@ -142397,7 +142397,7 @@
                                 "attrs": {
                                   "id": "dropoff",
                                   "list": "locations",
-                                  "placeholder": "Where to?",
+                                  "placeholder": "Enter your drop-off location",
                                   "value": "",
                                   "required": ""
                                 },
@@ -144591,7 +144591,7 @@
                                 "attrs": {
                                   "id": "pickup",
                                   "list": "locations",
-                                  "placeholder": "Airport, hotel or address",
+                                  "placeholder": "Enter your pick-up location",
                                   "value": "",
                                   "required": ""
                                 },
@@ -144630,7 +144630,7 @@
                                 "attrs": {
                                   "id": "dropoff",
                                   "list": "locations",
-                                  "placeholder": "Where to?",
+                                  "placeholder": "Enter your drop-off location",
                                   "value": "",
                                   "required": ""
                                 },
@@ -146834,7 +146834,7 @@
                                 "attrs": {
                                   "id": "pickup",
                                   "list": "locations",
-                                  "placeholder": "Airport, hotel or address",
+                                  "placeholder": "Enter your pick-up location",
                                   "value": "",
                                   "required": ""
                                 },
@@ -146873,7 +146873,7 @@
                                 "attrs": {
                                   "id": "dropoff",
                                   "list": "locations",
-                                  "placeholder": "Where to?",
+                                  "placeholder": "Enter your drop-off location",
                                   "value": "",
                                   "required": ""
                                 },
@@ -149848,7 +149848,7 @@
                                 "attrs": {
                                   "id": "pickup",
                                   "list": "locations",
-                                  "placeholder": "Airport, hotel or address",
+                                  "placeholder": "Enter your pick-up location",
                                   "value": "",
                                   "required": ""
                                 },
@@ -149887,7 +149887,7 @@
                                 "attrs": {
                                   "id": "dropoff",
                                   "list": "locations",
-                                  "placeholder": "Where to?",
+                                  "placeholder": "Enter your drop-off location",
                                   "value": "",
                                   "required": ""
                                 },
@@ -152774,7 +152774,7 @@
                                 "attrs": {
                                   "id": "pickup",
                                   "list": "locations",
-                                  "placeholder": "Airport, hotel or address",
+                                  "placeholder": "Enter your pick-up location",
                                   "value": "",
                                   "required": ""
                                 },
@@ -152813,7 +152813,7 @@
                                 "attrs": {
                                   "id": "dropoff",
                                   "list": "locations",
-                                  "placeholder": "Where to?",
+                                  "placeholder": "Enter your drop-off location",
                                   "value": "",
                                   "required": ""
                                 },
@@ -156385,7 +156385,7 @@
                                 "attrs": {
                                   "id": "pickup",
                                   "list": "locations",
-                                  "placeholder": "Airport, hotel or address",
+                                  "placeholder": "Enter your pick-up location",
                                   "value": "",
                                   "required": ""
                                 },
@@ -156424,7 +156424,7 @@
                                 "attrs": {
                                   "id": "dropoff",
                                   "list": "locations",
-                                  "placeholder": "Where to?",
+                                  "placeholder": "Enter your drop-off location",
                                   "value": "",
                                   "required": ""
                                 },
@@ -160042,7 +160042,7 @@
                                 "attrs": {
                                   "id": "pickup",
                                   "list": "locations",
-                                  "placeholder": "Airport, hotel or address",
+                                  "placeholder": "Enter your pick-up location",
                                   "value": "",
                                   "required": ""
                                 },
@@ -160081,7 +160081,7 @@
                                 "attrs": {
                                   "id": "dropoff",
                                   "list": "locations",
-                                  "placeholder": "Where to?",
+                                  "placeholder": "Enter your drop-off location",
                                   "value": "",
                                   "required": ""
                                 },
@@ -163947,7 +163947,7 @@
                                 "attrs": {
                                   "id": "pickup",
                                   "list": "locations",
-                                  "placeholder": "Airport, hotel or address",
+                                  "placeholder": "Enter your pick-up location",
                                   "value": "",
                                   "required": ""
                                 },
@@ -163986,7 +163986,7 @@
                                 "attrs": {
                                   "id": "dropoff",
                                   "list": "locations",
-                                  "placeholder": "Where to?",
+                                  "placeholder": "Enter your drop-off location",
                                   "value": "",
                                   "required": ""
                                 },
@@ -167636,7 +167636,7 @@
                                 "attrs": {
                                   "id": "pickup",
                                   "list": "locations",
-                                  "placeholder": "Airport, hotel or address",
+                                  "placeholder": "Enter your pick-up location",
                                   "value": "",
                                   "required": ""
                                 },
@@ -167675,7 +167675,7 @@
                                 "attrs": {
                                   "id": "dropoff",
                                   "list": "locations",
-                                  "placeholder": "Where to?",
+                                  "placeholder": "Enter your drop-off location",
                                   "value": "",
                                   "required": ""
                                 },
@@ -170909,7 +170909,7 @@
                                 "attrs": {
                                   "id": "pickup",
                                   "list": "locations",
-                                  "placeholder": "Airport, hotel or address",
+                                  "placeholder": "Enter your pick-up location",
                                   "value": "",
                                   "required": ""
                                 },
@@ -170948,7 +170948,7 @@
                                 "attrs": {
                                   "id": "dropoff",
                                   "list": "locations",
-                                  "placeholder": "Where to?",
+                                  "placeholder": "Enter your drop-off location",
                                   "value": "",
                                   "required": ""
                                 },
@@ -174436,7 +174436,7 @@
                                 "attrs": {
                                   "id": "pickup",
                                   "list": "locations",
-                                  "placeholder": "Airport, hotel or address",
+                                  "placeholder": "Enter your pick-up location",
                                   "value": "",
                                   "required": ""
                                 },
@@ -174475,7 +174475,7 @@
                                 "attrs": {
                                   "id": "dropoff",
                                   "list": "locations",
-                                  "placeholder": "Where to?",
+                                  "placeholder": "Enter your drop-off location",
                                   "value": "",
                                   "required": ""
                                 },
@@ -178021,7 +178021,7 @@
                                 "attrs": {
                                   "id": "pickup",
                                   "list": "locations",
-                                  "placeholder": "Airport, hotel or address",
+                                  "placeholder": "Enter your pick-up location",
                                   "value": "",
                                   "required": ""
                                 },
@@ -178060,7 +178060,7 @@
                                 "attrs": {
                                   "id": "dropoff",
                                   "list": "locations",
-                                  "placeholder": "Where to?",
+                                  "placeholder": "Enter your drop-off location",
                                   "value": "",
                                   "required": ""
                                 },
@@ -181523,7 +181523,7 @@
                                 "attrs": {
                                   "id": "pickup",
                                   "list": "locations",
-                                  "placeholder": "Airport, hotel or address",
+                                  "placeholder": "Enter your pick-up location",
                                   "value": "",
                                   "required": ""
                                 },
@@ -181562,7 +181562,7 @@
                                 "attrs": {
                                   "id": "dropoff",
                                   "list": "locations",
-                                  "placeholder": "Where to?",
+                                  "placeholder": "Enter your drop-off location",
                                   "value": "",
                                   "required": ""
                                 },
@@ -184276,7 +184276,7 @@
                                 "attrs": {
                                   "id": "pickup",
                                   "list": "locations",
-                                  "placeholder": "Airport, hotel or address",
+                                  "placeholder": "Enter your pick-up location",
                                   "value": "",
                                   "required": ""
                                 },
@@ -184315,7 +184315,7 @@
                                 "attrs": {
                                   "id": "dropoff",
                                   "list": "locations",
-                                  "placeholder": "Where to?",
+                                  "placeholder": "Enter your drop-off location",
                                   "value": "",
                                   "required": ""
                                 },
@@ -186357,7 +186357,7 @@
                                 "attrs": {
                                   "id": "pickup",
                                   "list": "locations",
-                                  "placeholder": "Airport, hotel or address",
+                                  "placeholder": "Enter your pick-up location",
                                   "value": "",
                                   "required": ""
                                 },
@@ -186396,7 +186396,7 @@
                                 "attrs": {
                                   "id": "dropoff",
                                   "list": "locations",
-                                  "placeholder": "Where to?",
+                                  "placeholder": "Enter your drop-off location",
                                   "value": "",
                                   "required": ""
                                 },
@@ -190298,7 +190298,7 @@
                                 "attrs": {
                                   "id": "pickup",
                                   "list": "locations",
-                                  "placeholder": "Airport, hotel or address",
+                                  "placeholder": "Enter your pick-up location",
                                   "value": "",
                                   "required": ""
                                 },
@@ -190337,7 +190337,7 @@
                                 "attrs": {
                                   "id": "dropoff",
                                   "list": "locations",
-                                  "placeholder": "Where to?",
+                                  "placeholder": "Enter your drop-off location",
                                   "value": "",
                                   "required": ""
                                 },
@@ -193882,7 +193882,7 @@
                                 "attrs": {
                                   "id": "pickup",
                                   "list": "locations",
-                                  "placeholder": "Airport, hotel or address",
+                                  "placeholder": "Enter your pick-up location",
                                   "value": "",
                                   "required": ""
                                 },
@@ -193921,7 +193921,7 @@
                                 "attrs": {
                                   "id": "dropoff",
                                   "list": "locations",
-                                  "placeholder": "Where to?",
+                                  "placeholder": "Enter your drop-off location",
                                   "value": "",
                                   "required": ""
                                 },
@@ -197670,7 +197670,7 @@
                                 "attrs": {
                                   "id": "pickup",
                                   "list": "locations",
-                                  "placeholder": "Airport, hotel or address",
+                                  "placeholder": "Enter your pick-up location",
                                   "value": "",
                                   "required": ""
                                 },
@@ -197709,7 +197709,7 @@
                                 "attrs": {
                                   "id": "dropoff",
                                   "list": "locations",
-                                  "placeholder": "Where to?",
+                                  "placeholder": "Enter your drop-off location",
                                   "value": "",
                                   "required": ""
                                 },
@@ -201470,7 +201470,7 @@
                                 "attrs": {
                                   "id": "pickup",
                                   "list": "locations",
-                                  "placeholder": "Airport, hotel or address",
+                                  "placeholder": "Enter your pick-up location",
                                   "value": "",
                                   "required": ""
                                 },
@@ -201509,7 +201509,7 @@
                                 "attrs": {
                                   "id": "dropoff",
                                   "list": "locations",
-                                  "placeholder": "Where to?",
+                                  "placeholder": "Enter your drop-off location",
                                   "value": "",
                                   "required": ""
                                 },
@@ -204953,7 +204953,7 @@
                                 "attrs": {
                                   "id": "pickup",
                                   "list": "locations",
-                                  "placeholder": "Airport, hotel or address",
+                                  "placeholder": "Enter your pick-up location",
                                   "value": "",
                                   "required": ""
                                 },
@@ -204992,7 +204992,7 @@
                                 "attrs": {
                                   "id": "dropoff",
                                   "list": "locations",
-                                  "placeholder": "Where to?",
+                                  "placeholder": "Enter your drop-off location",
                                   "value": "",
                                   "required": ""
                                 },
@@ -207044,7 +207044,7 @@
                                 "attrs": {
                                   "id": "pickup",
                                   "list": "locations",
-                                  "placeholder": "Airport, hotel or address",
+                                  "placeholder": "Enter your pick-up location",
                                   "value": "",
                                   "required": ""
                                 },
@@ -207083,7 +207083,7 @@
                                 "attrs": {
                                   "id": "dropoff",
                                   "list": "locations",
-                                  "placeholder": "Where to?",
+                                  "placeholder": "Enter your drop-off location",
                                   "value": "",
                                   "required": ""
                                 },
@@ -210878,7 +210878,7 @@
                                 "attrs": {
                                   "id": "pickup",
                                   "list": "locations",
-                                  "placeholder": "Airport, hotel or address",
+                                  "placeholder": "Enter your pick-up location",
                                   "value": "",
                                   "required": ""
                                 },
@@ -210917,7 +210917,7 @@
                                 "attrs": {
                                   "id": "dropoff",
                                   "list": "locations",
-                                  "placeholder": "Where to?",
+                                  "placeholder": "Enter your drop-off location",
                                   "value": "",
                                   "required": ""
                                 },
@@ -214610,7 +214610,7 @@
                                 "attrs": {
                                   "id": "pickup",
                                   "list": "locations",
-                                  "placeholder": "Airport, hotel or address",
+                                  "placeholder": "Enter your pick-up location",
                                   "value": "",
                                   "required": ""
                                 },
@@ -214649,7 +214649,7 @@
                                 "attrs": {
                                   "id": "dropoff",
                                   "list": "locations",
-                                  "placeholder": "Where to?",
+                                  "placeholder": "Enter your drop-off location",
                                   "value": "",
                                   "required": ""
                                 },
@@ -218517,7 +218517,7 @@
                                 "attrs": {
                                   "id": "pickup",
                                   "list": "locations",
-                                  "placeholder": "Airport, hotel or address",
+                                  "placeholder": "Enter your pick-up location",
                                   "value": "",
                                   "required": ""
                                 },
@@ -218556,7 +218556,7 @@
                                 "attrs": {
                                   "id": "dropoff",
                                   "list": "locations",
-                                  "placeholder": "Where to?",
+                                  "placeholder": "Enter your drop-off location",
                                   "value": "",
                                   "required": ""
                                 },
@@ -222308,7 +222308,7 @@
                                 "attrs": {
                                   "id": "pickup",
                                   "list": "locations",
-                                  "placeholder": "Airport, hotel or address",
+                                  "placeholder": "Enter your pick-up location",
                                   "value": "",
                                   "required": ""
                                 },
@@ -222347,7 +222347,7 @@
                                 "attrs": {
                                   "id": "dropoff",
                                   "list": "locations",
-                                  "placeholder": "Where to?",
+                                  "placeholder": "Enter your drop-off location",
                                   "value": "",
                                   "required": ""
                                 },
@@ -225893,7 +225893,7 @@
                                 "attrs": {
                                   "id": "pickup",
                                   "list": "locations",
-                                  "placeholder": "Airport, hotel or address",
+                                  "placeholder": "Enter your pick-up location",
                                   "value": "",
                                   "required": ""
                                 },
@@ -225932,7 +225932,7 @@
                                 "attrs": {
                                   "id": "dropoff",
                                   "list": "locations",
-                                  "placeholder": "Where to?",
+                                  "placeholder": "Enter your drop-off location",
                                   "value": "",
                                   "required": ""
                                 },
@@ -229161,7 +229161,7 @@
                                 "attrs": {
                                   "id": "pickup",
                                   "list": "locations",
-                                  "placeholder": "Airport, hotel or address",
+                                  "placeholder": "Enter your pick-up location",
                                   "value": "",
                                   "required": ""
                                 },
@@ -229200,7 +229200,7 @@
                                 "attrs": {
                                   "id": "dropoff",
                                   "list": "locations",
-                                  "placeholder": "Where to?",
+                                  "placeholder": "Enter your drop-off location",
                                   "value": "",
                                   "required": ""
                                 },
@@ -231459,7 +231459,7 @@
                                 "attrs": {
                                   "id": "pickup",
                                   "list": "locations",
-                                  "placeholder": "Airport, hotel or address",
+                                  "placeholder": "Enter your pick-up location",
                                   "value": "",
                                   "required": ""
                                 },
@@ -231498,7 +231498,7 @@
                                 "attrs": {
                                   "id": "dropoff",
                                   "list": "locations",
-                                  "placeholder": "Where to?",
+                                  "placeholder": "Enter your drop-off location",
                                   "value": "",
                                   "required": ""
                                 },
@@ -234044,7 +234044,7 @@
                                 "attrs": {
                                   "id": "pickup",
                                   "list": "locations",
-                                  "placeholder": "Airport, hotel or address",
+                                  "placeholder": "Enter your pick-up location",
                                   "value": "",
                                   "required": ""
                                 },
@@ -234083,7 +234083,7 @@
                                 "attrs": {
                                   "id": "dropoff",
                                   "list": "locations",
-                                  "placeholder": "Where to?",
+                                  "placeholder": "Enter your drop-off location",
                                   "value": "",
                                   "required": ""
                                 },
@@ -240873,7 +240873,7 @@
                                 "attrs": {
                                   "id": "pickup",
                                   "list": "locations",
-                                  "placeholder": "Airport, hotel or address",
+                                  "placeholder": "Enter your pick-up location",
                                   "value": "",
                                   "required": ""
                                 },
@@ -240912,7 +240912,7 @@
                                 "attrs": {
                                   "id": "dropoff",
                                   "list": "locations",
-                                  "placeholder": "Where to?",
+                                  "placeholder": "Enter your drop-off location",
                                   "value": "",
                                   "required": ""
                                 },
@@ -242896,7 +242896,7 @@
                                 "attrs": {
                                   "id": "pickup",
                                   "list": "locations",
-                                  "placeholder": "Airport, hotel or address",
+                                  "placeholder": "Enter your pick-up location",
                                   "value": "",
                                   "required": ""
                                 },
@@ -242935,7 +242935,7 @@
                                 "attrs": {
                                   "id": "dropoff",
                                   "list": "locations",
-                                  "placeholder": "Where to?",
+                                  "placeholder": "Enter your drop-off location",
                                   "value": "",
                                   "required": ""
                                 },
@@ -245120,7 +245120,7 @@
                                 "attrs": {
                                   "id": "pickup",
                                   "list": "locations",
-                                  "placeholder": "Airport, hotel or address",
+                                  "placeholder": "Enter your pick-up location",
                                   "value": "",
                                   "required": ""
                                 },
@@ -245159,7 +245159,7 @@
                                 "attrs": {
                                   "id": "dropoff",
                                   "list": "locations",
-                                  "placeholder": "Where to?",
+                                  "placeholder": "Enter your drop-off location",
                                   "value": "",
                                   "required": ""
                                 },
@@ -246944,7 +246944,7 @@
                                 "attrs": {
                                   "id": "pickup",
                                   "list": "locations",
-                                  "placeholder": "Airport, hotel or address",
+                                  "placeholder": "Enter your pick-up location",
                                   "value": "",
                                   "required": ""
                                 },
@@ -246983,7 +246983,7 @@
                                 "attrs": {
                                   "id": "dropoff",
                                   "list": "locations",
-                                  "placeholder": "Where to?",
+                                  "placeholder": "Enter your drop-off location",
                                   "value": "",
                                   "required": ""
                                 },
@@ -248790,7 +248790,7 @@
                                 "attrs": {
                                   "id": "pickup",
                                   "list": "locations",
-                                  "placeholder": "Airport, hotel or address",
+                                  "placeholder": "Enter your pick-up location",
                                   "value": "",
                                   "required": ""
                                 },
@@ -248829,7 +248829,7 @@
                                 "attrs": {
                                   "id": "dropoff",
                                   "list": "locations",
-                                  "placeholder": "Where to?",
+                                  "placeholder": "Enter your drop-off location",
                                   "value": "",
                                   "required": ""
                                 },
@@ -250636,7 +250636,7 @@
                                 "attrs": {
                                   "id": "pickup",
                                   "list": "locations",
-                                  "placeholder": "Airport, hotel or address",
+                                  "placeholder": "Enter your pick-up location",
                                   "value": "",
                                   "required": ""
                                 },
@@ -250675,7 +250675,7 @@
                                 "attrs": {
                                   "id": "dropoff",
                                   "list": "locations",
-                                  "placeholder": "Where to?",
+                                  "placeholder": "Enter your drop-off location",
                                   "value": "",
                                   "required": ""
                                 },
@@ -253719,7 +253719,7 @@
                                 "attrs": {
                                   "id": "pickup",
                                   "list": "locations",
-                                  "placeholder": "Airport, hotel or address",
+                                  "placeholder": "Enter your pick-up location",
                                   "value": "",
                                   "required": ""
                                 },
@@ -253758,7 +253758,7 @@
                                 "attrs": {
                                   "id": "dropoff",
                                   "list": "locations",
-                                  "placeholder": "Where to?",
+                                  "placeholder": "Enter your drop-off location",
                                   "value": "",
                                   "required": ""
                                 },
@@ -256811,7 +256811,7 @@
                                 "attrs": {
                                   "id": "pickup",
                                   "list": "locations",
-                                  "placeholder": "Airport, hotel or address",
+                                  "placeholder": "Enter your pick-up location",
                                   "value": "",
                                   "required": ""
                                 },
@@ -256850,7 +256850,7 @@
                                 "attrs": {
                                   "id": "dropoff",
                                   "list": "locations",
-                                  "placeholder": "Where to?",
+                                  "placeholder": "Enter your drop-off location",
                                   "value": "",
                                   "required": ""
                                 },
@@ -259894,7 +259894,7 @@
                                 "attrs": {
                                   "id": "pickup",
                                   "list": "locations",
-                                  "placeholder": "Airport, hotel or address",
+                                  "placeholder": "Enter your pick-up location",
                                   "value": "",
                                   "required": ""
                                 },
@@ -259933,7 +259933,7 @@
                                 "attrs": {
                                   "id": "dropoff",
                                   "list": "locations",
-                                  "placeholder": "Where to?",
+                                  "placeholder": "Enter your drop-off location",
                                   "value": "",
                                   "required": ""
                                 },
@@ -262977,7 +262977,7 @@
                                 "attrs": {
                                   "id": "pickup",
                                   "list": "locations",
-                                  "placeholder": "Airport, hotel or address",
+                                  "placeholder": "Enter your pick-up location",
                                   "value": "",
                                   "required": ""
                                 },
@@ -263016,7 +263016,7 @@
                                 "attrs": {
                                   "id": "dropoff",
                                   "list": "locations",
-                                  "placeholder": "Where to?",
+                                  "placeholder": "Enter your drop-off location",
                                   "value": "",
                                   "required": ""
                                 },
@@ -266060,7 +266060,7 @@
                                 "attrs": {
                                   "id": "pickup",
                                   "list": "locations",
-                                  "placeholder": "Airport, hotel or address",
+                                  "placeholder": "Enter your pick-up location",
                                   "value": "",
                                   "required": ""
                                 },
@@ -266099,7 +266099,7 @@
                                 "attrs": {
                                   "id": "dropoff",
                                   "list": "locations",
-                                  "placeholder": "Where to?",
+                                  "placeholder": "Enter your drop-off location",
                                   "value": "",
                                   "required": ""
                                 },
@@ -269143,7 +269143,7 @@
                                 "attrs": {
                                   "id": "pickup",
                                   "list": "locations",
-                                  "placeholder": "Airport, hotel or address",
+                                  "placeholder": "Enter your pick-up location",
                                   "value": "",
                                   "required": ""
                                 },
@@ -269182,7 +269182,7 @@
                                 "attrs": {
                                   "id": "dropoff",
                                   "list": "locations",
-                                  "placeholder": "Where to?",
+                                  "placeholder": "Enter your drop-off location",
                                   "value": "",
                                   "required": ""
                                 },
@@ -272235,7 +272235,7 @@
                                 "attrs": {
                                   "id": "pickup",
                                   "list": "locations",
-                                  "placeholder": "Airport, hotel or address",
+                                  "placeholder": "Enter your pick-up location",
                                   "value": "",
                                   "required": ""
                                 },
@@ -272274,7 +272274,7 @@
                                 "attrs": {
                                   "id": "dropoff",
                                   "list": "locations",
-                                  "placeholder": "Where to?",
+                                  "placeholder": "Enter your drop-off location",
                                   "value": "",
                                   "required": ""
                                 },
@@ -275318,7 +275318,7 @@
                                 "attrs": {
                                   "id": "pickup",
                                   "list": "locations",
-                                  "placeholder": "Airport, hotel or address",
+                                  "placeholder": "Enter your pick-up location",
                                   "value": "",
                                   "required": ""
                                 },
@@ -275357,7 +275357,7 @@
                                 "attrs": {
                                   "id": "dropoff",
                                   "list": "locations",
-                                  "placeholder": "Where to?",
+                                  "placeholder": "Enter your drop-off location",
                                   "value": "",
                                   "required": ""
                                 },
@@ -278401,7 +278401,7 @@
                                 "attrs": {
                                   "id": "pickup",
                                   "list": "locations",
-                                  "placeholder": "Airport, hotel or address",
+                                  "placeholder": "Enter your pick-up location",
                                   "value": "",
                                   "required": ""
                                 },
@@ -278440,7 +278440,7 @@
                                 "attrs": {
                                   "id": "dropoff",
                                   "list": "locations",
-                                  "placeholder": "Where to?",
+                                  "placeholder": "Enter your drop-off location",
                                   "value": "",
                                   "required": ""
                                 },
@@ -280727,7 +280727,7 @@
                                 "attrs": {
                                   "id": "pickup",
                                   "list": "locations",
-                                  "placeholder": "Airport, hotel or address",
+                                  "placeholder": "Enter your pick-up location",
                                   "value": "",
                                   "required": ""
                                 },
@@ -280766,7 +280766,7 @@
                                 "attrs": {
                                   "id": "dropoff",
                                   "list": "locations",
-                                  "placeholder": "Where to?",
+                                  "placeholder": "Enter your drop-off location",
                                   "value": "",
                                   "required": ""
                                 },
@@ -283027,7 +283027,7 @@
                                 "attrs": {
                                   "id": "pickup",
                                   "list": "locations",
-                                  "placeholder": "Airport, hotel or address",
+                                  "placeholder": "Enter your pick-up location",
                                   "value": "",
                                   "required": ""
                                 },
@@ -283066,7 +283066,7 @@
                                 "attrs": {
                                   "id": "dropoff",
                                   "list": "locations",
-                                  "placeholder": "Where to?",
+                                  "placeholder": "Enter your drop-off location",
                                   "value": "",
                                   "required": ""
                                 },
@@ -285317,7 +285317,7 @@
                                 "attrs": {
                                   "id": "pickup",
                                   "list": "locations",
-                                  "placeholder": "Airport, hotel or address",
+                                  "placeholder": "Enter your pick-up location",
                                   "value": "",
                                   "required": ""
                                 },
@@ -285356,7 +285356,7 @@
                                 "attrs": {
                                   "id": "dropoff",
                                   "list": "locations",
-                                  "placeholder": "Where to?",
+                                  "placeholder": "Enter your drop-off location",
                                   "value": "",
                                   "required": ""
                                 },
