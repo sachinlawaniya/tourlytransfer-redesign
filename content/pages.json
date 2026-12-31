@@ -9650,5 +9650,3245 @@
         }
       ]
     }
+  },
+  "/prague/": {
+    "title": "Chauffeur Service Prague | Private Driver from €55",
+    "description": "Chauffeur service in Prague with a Mercedes-Benz and a private driver. Airport pickup, hourly hire, rides to Vienna, Dresden and Berlin. Fixed price first.",
+    "scripts": [
+      "site.js",
+      "data.js",
+      "app.js"
+    ],
+    "parts": [
+      {
+        "kind": "div",
+        "fragment": "35d7cdf31b1976ee0cd7"
+      },
+      {
+        "kind": "header",
+        "fragment": "38aeb547d855d427204c"
+      },
+      {
+        "kind": "main",
+        "fragment": "9c1fbf4c9150052b0d51"
+      },
+      {
+        "kind": "footer",
+        "fragment": "1642ad044cef9d114ceb"
+      },
+      {
+        "kind": "button",
+        "fragment": "3bf4c051196f05499815"
+      },
+      {
+        "kind": "dialog",
+        "fragment": "adea026a3b8e2b4901fc"
+      },
+      {
+        "kind": "dialog",
+        "fragment": "332b177de40f86ce577d"
+      }
+    ],
+    "schema": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Service",
+          "@id": "https://tourlytransfer.com/prague/#service",
+          "name": "Chauffeur Service in Prague",
+          "serviceType": "Private chauffeur service",
+          "description": "Chauffeur service in Prague with a Mercedes-Benz and a private driver. Airport pickup, hourly hire, rides to Vienna, Dresden and Berlin. Fixed price first.",
+          "url": "https://tourlytransfer.com/prague/",
+          "image": "https://tourlytransfer.com/assets/prague-vltava-old-town.jpg",
+          "provider": {
+            "@type": "LocalBusiness",
+            "@id": "https://tourlytransfer.com/#business",
+            "name": "TourlyTransfer",
+            "url": "https://tourlytransfer.com/",
+            "telephone": "+43 676 6663733",
+            "email": "booking@tourlytransfer.com",
+            "address": {
+              "@type": "PostalAddress",
+              "streetAddress": "Rennbahnweg 27/21",
+              "postalCode": "1220",
+              "addressLocality": "Wien",
+              "addressCountry": "AT"
+            }
+          },
+          "areaServed": {
+            "@type": "City",
+            "name": "Prague"
+          },
+          "offers": [
+            {
+              "@type": "Offer",
+              "name": "Mercedes-Benz E-Class",
+              "price": "55",
+              "priceCurrency": "EUR",
+              "url": "https://tourlytransfer.com/prague/"
+            },
+            {
+              "@type": "Offer",
+              "name": "Mercedes-Benz V-Class",
+              "price": "60",
+              "priceCurrency": "EUR",
+              "url": "https://tourlytransfer.com/prague/"
+            },
+            {
+              "@type": "Offer",
+              "name": "Mercedes-Benz S-Class",
+              "price": "75",
+              "priceCurrency": "EUR",
+              "url": "https://tourlytransfer.com/prague/"
+            }
+          ]
+        },
+        {
+          "@type": "WebPage",
+          "@id": "https://tourlytransfer.com/prague/#webpage",
+          "url": "https://tourlytransfer.com/prague/",
+          "name": "Chauffeur Service Prague | Private Driver from €55",
+          "description": "Chauffeur service in Prague with a Mercedes-Benz and a private driver. Airport pickup, hourly hire, rides to Vienna, Dresden and Berlin. Fixed price first.",
+          "about": {
+            "@id": "https://tourlytransfer.com/prague/#service"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://tourlytransfer.com/prague/#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://tourlytransfer.com/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Prague Chauffeur Service",
+              "item": "https://tourlytransfer.com/prague/"
+            }
+          ]
+        },
+        {
+          "@type": "FAQPage",
+          "@id": "https://tourlytransfer.com/prague/#faq",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "How much does a private driver in Prague cost?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "A ride between the airport and the city starts at €55 per car in an E-Class, €60 in a V-Class and €75 in an S-Class. By the hour you pay from €55, with a minimum of three hours."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Who drives me inside Prague?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Rides that start and end in the Czech Republic, city rides included, are driven by our licensed Czech partner company. You book, pay and message with TourlyTransfer the whole way through."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Can I pay in euros?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. All our prices are in euros. You pay online by card, Apple Pay or Google Pay, or on the day as agreed in your booking."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Do you drive from Prague to Vienna?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. The fixed price is €642 in an E-Class, €685 in a V-Class and €906 in an S-Class. You can stop on the way."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "How many people fit in one car?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "The E-Class and S-Class take up to 3 guests. The V-Class takes up to 7 guests with 6 large bags. For larger groups, ask us for a Sprinter."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Do I need a passport for a ride to Vienna or Dresden?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "The Czech Republic, Austria and Germany are in the Schengen area, but checks do happen, above all on the way to Germany. Always carry a passport or ID card."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Do you offer child seats?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. Child seats and boosters cost €10 each. Tell us the age of each child when you book."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Do I need a rental car in Prague?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Not for the city. Parking in the centre is mostly for residents, and the trams are good. For trips outside the city, a car with a driver saves you the parking and the way back after a beer."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Can I change my pickup time after booking?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. Send us the new time on WhatsApp or by email as early as you can, and we confirm the change."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Do you pick up at the river cruise ships?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. Many Danube cruises start or end in Passau, Vilshofen or Nuremberg. Send us the name of your ship, and we find the right pier."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Is it usual to tip a chauffeur in the Czech Republic?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "It is welcome but never expected. Many guests round up the amount or give around 10 percent for good service."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "/prague/airport-chauffeur/": {
+    "title": "Prague Airport Chauffeur with Meet and Greet | from €55",
+    "description": "Your chauffeur meets you at Prague Airport in Terminal 1 or 2 with a name board. Flight tracking, 60 minutes of free waiting and a fixed price from €55 per car.",
+    "scripts": [
+      "site.js",
+      "data.js",
+      "app.js"
+    ],
+    "parts": [
+      {
+        "kind": "div",
+        "fragment": "35d7cdf31b1976ee0cd7"
+      },
+      {
+        "kind": "header",
+        "fragment": "38aeb547d855d427204c"
+      },
+      {
+        "kind": "main",
+        "fragment": "4ad73f46ec05024db204"
+      },
+      {
+        "kind": "footer",
+        "fragment": "1642ad044cef9d114ceb"
+      },
+      {
+        "kind": "button",
+        "fragment": "3bf4c051196f05499815"
+      },
+      {
+        "kind": "dialog",
+        "fragment": "adea026a3b8e2b4901fc"
+      },
+      {
+        "kind": "dialog",
+        "fragment": "332b177de40f86ce577d"
+      }
+    ],
+    "schema": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Service",
+          "@id": "https://tourlytransfer.com/prague/airport-chauffeur/#service",
+          "name": "Prague Airport Chauffeur with Meet and Greet",
+          "serviceType": "Private chauffeur service",
+          "description": "Your chauffeur meets you at Prague Airport in Terminal 1 or 2 with a name board. Flight tracking, 60 minutes of free waiting and a fixed price from €55 per car.",
+          "url": "https://tourlytransfer.com/prague/airport-chauffeur/",
+          "image": "https://tourlytransfer.com/assets/prague-airport-terminal.jpg",
+          "provider": {
+            "@type": "LocalBusiness",
+            "@id": "https://tourlytransfer.com/#business",
+            "name": "TourlyTransfer",
+            "url": "https://tourlytransfer.com/",
+            "telephone": "+43 676 6663733",
+            "email": "booking@tourlytransfer.com",
+            "address": {
+              "@type": "PostalAddress",
+              "streetAddress": "Rennbahnweg 27/21",
+              "postalCode": "1220",
+              "addressLocality": "Wien",
+              "addressCountry": "AT"
+            }
+          },
+          "areaServed": {
+            "@type": "City",
+            "name": "Prague"
+          },
+          "offers": [
+            {
+              "@type": "Offer",
+              "name": "Mercedes-Benz E-Class",
+              "price": "55",
+              "priceCurrency": "EUR",
+              "url": "https://tourlytransfer.com/prague/airport-chauffeur/"
+            },
+            {
+              "@type": "Offer",
+              "name": "Mercedes-Benz V-Class",
+              "price": "60",
+              "priceCurrency": "EUR",
+              "url": "https://tourlytransfer.com/prague/airport-chauffeur/"
+            },
+            {
+              "@type": "Offer",
+              "name": "Mercedes-Benz S-Class",
+              "price": "75",
+              "priceCurrency": "EUR",
+              "url": "https://tourlytransfer.com/prague/airport-chauffeur/"
+            }
+          ]
+        },
+        {
+          "@type": "WebPage",
+          "@id": "https://tourlytransfer.com/prague/airport-chauffeur/#webpage",
+          "url": "https://tourlytransfer.com/prague/airport-chauffeur/",
+          "name": "Prague Airport Chauffeur with Meet and Greet | from €55",
+          "description": "Your chauffeur meets you at Prague Airport in Terminal 1 or 2 with a name board. Flight tracking, 60 minutes of free waiting and a fixed price from €55 per car.",
+          "about": {
+            "@id": "https://tourlytransfer.com/prague/airport-chauffeur/#service"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://tourlytransfer.com/prague/airport-chauffeur/#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://tourlytransfer.com/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Prague Chauffeur Service",
+              "item": "https://tourlytransfer.com/prague/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Airport Chauffeur",
+              "item": "https://tourlytransfer.com/prague/airport-chauffeur/"
+            }
+          ]
+        },
+        {
+          "@type": "FAQPage",
+          "@id": "https://tourlytransfer.com/prague/airport-chauffeur/#faq",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "Where will my chauffeur meet me at Prague Airport?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "In the arrivals hall of your terminal, after baggage claim and customs. Your chauffeur holds a board with your name."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "How long is the ride from Prague Airport to the centre?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Usually 30 to 40 minutes. Late in the evening it is quicker, on weekday mornings it can take longer."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Is there a train from Prague Airport to the city?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Not yet. You can take trolleybus 59 and change to the metro, which is cheap but awkward with large bags. A car takes you to the door."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Who is the driver?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Rides that start and end in the Czech Republic, city rides included, are driven by our licensed Czech partner company. You book, pay and message with TourlyTransfer the whole way through."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "How early should I leave for my flight home?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Tell us your flight time, and we suggest a pickup time. Most guests plan to be at the airport two to three hours before departure."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "/prague/transfers-with-stops/": {
+    "title": "Private Driver from Prague with Stops | Krumlov, Dresden",
+    "description": "Leave Prague with a private driver and stop on the way. Český Krumlov, Kutná Hora, Dresden or Plzeň, with your luggage in the car and one fixed price.",
+    "scripts": [
+      "site.js",
+      "data.js",
+      "app.js"
+    ],
+    "parts": [
+      {
+        "kind": "div",
+        "fragment": "35d7cdf31b1976ee0cd7"
+      },
+      {
+        "kind": "header",
+        "fragment": "38aeb547d855d427204c"
+      },
+      {
+        "kind": "main",
+        "fragment": "77e10a9293814b72c18d"
+      },
+      {
+        "kind": "footer",
+        "fragment": "1642ad044cef9d114ceb"
+      },
+      {
+        "kind": "button",
+        "fragment": "3bf4c051196f05499815"
+      },
+      {
+        "kind": "dialog",
+        "fragment": "adea026a3b8e2b4901fc"
+      },
+      {
+        "kind": "dialog",
+        "fragment": "332b177de40f86ce577d"
+      }
+    ],
+    "schema": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Service",
+          "@id": "https://tourlytransfer.com/prague/transfers-with-stops/#service",
+          "name": "Leave Prague and Stop on the Way",
+          "serviceType": "Private chauffeur service",
+          "description": "Leave Prague with a private driver and stop on the way. Český Krumlov, Kutná Hora, Dresden or Plzeň, with your luggage in the car and one fixed price.",
+          "url": "https://tourlytransfer.com/prague/transfers-with-stops/",
+          "image": "https://tourlytransfer.com/assets/cesky-krumlov-castle.jpg",
+          "provider": {
+            "@type": "LocalBusiness",
+            "@id": "https://tourlytransfer.com/#business",
+            "name": "TourlyTransfer",
+            "url": "https://tourlytransfer.com/",
+            "telephone": "+43 676 6663733",
+            "email": "booking@tourlytransfer.com",
+            "address": {
+              "@type": "PostalAddress",
+              "streetAddress": "Rennbahnweg 27/21",
+              "postalCode": "1220",
+              "addressLocality": "Wien",
+              "addressCountry": "AT"
+            }
+          },
+          "areaServed": {
+            "@type": "City",
+            "name": "Prague"
+          },
+          "offers": [
+            {
+              "@type": "Offer",
+              "name": "Mercedes-Benz E-Class",
+              "price": "642",
+              "priceCurrency": "EUR",
+              "url": "https://tourlytransfer.com/prague/transfers-with-stops/"
+            },
+            {
+              "@type": "Offer",
+              "name": "Mercedes-Benz V-Class",
+              "price": "685",
+              "priceCurrency": "EUR",
+              "url": "https://tourlytransfer.com/prague/transfers-with-stops/"
+            },
+            {
+              "@type": "Offer",
+              "name": "Mercedes-Benz S-Class",
+              "price": "906",
+              "priceCurrency": "EUR",
+              "url": "https://tourlytransfer.com/prague/transfers-with-stops/"
+            }
+          ]
+        },
+        {
+          "@type": "WebPage",
+          "@id": "https://tourlytransfer.com/prague/transfers-with-stops/#webpage",
+          "url": "https://tourlytransfer.com/prague/transfers-with-stops/",
+          "name": "Private Driver from Prague with Stops | Krumlov, Dresden",
+          "description": "Leave Prague with a private driver and stop on the way. Český Krumlov, Kutná Hora, Dresden or Plzeň, with your luggage in the car and one fixed price.",
+          "about": {
+            "@id": "https://tourlytransfer.com/prague/transfers-with-stops/#service"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://tourlytransfer.com/prague/transfers-with-stops/#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://tourlytransfer.com/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Prague Chauffeur Service",
+              "item": "https://tourlytransfer.com/prague/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Transfers with a Stop",
+              "item": "https://tourlytransfer.com/prague/transfers-with-stops/"
+            }
+          ]
+        },
+        {
+          "@type": "FAQPage",
+          "@id": "https://tourlytransfer.com/prague/transfers-with-stops/#faq",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "Can I visit Český Krumlov on the way from Prague to Salzburg?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. It is the stop our guests like most on this route. Leave Prague at 8:00, spend three hours in Český Krumlov and reach Salzburg in the late afternoon."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "How much extra does a stop cost?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "It depends on the detour and on how long you stay. Send us your stops, and you get one fixed price before you book."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Is my luggage safe while I walk around?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Your bags stay locked in the car. Please keep passports, medicine and valuables with you."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Can I make the same trip from Vienna to Prague?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. The price and the stops work in both directions."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "How many stops are possible in one day?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "One long stop or two short ones. With more, you see car parks instead of towns."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "/prague/hourly-chauffeur/": {
+    "title": "Hourly Chauffeur Prague | €55 per Hour, 3 Hours Minimum",
+    "description": "Hire a chauffeur by the hour in Prague. €55 per hour in an E-Class, 20 km included per hour, 3 hours minimum. One car for meetings, sights and dinner.",
+    "scripts": [
+      "site.js",
+      "data.js",
+      "app.js"
+    ],
+    "parts": [
+      {
+        "kind": "div",
+        "fragment": "35d7cdf31b1976ee0cd7"
+      },
+      {
+        "kind": "header",
+        "fragment": "38aeb547d855d427204c"
+      },
+      {
+        "kind": "main",
+        "fragment": "2907b0fc9fb28d0cc0e6"
+      },
+      {
+        "kind": "footer",
+        "fragment": "1642ad044cef9d114ceb"
+      },
+      {
+        "kind": "button",
+        "fragment": "3bf4c051196f05499815"
+      },
+      {
+        "kind": "dialog",
+        "fragment": "adea026a3b8e2b4901fc"
+      },
+      {
+        "kind": "dialog",
+        "fragment": "332b177de40f86ce577d"
+      }
+    ],
+    "schema": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Service",
+          "@id": "https://tourlytransfer.com/prague/hourly-chauffeur/#service",
+          "name": "Hourly Chauffeur in Prague",
+          "serviceType": "Private chauffeur service",
+          "description": "Hire a chauffeur by the hour in Prague. €55 per hour in an E-Class, 20 km included per hour, 3 hours minimum. One car for meetings, sights and dinner.",
+          "url": "https://tourlytransfer.com/prague/hourly-chauffeur/",
+          "image": "https://tourlytransfer.com/assets/prague-national-theatre-river.jpg",
+          "provider": {
+            "@type": "LocalBusiness",
+            "@id": "https://tourlytransfer.com/#business",
+            "name": "TourlyTransfer",
+            "url": "https://tourlytransfer.com/",
+            "telephone": "+43 676 6663733",
+            "email": "booking@tourlytransfer.com",
+            "address": {
+              "@type": "PostalAddress",
+              "streetAddress": "Rennbahnweg 27/21",
+              "postalCode": "1220",
+              "addressLocality": "Wien",
+              "addressCountry": "AT"
+            }
+          },
+          "areaServed": {
+            "@type": "City",
+            "name": "Prague"
+          },
+          "offers": [
+            {
+              "@type": "Offer",
+              "name": "Mercedes-Benz E-Class",
+              "price": "165",
+              "priceCurrency": "EUR",
+              "url": "https://tourlytransfer.com/prague/hourly-chauffeur/"
+            },
+            {
+              "@type": "Offer",
+              "name": "Mercedes-Benz V-Class",
+              "price": "195",
+              "priceCurrency": "EUR",
+              "url": "https://tourlytransfer.com/prague/hourly-chauffeur/"
+            },
+            {
+              "@type": "Offer",
+              "name": "Mercedes-Benz S-Class",
+              "price": "255",
+              "priceCurrency": "EUR",
+              "url": "https://tourlytransfer.com/prague/hourly-chauffeur/"
+            }
+          ]
+        },
+        {
+          "@type": "WebPage",
+          "@id": "https://tourlytransfer.com/prague/hourly-chauffeur/#webpage",
+          "url": "https://tourlytransfer.com/prague/hourly-chauffeur/",
+          "name": "Hourly Chauffeur Prague | €55 per Hour, 3 Hours Minimum",
+          "description": "Hire a chauffeur by the hour in Prague. €55 per hour in an E-Class, 20 km included per hour, 3 hours minimum. One car for meetings, sights and dinner.",
+          "about": {
+            "@id": "https://tourlytransfer.com/prague/hourly-chauffeur/#service"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://tourlytransfer.com/prague/hourly-chauffeur/#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://tourlytransfer.com/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Prague Chauffeur Service",
+              "item": "https://tourlytransfer.com/prague/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Hourly Chauffeur",
+              "item": "https://tourlytransfer.com/prague/hourly-chauffeur/"
+            }
+          ]
+        },
+        {
+          "@type": "FAQPage",
+          "@id": "https://tourlytransfer.com/prague/hourly-chauffeur/#faq",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "What is the minimum booking for an hourly chauffeur in Prague?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Three hours. In an E-Class that is €165 with 60 km included."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Does the driver wait for me?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. The car and the driver are yours for the time you book, and waiting is part of the price."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Who drives me inside Prague?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Rides that start and end in the Czech Republic, city rides included, are driven by our licensed Czech partner company. You book, pay and message with TourlyTransfer the whole way through."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Can the car stop at Charles Bridge?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Not on the bridge, it is for people on foot. We stop a few minutes away on either side and agree on where to meet you."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Can I leave the city with an hourly booking?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. Each hour includes 20 km, so eight hours cover 160 km. If your plan is longer, we send you a fixed price for the day."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "/prague/business-event-chauffeur/": {
+    "title": "Limousine Service Prague for Business and Events",
+    "description": "Limousine service in Prague for congresses, roadshows and events. Drivers for managers, speakers and teams, planned from one list and billed on one invoice.",
+    "scripts": [
+      "site.js",
+      "data.js",
+      "app.js"
+    ],
+    "parts": [
+      {
+        "kind": "div",
+        "fragment": "35d7cdf31b1976ee0cd7"
+      },
+      {
+        "kind": "header",
+        "fragment": "38aeb547d855d427204c"
+      },
+      {
+        "kind": "main",
+        "fragment": "5b270657329cc4161596"
+      },
+      {
+        "kind": "footer",
+        "fragment": "1642ad044cef9d114ceb"
+      },
+      {
+        "kind": "button",
+        "fragment": "3bf4c051196f05499815"
+      },
+      {
+        "kind": "dialog",
+        "fragment": "adea026a3b8e2b4901fc"
+      },
+      {
+        "kind": "dialog",
+        "fragment": "332b177de40f86ce577d"
+      }
+    ],
+    "schema": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Service",
+          "@id": "https://tourlytransfer.com/prague/business-event-chauffeur/#service",
+          "name": "Limousine Service in Prague for Business and Events",
+          "serviceType": "Private chauffeur service",
+          "description": "Limousine service in Prague for congresses, roadshows and events. Drivers for managers, speakers and teams, planned from one list and billed on one invoice.",
+          "url": "https://tourlytransfer.com/prague/business-event-chauffeur/",
+          "image": "https://tourlytransfer.com/assets/prague-congress-centre.jpg",
+          "provider": {
+            "@type": "LocalBusiness",
+            "@id": "https://tourlytransfer.com/#business",
+            "name": "TourlyTransfer",
+            "url": "https://tourlytransfer.com/",
+            "telephone": "+43 676 6663733",
+            "email": "booking@tourlytransfer.com",
+            "address": {
+              "@type": "PostalAddress",
+              "streetAddress": "Rennbahnweg 27/21",
+              "postalCode": "1220",
+              "addressLocality": "Wien",
+              "addressCountry": "AT"
+            }
+          },
+          "areaServed": {
+            "@type": "City",
+            "name": "Prague"
+          },
+          "offers": [
+            {
+              "@type": "Offer",
+              "name": "Mercedes-Benz E-Class",
+              "price": "165",
+              "priceCurrency": "EUR",
+              "url": "https://tourlytransfer.com/prague/business-event-chauffeur/"
+            },
+            {
+              "@type": "Offer",
+              "name": "Mercedes-Benz V-Class",
+              "price": "195",
+              "priceCurrency": "EUR",
+              "url": "https://tourlytransfer.com/prague/business-event-chauffeur/"
+            },
+            {
+              "@type": "Offer",
+              "name": "Mercedes-Benz S-Class",
+              "price": "255",
+              "priceCurrency": "EUR",
+              "url": "https://tourlytransfer.com/prague/business-event-chauffeur/"
+            }
+          ]
+        },
+        {
+          "@type": "WebPage",
+          "@id": "https://tourlytransfer.com/prague/business-event-chauffeur/#webpage",
+          "url": "https://tourlytransfer.com/prague/business-event-chauffeur/",
+          "name": "Limousine Service Prague for Business and Events",
+          "description": "Limousine service in Prague for congresses, roadshows and events. Drivers for managers, speakers and teams, planned from one list and billed on one invoice.",
+          "about": {
+            "@id": "https://tourlytransfer.com/prague/business-event-chauffeur/#service"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://tourlytransfer.com/prague/business-event-chauffeur/#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://tourlytransfer.com/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Prague Chauffeur Service",
+              "item": "https://tourlytransfer.com/prague/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Business and Events",
+              "item": "https://tourlytransfer.com/prague/business-event-chauffeur/"
+            }
+          ]
+        },
+        {
+          "@type": "FAQPage",
+          "@id": "https://tourlytransfer.com/prague/business-event-chauffeur/#faq",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "Can our company pay by invoice?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. Every invoice shows Austrian VAT details. Regular corporate clients can ask for one monthly invoice."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "How many cars can you arrange at once?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "That depends on the date. Send us the number of guests and the schedule early, and we confirm what we can plan before you decide."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Who drives our guests inside Prague?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Rides that start and end in the Czech Republic, city rides included, are driven by our licensed Czech partner company. You book, pay and message with TourlyTransfer the whole way through."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Can we change names or times after booking?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. Send changes to your contact person on WhatsApp or by email. Free cancellation is possible up to 24 hours before pickup."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Do you work with hotels and event agencies?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. You stay in contact with your guests, and we send you one plan and one invoice."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "/prague/private-driver-for-a-day/": {
+    "title": "Private Driver for a Day in Prague | Castles, Kutná Hora",
+    "description": "Hire a private driver for a day in Prague from €440. Kutná Hora, Karlštejn, Terezín or Bohemian Switzerland, with your own car and your own timetable.",
+    "scripts": [
+      "site.js",
+      "data.js",
+      "app.js"
+    ],
+    "parts": [
+      {
+        "kind": "div",
+        "fragment": "35d7cdf31b1976ee0cd7"
+      },
+      {
+        "kind": "header",
+        "fragment": "38aeb547d855d427204c"
+      },
+      {
+        "kind": "main",
+        "fragment": "6a488140ac5d485f722a"
+      },
+      {
+        "kind": "footer",
+        "fragment": "1642ad044cef9d114ceb"
+      },
+      {
+        "kind": "button",
+        "fragment": "3bf4c051196f05499815"
+      },
+      {
+        "kind": "dialog",
+        "fragment": "adea026a3b8e2b4901fc"
+      },
+      {
+        "kind": "dialog",
+        "fragment": "332b177de40f86ce577d"
+      }
+    ],
+    "schema": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Service",
+          "@id": "https://tourlytransfer.com/prague/private-driver-for-a-day/#service",
+          "name": "Private Driver for a Day in Prague",
+          "serviceType": "Private chauffeur service",
+          "description": "Hire a private driver for a day in Prague from €440. Kutná Hora, Karlštejn, Terezín or Bohemian Switzerland, with your own car and your own timetable.",
+          "url": "https://tourlytransfer.com/prague/private-driver-for-a-day/",
+          "image": "https://tourlytransfer.com/assets/karlstejn-castle.jpg",
+          "provider": {
+            "@type": "LocalBusiness",
+            "@id": "https://tourlytransfer.com/#business",
+            "name": "TourlyTransfer",
+            "url": "https://tourlytransfer.com/",
+            "telephone": "+43 676 6663733",
+            "email": "booking@tourlytransfer.com",
+            "address": {
+              "@type": "PostalAddress",
+              "streetAddress": "Rennbahnweg 27/21",
+              "postalCode": "1220",
+              "addressLocality": "Wien",
+              "addressCountry": "AT"
+            }
+          },
+          "areaServed": {
+            "@type": "City",
+            "name": "Prague"
+          },
+          "offers": [
+            {
+              "@type": "Offer",
+              "name": "Mercedes-Benz E-Class",
+              "price": "440",
+              "priceCurrency": "EUR",
+              "url": "https://tourlytransfer.com/prague/private-driver-for-a-day/"
+            },
+            {
+              "@type": "Offer",
+              "name": "Mercedes-Benz V-Class",
+              "price": "520",
+              "priceCurrency": "EUR",
+              "url": "https://tourlytransfer.com/prague/private-driver-for-a-day/"
+            },
+            {
+              "@type": "Offer",
+              "name": "Mercedes-Benz S-Class",
+              "price": "680",
+              "priceCurrency": "EUR",
+              "url": "https://tourlytransfer.com/prague/private-driver-for-a-day/"
+            }
+          ]
+        },
+        {
+          "@type": "WebPage",
+          "@id": "https://tourlytransfer.com/prague/private-driver-for-a-day/#webpage",
+          "url": "https://tourlytransfer.com/prague/private-driver-for-a-day/",
+          "name": "Private Driver for a Day in Prague | Castles, Kutná Hora",
+          "description": "Hire a private driver for a day in Prague from €440. Kutná Hora, Karlštejn, Terezín or Bohemian Switzerland, with your own car and your own timetable.",
+          "about": {
+            "@id": "https://tourlytransfer.com/prague/private-driver-for-a-day/#service"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://tourlytransfer.com/prague/private-driver-for-a-day/#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://tourlytransfer.com/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Prague Chauffeur Service",
+              "item": "https://tourlytransfer.com/prague/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Private Driver for a Day",
+              "item": "https://tourlytransfer.com/prague/private-driver-for-a-day/"
+            }
+          ]
+        },
+        {
+          "@type": "FAQPage",
+          "@id": "https://tourlytransfer.com/prague/private-driver-for-a-day/#faq",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "How much is a private driver for a day in Prague?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Eight hours start at €440 per car in an E-Class with 160 km included. If you want to go further, we send you a fixed price for your route."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Which day trip from Prague is the best for a first visit?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Kutná Hora. The drive is short, the cathedral is one of the finest in the country, and the old town is quiet compared to Prague."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Is the driver also a tour guide?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "No. Your driver knows the area and helps with practical questions. For guided visits we can arrange a licensed guide on request."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Who drives me on a day out in the Czech Republic?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Rides that start and end in the Czech Republic, city rides included, are driven by our licensed Czech partner company. You book, pay and message with TourlyTransfer the whole way through."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Can I end the day in Vienna or Dresden instead of Prague?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. Tell us your plan, and we price it as one trip with stops."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "/prague/driver-to-vienna/": {
+    "title": "Private Driver from Prague to Vienna | 3h 30m, €642",
+    "description": "From Prague to Vienna with your own driver for a fixed €642 per car. 330 km through Moravia, with stops in Kutná Hora, Brno or Mikulov on the way.",
+    "scripts": [
+      "site.js",
+      "data.js",
+      "app.js"
+    ],
+    "parts": [
+      {
+        "kind": "div",
+        "fragment": "35d7cdf31b1976ee0cd7"
+      },
+      {
+        "kind": "header",
+        "fragment": "38aeb547d855d427204c"
+      },
+      {
+        "kind": "main",
+        "fragment": "34da887282b30ecd8940"
+      },
+      {
+        "kind": "footer",
+        "fragment": "1642ad044cef9d114ceb"
+      },
+      {
+        "kind": "button",
+        "fragment": "3bf4c051196f05499815"
+      },
+      {
+        "kind": "dialog",
+        "fragment": "adea026a3b8e2b4901fc"
+      },
+      {
+        "kind": "dialog",
+        "fragment": "332b177de40f86ce577d"
+      }
+    ],
+    "schema": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Service",
+          "@id": "https://tourlytransfer.com/prague/driver-to-vienna/#service",
+          "name": "From Prague to Vienna with Your Own Driver",
+          "serviceType": "Private chauffeur service",
+          "description": "From Prague to Vienna with your own driver for a fixed €642 per car. 330 km through Moravia, with stops in Kutná Hora, Brno or Mikulov on the way.",
+          "url": "https://tourlytransfer.com/prague/driver-to-vienna/",
+          "image": "https://tourlytransfer.com/assets/vienna-karlskirche.jpg",
+          "provider": {
+            "@type": "LocalBusiness",
+            "@id": "https://tourlytransfer.com/#business",
+            "name": "TourlyTransfer",
+            "url": "https://tourlytransfer.com/",
+            "telephone": "+43 676 6663733",
+            "email": "booking@tourlytransfer.com",
+            "address": {
+              "@type": "PostalAddress",
+              "streetAddress": "Rennbahnweg 27/21",
+              "postalCode": "1220",
+              "addressLocality": "Wien",
+              "addressCountry": "AT"
+            }
+          },
+          "areaServed": {
+            "@type": "City",
+            "name": "Prague"
+          },
+          "offers": [
+            {
+              "@type": "Offer",
+              "name": "Mercedes-Benz E-Class",
+              "price": "642",
+              "priceCurrency": "EUR",
+              "url": "https://tourlytransfer.com/prague/driver-to-vienna/"
+            },
+            {
+              "@type": "Offer",
+              "name": "Mercedes-Benz V-Class",
+              "price": "685",
+              "priceCurrency": "EUR",
+              "url": "https://tourlytransfer.com/prague/driver-to-vienna/"
+            },
+            {
+              "@type": "Offer",
+              "name": "Mercedes-Benz S-Class",
+              "price": "906",
+              "priceCurrency": "EUR",
+              "url": "https://tourlytransfer.com/prague/driver-to-vienna/"
+            }
+          ]
+        },
+        {
+          "@type": "WebPage",
+          "@id": "https://tourlytransfer.com/prague/driver-to-vienna/#webpage",
+          "url": "https://tourlytransfer.com/prague/driver-to-vienna/",
+          "name": "Private Driver from Prague to Vienna | 3h 30m, €642",
+          "description": "From Prague to Vienna with your own driver for a fixed €642 per car. 330 km through Moravia, with stops in Kutná Hora, Brno or Mikulov on the way.",
+          "about": {
+            "@id": "https://tourlytransfer.com/prague/driver-to-vienna/#service"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://tourlytransfer.com/prague/driver-to-vienna/#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://tourlytransfer.com/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Prague Chauffeur Service",
+              "item": "https://tourlytransfer.com/prague/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Vienna",
+              "item": "https://tourlytransfer.com/prague/driver-to-vienna/"
+            }
+          ]
+        },
+        {
+          "@type": "FAQPage",
+          "@id": "https://tourlytransfer.com/prague/driver-to-vienna/#faq",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "How long does it take to drive from Prague to Vienna?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "About 3 hours and 30 minutes for 330 km. With a visit to Kutná Hora plan seven hours."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Can we see Český Krumlov on the way to Vienna?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes, but it is a longer way round. Leave at 8:00, spend three hours there and reach Vienna in the late afternoon. We send you one price for the day."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Is a private driver worth it compared to the train?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "The train is good if you travel light and stay near the stations. For three or more people, a lot of luggage or a stop on the way, the car is the better choice."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Do you also drive from Prague Airport to Vienna?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes, for the same fixed price. Your driver meets you in arrivals with a name board."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "/prague/driver-to-cesky-krumlov/": {
+    "title": "Prague to Český Krumlov by Private Driver | from €430",
+    "description": "Private driver from Prague to Český Krumlov in 2h 10m. Where the car stops, the best stops on the way, day trip or overnight, and prices from €430.",
+    "scripts": [
+      "site.js",
+      "data.js",
+      "app.js"
+    ],
+    "parts": [
+      {
+        "kind": "div",
+        "fragment": "35d7cdf31b1976ee0cd7"
+      },
+      {
+        "kind": "header",
+        "fragment": "38aeb547d855d427204c"
+      },
+      {
+        "kind": "main",
+        "fragment": "a508d7cc31c48a96c71c"
+      },
+      {
+        "kind": "footer",
+        "fragment": "1642ad044cef9d114ceb"
+      },
+      {
+        "kind": "button",
+        "fragment": "3bf4c051196f05499815"
+      },
+      {
+        "kind": "dialog",
+        "fragment": "adea026a3b8e2b4901fc"
+      },
+      {
+        "kind": "dialog",
+        "fragment": "332b177de40f86ce577d"
+      }
+    ],
+    "schema": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Service",
+          "@id": "https://tourlytransfer.com/prague/driver-to-cesky-krumlov/#service",
+          "name": "Prague to Český Krumlov with a Private Driver",
+          "serviceType": "Private chauffeur service",
+          "description": "Private driver from Prague to Český Krumlov in 2h 10m. Where the car stops, the best stops on the way, day trip or overnight, and prices from €430.",
+          "url": "https://tourlytransfer.com/prague/driver-to-cesky-krumlov/",
+          "image": "https://tourlytransfer.com/assets/cesky-krumlov-castle.jpg",
+          "provider": {
+            "@type": "LocalBusiness",
+            "@id": "https://tourlytransfer.com/#business",
+            "name": "TourlyTransfer",
+            "url": "https://tourlytransfer.com/",
+            "telephone": "+43 676 6663733",
+            "email": "booking@tourlytransfer.com",
+            "address": {
+              "@type": "PostalAddress",
+              "streetAddress": "Rennbahnweg 27/21",
+              "postalCode": "1220",
+              "addressLocality": "Wien",
+              "addressCountry": "AT"
+            }
+          },
+          "areaServed": {
+            "@type": "City",
+            "name": "Prague"
+          },
+          "offers": [
+            {
+              "@type": "Offer",
+              "name": "Mercedes-Benz E-Class",
+              "price": "430",
+              "priceCurrency": "EUR",
+              "url": "https://tourlytransfer.com/prague/driver-to-cesky-krumlov/"
+            },
+            {
+              "@type": "Offer",
+              "name": "Mercedes-Benz V-Class",
+              "price": "516",
+              "priceCurrency": "EUR",
+              "url": "https://tourlytransfer.com/prague/driver-to-cesky-krumlov/"
+            },
+            {
+              "@type": "Offer",
+              "name": "Mercedes-Benz S-Class",
+              "price": "688",
+              "priceCurrency": "EUR",
+              "url": "https://tourlytransfer.com/prague/driver-to-cesky-krumlov/"
+            }
+          ]
+        },
+        {
+          "@type": "WebPage",
+          "@id": "https://tourlytransfer.com/prague/driver-to-cesky-krumlov/#webpage",
+          "url": "https://tourlytransfer.com/prague/driver-to-cesky-krumlov/",
+          "name": "Prague to Český Krumlov by Private Driver | from €430",
+          "description": "Private driver from Prague to Český Krumlov in 2h 10m. Where the car stops, the best stops on the way, day trip or overnight, and prices from €430.",
+          "about": {
+            "@id": "https://tourlytransfer.com/prague/driver-to-cesky-krumlov/#service"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://tourlytransfer.com/prague/driver-to-cesky-krumlov/#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://tourlytransfer.com/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Prague Chauffeur Service",
+              "item": "https://tourlytransfer.com/prague/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Český Krumlov",
+              "item": "https://tourlytransfer.com/prague/driver-to-cesky-krumlov/"
+            }
+          ]
+        },
+        {
+          "@type": "FAQPage",
+          "@id": "https://tourlytransfer.com/prague/driver-to-cesky-krumlov/#faq",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "How do you get from Prague to Český Krumlov?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "By car it takes about 2 hours and 10 minutes. There are also direct coaches of about 2 hours and 45 minutes and one direct train a day."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Can we do Český Krumlov as a day trip from Prague?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. Leave at 8:00, spend five hours in the town and be back by 18:00. Ask us for a day price with waiting time."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Can we go on to Salzburg or Vienna on the same day?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. Salzburg is about 2 hours and 45 minutes away, Vienna about three hours. Your luggage stays in the car while you walk around."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Is one night in Český Krumlov worth it?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. When the day visitors leave, the town is almost yours."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "/prague/driver-to-dresden/": {
+    "title": "Private Driver from Prague to Dresden | 147 km, from €383",
+    "description": "From Prague to Dresden with a private driver in 1h 50m. Stops at Terezín, the Bastei Bridge or Pillnitz Palace, border checks and prices from €383.",
+    "scripts": [
+      "site.js",
+      "data.js",
+      "app.js"
+    ],
+    "parts": [
+      {
+        "kind": "div",
+        "fragment": "35d7cdf31b1976ee0cd7"
+      },
+      {
+        "kind": "header",
+        "fragment": "38aeb547d855d427204c"
+      },
+      {
+        "kind": "main",
+        "fragment": "17980a1c87f8a269d076"
+      },
+      {
+        "kind": "footer",
+        "fragment": "1642ad044cef9d114ceb"
+      },
+      {
+        "kind": "button",
+        "fragment": "3bf4c051196f05499815"
+      },
+      {
+        "kind": "dialog",
+        "fragment": "adea026a3b8e2b4901fc"
+      },
+      {
+        "kind": "dialog",
+        "fragment": "332b177de40f86ce577d"
+      }
+    ],
+    "schema": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Service",
+          "@id": "https://tourlytransfer.com/prague/driver-to-dresden/#service",
+          "name": "From Prague to Dresden by Private Car",
+          "serviceType": "Private chauffeur service",
+          "description": "From Prague to Dresden with a private driver in 1h 50m. Stops at Terezín, the Bastei Bridge or Pillnitz Palace, border checks and prices from €383.",
+          "url": "https://tourlytransfer.com/prague/driver-to-dresden/",
+          "image": "https://tourlytransfer.com/assets/dresden-frauenkirche.jpg",
+          "provider": {
+            "@type": "LocalBusiness",
+            "@id": "https://tourlytransfer.com/#business",
+            "name": "TourlyTransfer",
+            "url": "https://tourlytransfer.com/",
+            "telephone": "+43 676 6663733",
+            "email": "booking@tourlytransfer.com",
+            "address": {
+              "@type": "PostalAddress",
+              "streetAddress": "Rennbahnweg 27/21",
+              "postalCode": "1220",
+              "addressLocality": "Wien",
+              "addressCountry": "AT"
+            }
+          },
+          "areaServed": {
+            "@type": "City",
+            "name": "Prague"
+          },
+          "offers": [
+            {
+              "@type": "Offer",
+              "name": "Mercedes-Benz E-Class",
+              "price": "383",
+              "priceCurrency": "EUR",
+              "url": "https://tourlytransfer.com/prague/driver-to-dresden/"
+            },
+            {
+              "@type": "Offer",
+              "name": "Mercedes-Benz V-Class",
+              "price": "456",
+              "priceCurrency": "EUR",
+              "url": "https://tourlytransfer.com/prague/driver-to-dresden/"
+            },
+            {
+              "@type": "Offer",
+              "name": "Mercedes-Benz S-Class",
+              "price": "603",
+              "priceCurrency": "EUR",
+              "url": "https://tourlytransfer.com/prague/driver-to-dresden/"
+            }
+          ]
+        },
+        {
+          "@type": "WebPage",
+          "@id": "https://tourlytransfer.com/prague/driver-to-dresden/#webpage",
+          "url": "https://tourlytransfer.com/prague/driver-to-dresden/",
+          "name": "Private Driver from Prague to Dresden | 147 km, from €383",
+          "description": "From Prague to Dresden with a private driver in 1h 50m. Stops at Terezín, the Bastei Bridge or Pillnitz Palace, border checks and prices from €383.",
+          "about": {
+            "@id": "https://tourlytransfer.com/prague/driver-to-dresden/#service"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://tourlytransfer.com/prague/driver-to-dresden/#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://tourlytransfer.com/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Prague Chauffeur Service",
+              "item": "https://tourlytransfer.com/prague/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Dresden",
+              "item": "https://tourlytransfer.com/prague/driver-to-dresden/"
+            }
+          ]
+        },
+        {
+          "@type": "FAQPage",
+          "@id": "https://tourlytransfer.com/prague/driver-to-dresden/#faq",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "Can we visit Dresden as a day trip from Prague?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. Leave at 8:30, spend six hours in the city and be back by 18:30. Ask us for a day price with waiting time."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Do we need a passport from Prague to Dresden?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes, carry a passport or ID card. Both countries are in the Schengen area, but Germany checks travellers at its borders at the moment."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Can we combine Dresden with the Bastei Bridge?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. The rocks lie about 35 km from Dresden. It makes a full but wonderful day."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Can you take us on to Berlin?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. Berlin is another two hours north. Book Prague to Berlin with a stop in Dresden, and you pay for one ride."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "/prague/driver-to-berlin/": {
+    "title": "Prague to Berlin by Private Driver | 347 km, from €883",
+    "description": "Private driver from Prague to Berlin in about 3h 50m. Stop in Dresden, Meissen or the Spreewald, hotel to hotel, with one fixed price from €883.",
+    "scripts": [
+      "site.js",
+      "data.js",
+      "app.js"
+    ],
+    "parts": [
+      {
+        "kind": "div",
+        "fragment": "35d7cdf31b1976ee0cd7"
+      },
+      {
+        "kind": "header",
+        "fragment": "38aeb547d855d427204c"
+      },
+      {
+        "kind": "main",
+        "fragment": "4083aa4430d7110a62c3"
+      },
+      {
+        "kind": "footer",
+        "fragment": "1642ad044cef9d114ceb"
+      },
+      {
+        "kind": "button",
+        "fragment": "3bf4c051196f05499815"
+      },
+      {
+        "kind": "dialog",
+        "fragment": "adea026a3b8e2b4901fc"
+      },
+      {
+        "kind": "dialog",
+        "fragment": "332b177de40f86ce577d"
+      }
+    ],
+    "schema": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Service",
+          "@id": "https://tourlytransfer.com/prague/driver-to-berlin/#service",
+          "name": "Prague to Berlin with a Private Driver",
+          "serviceType": "Private chauffeur service",
+          "description": "Private driver from Prague to Berlin in about 3h 50m. Stop in Dresden, Meissen or the Spreewald, hotel to hotel, with one fixed price from €883.",
+          "url": "https://tourlytransfer.com/prague/driver-to-berlin/",
+          "image": "https://tourlytransfer.com/assets/berlin-brandenburg-gate.jpg",
+          "provider": {
+            "@type": "LocalBusiness",
+            "@id": "https://tourlytransfer.com/#business",
+            "name": "TourlyTransfer",
+            "url": "https://tourlytransfer.com/",
+            "telephone": "+43 676 6663733",
+            "email": "booking@tourlytransfer.com",
+            "address": {
+              "@type": "PostalAddress",
+              "streetAddress": "Rennbahnweg 27/21",
+              "postalCode": "1220",
+              "addressLocality": "Wien",
+              "addressCountry": "AT"
+            }
+          },
+          "areaServed": {
+            "@type": "City",
+            "name": "Prague"
+          },
+          "offers": [
+            {
+              "@type": "Offer",
+              "name": "Mercedes-Benz E-Class",
+              "price": "883",
+              "priceCurrency": "EUR",
+              "url": "https://tourlytransfer.com/prague/driver-to-berlin/"
+            },
+            {
+              "@type": "Offer",
+              "name": "Mercedes-Benz V-Class",
+              "price": "1056",
+              "priceCurrency": "EUR",
+              "url": "https://tourlytransfer.com/prague/driver-to-berlin/"
+            },
+            {
+              "@type": "Offer",
+              "name": "Mercedes-Benz S-Class",
+              "price": "1403",
+              "priceCurrency": "EUR",
+              "url": "https://tourlytransfer.com/prague/driver-to-berlin/"
+            }
+          ]
+        },
+        {
+          "@type": "WebPage",
+          "@id": "https://tourlytransfer.com/prague/driver-to-berlin/#webpage",
+          "url": "https://tourlytransfer.com/prague/driver-to-berlin/",
+          "name": "Prague to Berlin by Private Driver | 347 km, from €883",
+          "description": "Private driver from Prague to Berlin in about 3h 50m. Stop in Dresden, Meissen or the Spreewald, hotel to hotel, with one fixed price from €883.",
+          "about": {
+            "@id": "https://tourlytransfer.com/prague/driver-to-berlin/#service"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://tourlytransfer.com/prague/driver-to-berlin/#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://tourlytransfer.com/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Prague Chauffeur Service",
+              "item": "https://tourlytransfer.com/prague/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Berlin",
+              "item": "https://tourlytransfer.com/prague/driver-to-berlin/"
+            }
+          ]
+        },
+        {
+          "@type": "FAQPage",
+          "@id": "https://tourlytransfer.com/prague/driver-to-berlin/#faq",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "How long is the drive from Prague to Berlin?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "About 3 hours and 50 minutes for 347 km. With three hours in Dresden plan seven hours."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Is the train from Prague to Berlin faster?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "The travel time is about the same. The car goes from door to door, takes all your bags and can stop on the way."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Can we stop in Dresden for a museum?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. For the Green Vault or the Old Masters gallery, book timed tickets and tell us the time."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Can you drive us to Berlin Brandenburg Airport?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. Tell us your flight time, and we plan the ride with enough reserve."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "/prague/driver-to-munich/": {
+    "title": "Private Driver from Prague to Munich | 4 Hours, from €973",
+    "description": "From Prague to Munich with a private driver in about 4 hours. Stop in Plzeň for a brewery tour or in Regensburg by the Danube. From €973 per car.",
+    "scripts": [
+      "site.js",
+      "data.js",
+      "app.js"
+    ],
+    "parts": [
+      {
+        "kind": "div",
+        "fragment": "35d7cdf31b1976ee0cd7"
+      },
+      {
+        "kind": "header",
+        "fragment": "38aeb547d855d427204c"
+      },
+      {
+        "kind": "main",
+        "fragment": "f7c7d4041e5f43248751"
+      },
+      {
+        "kind": "footer",
+        "fragment": "1642ad044cef9d114ceb"
+      },
+      {
+        "kind": "button",
+        "fragment": "3bf4c051196f05499815"
+      },
+      {
+        "kind": "dialog",
+        "fragment": "adea026a3b8e2b4901fc"
+      },
+      {
+        "kind": "dialog",
+        "fragment": "332b177de40f86ce577d"
+      }
+    ],
+    "schema": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Service",
+          "@id": "https://tourlytransfer.com/prague/driver-to-munich/#service",
+          "name": "From Prague to Munich by Private Car",
+          "serviceType": "Private chauffeur service",
+          "description": "From Prague to Munich with a private driver in about 4 hours. Stop in Plzeň for a brewery tour or in Regensburg by the Danube. From €973 per car.",
+          "url": "https://tourlytransfer.com/prague/driver-to-munich/",
+          "image": "https://tourlytransfer.com/assets/munich-marienplatz.jpg",
+          "provider": {
+            "@type": "LocalBusiness",
+            "@id": "https://tourlytransfer.com/#business",
+            "name": "TourlyTransfer",
+            "url": "https://tourlytransfer.com/",
+            "telephone": "+43 676 6663733",
+            "email": "booking@tourlytransfer.com",
+            "address": {
+              "@type": "PostalAddress",
+              "streetAddress": "Rennbahnweg 27/21",
+              "postalCode": "1220",
+              "addressLocality": "Wien",
+              "addressCountry": "AT"
+            }
+          },
+          "areaServed": {
+            "@type": "City",
+            "name": "Prague"
+          },
+          "offers": [
+            {
+              "@type": "Offer",
+              "name": "Mercedes-Benz E-Class",
+              "price": "973",
+              "priceCurrency": "EUR",
+              "url": "https://tourlytransfer.com/prague/driver-to-munich/"
+            },
+            {
+              "@type": "Offer",
+              "name": "Mercedes-Benz V-Class",
+              "price": "1164",
+              "priceCurrency": "EUR",
+              "url": "https://tourlytransfer.com/prague/driver-to-munich/"
+            },
+            {
+              "@type": "Offer",
+              "name": "Mercedes-Benz S-Class",
+              "price": "1547",
+              "priceCurrency": "EUR",
+              "url": "https://tourlytransfer.com/prague/driver-to-munich/"
+            }
+          ]
+        },
+        {
+          "@type": "WebPage",
+          "@id": "https://tourlytransfer.com/prague/driver-to-munich/#webpage",
+          "url": "https://tourlytransfer.com/prague/driver-to-munich/",
+          "name": "Private Driver from Prague to Munich | 4 Hours, from €973",
+          "description": "From Prague to Munich with a private driver in about 4 hours. Stop in Plzeň for a brewery tour or in Regensburg by the Danube. From €973 per car.",
+          "about": {
+            "@id": "https://tourlytransfer.com/prague/driver-to-munich/#service"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://tourlytransfer.com/prague/driver-to-munich/#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://tourlytransfer.com/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Prague Chauffeur Service",
+              "item": "https://tourlytransfer.com/prague/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Munich",
+              "item": "https://tourlytransfer.com/prague/driver-to-munich/"
+            }
+          ]
+        },
+        {
+          "@type": "FAQPage",
+          "@id": "https://tourlytransfer.com/prague/driver-to-munich/#faq",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "How long does the drive from Prague to Munich take?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "About 4 hours for 383 km. With a stop in Regensburg plan six hours."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Can we visit the Pilsner Urquell brewery on the way?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. It is five minutes from the motorway. Book the tour before you travel, and tell us the time."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Do you drive to Neuschwanstein Castle?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. It is about two hours beyond Munich, so plan a night in between. We send you a price for both days."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Is the train a good alternative?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "It is direct but takes about 5 hours and 30 minutes. By car you save more than an hour and have no stairs with luggage."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "/prague/driver-to-salzburg/": {
+    "title": "Prague to Salzburg by Private Driver | via Český Krumlov",
+    "description": "Private driver from Prague to Salzburg in about 4h 30m, or a full day with Český Krumlov on the way. Hotel to hotel, one fixed price, from €948.",
+    "scripts": [
+      "site.js",
+      "data.js",
+      "app.js"
+    ],
+    "parts": [
+      {
+        "kind": "div",
+        "fragment": "35d7cdf31b1976ee0cd7"
+      },
+      {
+        "kind": "header",
+        "fragment": "38aeb547d855d427204c"
+      },
+      {
+        "kind": "main",
+        "fragment": "e93b85614908091a3410"
+      },
+      {
+        "kind": "footer",
+        "fragment": "1642ad044cef9d114ceb"
+      },
+      {
+        "kind": "button",
+        "fragment": "3bf4c051196f05499815"
+      },
+      {
+        "kind": "dialog",
+        "fragment": "adea026a3b8e2b4901fc"
+      },
+      {
+        "kind": "dialog",
+        "fragment": "332b177de40f86ce577d"
+      }
+    ],
+    "schema": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Service",
+          "@id": "https://tourlytransfer.com/prague/driver-to-salzburg/#service",
+          "name": "Prague to Salzburg with a Private Driver",
+          "serviceType": "Private chauffeur service",
+          "description": "Private driver from Prague to Salzburg in about 4h 30m, or a full day with Český Krumlov on the way. Hotel to hotel, one fixed price, from €948.",
+          "url": "https://tourlytransfer.com/prague/driver-to-salzburg/",
+          "image": "https://tourlytransfer.com/assets/salzburg-skyline-fortress.jpg",
+          "provider": {
+            "@type": "LocalBusiness",
+            "@id": "https://tourlytransfer.com/#business",
+            "name": "TourlyTransfer",
+            "url": "https://tourlytransfer.com/",
+            "telephone": "+43 676 6663733",
+            "email": "booking@tourlytransfer.com",
+            "address": {
+              "@type": "PostalAddress",
+              "streetAddress": "Rennbahnweg 27/21",
+              "postalCode": "1220",
+              "addressLocality": "Wien",
+              "addressCountry": "AT"
+            }
+          },
+          "areaServed": {
+            "@type": "City",
+            "name": "Prague"
+          },
+          "offers": [
+            {
+              "@type": "Offer",
+              "name": "Mercedes-Benz E-Class",
+              "price": "948",
+              "priceCurrency": "EUR",
+              "url": "https://tourlytransfer.com/prague/driver-to-salzburg/"
+            },
+            {
+              "@type": "Offer",
+              "name": "Mercedes-Benz V-Class",
+              "price": "1134",
+              "priceCurrency": "EUR",
+              "url": "https://tourlytransfer.com/prague/driver-to-salzburg/"
+            },
+            {
+              "@type": "Offer",
+              "name": "Mercedes-Benz S-Class",
+              "price": "1507",
+              "priceCurrency": "EUR",
+              "url": "https://tourlytransfer.com/prague/driver-to-salzburg/"
+            }
+          ]
+        },
+        {
+          "@type": "WebPage",
+          "@id": "https://tourlytransfer.com/prague/driver-to-salzburg/#webpage",
+          "url": "https://tourlytransfer.com/prague/driver-to-salzburg/",
+          "name": "Prague to Salzburg by Private Driver | via Český Krumlov",
+          "description": "Private driver from Prague to Salzburg in about 4h 30m, or a full day with Český Krumlov on the way. Hotel to hotel, one fixed price, from €948.",
+          "about": {
+            "@id": "https://tourlytransfer.com/prague/driver-to-salzburg/#service"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://tourlytransfer.com/prague/driver-to-salzburg/#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://tourlytransfer.com/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Prague Chauffeur Service",
+              "item": "https://tourlytransfer.com/prague/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Salzburg",
+              "item": "https://tourlytransfer.com/prague/driver-to-salzburg/"
+            }
+          ]
+        },
+        {
+          "@type": "FAQPage",
+          "@id": "https://tourlytransfer.com/prague/driver-to-salzburg/#faq",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "What is the best way to get from Prague to Salzburg?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "A car with a stop in Český Krumlov. The train needs about 5 hours and 25 minutes with a change, and you miss the best part."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "How long should we stop in Český Krumlov?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Three hours are enough for the castle, a walk and lunch. Leave Prague at 8:00, and you are in Salzburg by 17:00."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Can we stop in Hallstatt too?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Not on the same day without rushing. Stay a night in Český Krumlov or Salzburg, and visit Hallstatt the next day."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Is the price the same from Salzburg to Prague?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. The price and the stops work in both directions."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "/prague/driver-to-karlovy-vary/": {
+    "title": "Private Driver from Prague to Karlovy Vary | from €320",
+    "description": "Private driver from Prague or Prague Airport to Karlovy Vary in 1h 40m. To the door of your spa hotel, with a stop at Křivoklát Castle, from €320.",
+    "scripts": [
+      "site.js",
+      "data.js",
+      "app.js"
+    ],
+    "parts": [
+      {
+        "kind": "div",
+        "fragment": "35d7cdf31b1976ee0cd7"
+      },
+      {
+        "kind": "header",
+        "fragment": "38aeb547d855d427204c"
+      },
+      {
+        "kind": "main",
+        "fragment": "d327345d0685b79ef429"
+      },
+      {
+        "kind": "footer",
+        "fragment": "1642ad044cef9d114ceb"
+      },
+      {
+        "kind": "button",
+        "fragment": "3bf4c051196f05499815"
+      },
+      {
+        "kind": "dialog",
+        "fragment": "adea026a3b8e2b4901fc"
+      },
+      {
+        "kind": "dialog",
+        "fragment": "332b177de40f86ce577d"
+      }
+    ],
+    "schema": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Service",
+          "@id": "https://tourlytransfer.com/prague/driver-to-karlovy-vary/#service",
+          "name": "From Prague to Karlovy Vary with a Driver",
+          "serviceType": "Private chauffeur service",
+          "description": "Private driver from Prague or Prague Airport to Karlovy Vary in 1h 40m. To the door of your spa hotel, with a stop at Křivoklát Castle, from €320.",
+          "url": "https://tourlytransfer.com/prague/driver-to-karlovy-vary/",
+          "image": "https://tourlytransfer.com/assets/karlovy-vary-river.jpg",
+          "provider": {
+            "@type": "LocalBusiness",
+            "@id": "https://tourlytransfer.com/#business",
+            "name": "TourlyTransfer",
+            "url": "https://tourlytransfer.com/",
+            "telephone": "+43 676 6663733",
+            "email": "booking@tourlytransfer.com",
+            "address": {
+              "@type": "PostalAddress",
+              "streetAddress": "Rennbahnweg 27/21",
+              "postalCode": "1220",
+              "addressLocality": "Wien",
+              "addressCountry": "AT"
+            }
+          },
+          "areaServed": {
+            "@type": "City",
+            "name": "Prague"
+          },
+          "offers": [
+            {
+              "@type": "Offer",
+              "name": "Mercedes-Benz E-Class",
+              "price": "320",
+              "priceCurrency": "EUR",
+              "url": "https://tourlytransfer.com/prague/driver-to-karlovy-vary/"
+            },
+            {
+              "@type": "Offer",
+              "name": "Mercedes-Benz V-Class",
+              "price": "384",
+              "priceCurrency": "EUR",
+              "url": "https://tourlytransfer.com/prague/driver-to-karlovy-vary/"
+            },
+            {
+              "@type": "Offer",
+              "name": "Mercedes-Benz S-Class",
+              "price": "512",
+              "priceCurrency": "EUR",
+              "url": "https://tourlytransfer.com/prague/driver-to-karlovy-vary/"
+            }
+          ]
+        },
+        {
+          "@type": "WebPage",
+          "@id": "https://tourlytransfer.com/prague/driver-to-karlovy-vary/#webpage",
+          "url": "https://tourlytransfer.com/prague/driver-to-karlovy-vary/",
+          "name": "Private Driver from Prague to Karlovy Vary | from €320",
+          "description": "Private driver from Prague or Prague Airport to Karlovy Vary in 1h 40m. To the door of your spa hotel, with a stop at Křivoklát Castle, from €320.",
+          "about": {
+            "@id": "https://tourlytransfer.com/prague/driver-to-karlovy-vary/#service"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://tourlytransfer.com/prague/driver-to-karlovy-vary/#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://tourlytransfer.com/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Prague Chauffeur Service",
+              "item": "https://tourlytransfer.com/prague/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Karlovy Vary",
+              "item": "https://tourlytransfer.com/prague/driver-to-karlovy-vary/"
+            }
+          ]
+        },
+        {
+          "@type": "FAQPage",
+          "@id": "https://tourlytransfer.com/prague/driver-to-karlovy-vary/#faq",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "Can you drive us from Prague Airport straight to Karlovy Vary?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. It takes about 1 hour and 30 minutes. Your driver meets you in arrivals with a name board."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Is Karlovy Vary good for a day trip from Prague?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. Plan eight to nine hours with five hours in the town. We send you a fixed price for the day."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Karlovy Vary or Mariánské Lázně?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Karlovy Vary is larger and livelier. Mariánské Lázně is quieter and has more park. With a car you can see both in one long day."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Can the driver wait during a treatment?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes, if you book by the hour or for the day."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "/prague/driver-to-nuremberg/": {
+    "title": "Prague to Nuremberg by Private Driver | from €760",
+    "description": "Private driver from Prague to Nuremberg in about 3h 10m. River cruise piers, trade fair and Christmas market rides, stops in Plzeň, from €760.",
+    "scripts": [
+      "site.js",
+      "data.js",
+      "app.js"
+    ],
+    "parts": [
+      {
+        "kind": "div",
+        "fragment": "35d7cdf31b1976ee0cd7"
+      },
+      {
+        "kind": "header",
+        "fragment": "38aeb547d855d427204c"
+      },
+      {
+        "kind": "main",
+        "fragment": "e4f786c26aefaacb6586"
+      },
+      {
+        "kind": "footer",
+        "fragment": "1642ad044cef9d114ceb"
+      },
+      {
+        "kind": "button",
+        "fragment": "3bf4c051196f05499815"
+      },
+      {
+        "kind": "dialog",
+        "fragment": "adea026a3b8e2b4901fc"
+      },
+      {
+        "kind": "dialog",
+        "fragment": "332b177de40f86ce577d"
+      }
+    ],
+    "schema": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Service",
+          "@id": "https://tourlytransfer.com/prague/driver-to-nuremberg/#service",
+          "name": "Prague to Nuremberg with a Private Driver",
+          "serviceType": "Private chauffeur service",
+          "description": "Private driver from Prague to Nuremberg in about 3h 10m. River cruise piers, trade fair and Christmas market rides, stops in Plzeň, from €760.",
+          "url": "https://tourlytransfer.com/prague/driver-to-nuremberg/",
+          "image": "https://tourlytransfer.com/assets/nuremberg-old-town.jpg",
+          "provider": {
+            "@type": "LocalBusiness",
+            "@id": "https://tourlytransfer.com/#business",
+            "name": "TourlyTransfer",
+            "url": "https://tourlytransfer.com/",
+            "telephone": "+43 676 6663733",
+            "email": "booking@tourlytransfer.com",
+            "address": {
+              "@type": "PostalAddress",
+              "streetAddress": "Rennbahnweg 27/21",
+              "postalCode": "1220",
+              "addressLocality": "Wien",
+              "addressCountry": "AT"
+            }
+          },
+          "areaServed": {
+            "@type": "City",
+            "name": "Prague"
+          },
+          "offers": [
+            {
+              "@type": "Offer",
+              "name": "Mercedes-Benz E-Class",
+              "price": "760",
+              "priceCurrency": "EUR",
+              "url": "https://tourlytransfer.com/prague/driver-to-nuremberg/"
+            },
+            {
+              "@type": "Offer",
+              "name": "Mercedes-Benz V-Class",
+              "price": "909",
+              "priceCurrency": "EUR",
+              "url": "https://tourlytransfer.com/prague/driver-to-nuremberg/"
+            },
+            {
+              "@type": "Offer",
+              "name": "Mercedes-Benz S-Class",
+              "price": "1207",
+              "priceCurrency": "EUR",
+              "url": "https://tourlytransfer.com/prague/driver-to-nuremberg/"
+            }
+          ]
+        },
+        {
+          "@type": "WebPage",
+          "@id": "https://tourlytransfer.com/prague/driver-to-nuremberg/#webpage",
+          "url": "https://tourlytransfer.com/prague/driver-to-nuremberg/",
+          "name": "Prague to Nuremberg by Private Driver | from €760",
+          "description": "Private driver from Prague to Nuremberg in about 3h 10m. River cruise piers, trade fair and Christmas market rides, stops in Plzeň, from €760.",
+          "about": {
+            "@id": "https://tourlytransfer.com/prague/driver-to-nuremberg/#service"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://tourlytransfer.com/prague/driver-to-nuremberg/#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://tourlytransfer.com/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Prague Chauffeur Service",
+              "item": "https://tourlytransfer.com/prague/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Nuremberg",
+              "item": "https://tourlytransfer.com/prague/driver-to-nuremberg/"
+            }
+          ]
+        },
+        {
+          "@type": "FAQPage",
+          "@id": "https://tourlytransfer.com/prague/driver-to-nuremberg/#faq",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "How do you get from Prague to Nuremberg?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "By car it takes about 3 hours and 10 minutes. Trains need at least 4 hours and 30 minutes with a change."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Do you drive to the river cruise pier in Nuremberg?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes, right to the ship, and from the ship to Prague as well."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Can we visit the Christmas market as a day trip?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes, but it is a long day of more than six hours on the road. One night in Nuremberg is better."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Can we stop for a brewery tour in Plzeň?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. Plan two hours and book the tour before you travel."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "/prague/driver-to-passau/": {
+    "title": "Prague to Passau and Vilshofen by Private Driver",
+    "description": "Private driver from Prague to your river cruise in Passau or Vilshofen in about 3h 10m. Straight to the pier with all your bags, from €573 per car.",
+    "scripts": [
+      "site.js",
+      "data.js",
+      "app.js"
+    ],
+    "parts": [
+      {
+        "kind": "div",
+        "fragment": "35d7cdf31b1976ee0cd7"
+      },
+      {
+        "kind": "header",
+        "fragment": "38aeb547d855d427204c"
+      },
+      {
+        "kind": "main",
+        "fragment": "bdd232dc0a99632aa724"
+      },
+      {
+        "kind": "footer",
+        "fragment": "1642ad044cef9d114ceb"
+      },
+      {
+        "kind": "button",
+        "fragment": "3bf4c051196f05499815"
+      },
+      {
+        "kind": "dialog",
+        "fragment": "adea026a3b8e2b4901fc"
+      },
+      {
+        "kind": "dialog",
+        "fragment": "332b177de40f86ce577d"
+      }
+    ],
+    "schema": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Service",
+          "@id": "https://tourlytransfer.com/prague/driver-to-passau/#service",
+          "name": "Prague to Passau and Vilshofen with a Private Driver",
+          "serviceType": "Private chauffeur service",
+          "description": "Private driver from Prague to your river cruise in Passau or Vilshofen in about 3h 10m. Straight to the pier with all your bags, from €573 per car.",
+          "url": "https://tourlytransfer.com/prague/driver-to-passau/",
+          "image": "https://tourlytransfer.com/assets/passau-three-rivers.jpg",
+          "provider": {
+            "@type": "LocalBusiness",
+            "@id": "https://tourlytransfer.com/#business",
+            "name": "TourlyTransfer",
+            "url": "https://tourlytransfer.com/",
+            "telephone": "+43 676 6663733",
+            "email": "booking@tourlytransfer.com",
+            "address": {
+              "@type": "PostalAddress",
+              "streetAddress": "Rennbahnweg 27/21",
+              "postalCode": "1220",
+              "addressLocality": "Wien",
+              "addressCountry": "AT"
+            }
+          },
+          "areaServed": {
+            "@type": "City",
+            "name": "Prague"
+          },
+          "offers": [
+            {
+              "@type": "Offer",
+              "name": "Mercedes-Benz E-Class",
+              "price": "573",
+              "priceCurrency": "EUR",
+              "url": "https://tourlytransfer.com/prague/driver-to-passau/"
+            },
+            {
+              "@type": "Offer",
+              "name": "Mercedes-Benz V-Class",
+              "price": "684",
+              "priceCurrency": "EUR",
+              "url": "https://tourlytransfer.com/prague/driver-to-passau/"
+            },
+            {
+              "@type": "Offer",
+              "name": "Mercedes-Benz S-Class",
+              "price": "907",
+              "priceCurrency": "EUR",
+              "url": "https://tourlytransfer.com/prague/driver-to-passau/"
+            }
+          ]
+        },
+        {
+          "@type": "WebPage",
+          "@id": "https://tourlytransfer.com/prague/driver-to-passau/#webpage",
+          "url": "https://tourlytransfer.com/prague/driver-to-passau/",
+          "name": "Prague to Passau and Vilshofen by Private Driver",
+          "description": "Private driver from Prague to your river cruise in Passau or Vilshofen in about 3h 10m. Straight to the pier with all your bags, from €573 per car.",
+          "about": {
+            "@id": "https://tourlytransfer.com/prague/driver-to-passau/#service"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://tourlytransfer.com/prague/driver-to-passau/#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://tourlytransfer.com/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Prague Chauffeur Service",
+              "item": "https://tourlytransfer.com/prague/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Passau",
+              "item": "https://tourlytransfer.com/prague/driver-to-passau/"
+            }
+          ]
+        },
+        {
+          "@type": "FAQPage",
+          "@id": "https://tourlytransfer.com/prague/driver-to-passau/#faq",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "How do you get from Prague to a cruise ship in Passau?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "By private car in about 3 hours and 10 minutes, straight to the pier. The train needs at least five hours with changes."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "What happens if our ship docks somewhere else?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "It happens when the water is high or low. Tell us as soon as the cruise line informs you, and we drive to the new pier. If the way is longer, we agree on the difference first."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Can we visit Český Krumlov on the way to the ship?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes, if you board in the late afternoon or evening. We plan the times with your cruise documents."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "How much luggage can we bring?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "The V-Class takes 6 large bags, the E-Class 2 large and 2 small bags. Tell us the number when you book."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "/prague/day-kutna-hora/": {
+    "title": "Kutná Hora Day from Prague with a Private Driver | €440",
+    "description": "Kutná Hora in one day from Prague with a private driver. Bone church tickets, St. Barbara’s, the silver mine, an hour-by-hour plan and prices.",
+    "scripts": [
+      "site.js",
+      "data.js",
+      "app.js"
+    ],
+    "parts": [
+      {
+        "kind": "div",
+        "fragment": "35d7cdf31b1976ee0cd7"
+      },
+      {
+        "kind": "header",
+        "fragment": "38aeb547d855d427204c"
+      },
+      {
+        "kind": "main",
+        "fragment": "a3fd15aa16cf7a65cff9"
+      },
+      {
+        "kind": "footer",
+        "fragment": "1642ad044cef9d114ceb"
+      },
+      {
+        "kind": "button",
+        "fragment": "3bf4c051196f05499815"
+      },
+      {
+        "kind": "dialog",
+        "fragment": "adea026a3b8e2b4901fc"
+      },
+      {
+        "kind": "dialog",
+        "fragment": "332b177de40f86ce577d"
+      }
+    ],
+    "schema": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Service",
+          "@id": "https://tourlytransfer.com/prague/day-kutna-hora/#service",
+          "name": "Kutná Hora in One Day from Prague",
+          "serviceType": "Private chauffeur service",
+          "description": "Kutná Hora in one day from Prague with a private driver. Bone church tickets, St. Barbara’s, the silver mine, an hour-by-hour plan and prices.",
+          "url": "https://tourlytransfer.com/prague/day-kutna-hora/",
+          "image": "https://tourlytransfer.com/assets/kutna-hora-st-barbara.jpg",
+          "provider": {
+            "@type": "LocalBusiness",
+            "@id": "https://tourlytransfer.com/#business",
+            "name": "TourlyTransfer",
+            "url": "https://tourlytransfer.com/",
+            "telephone": "+43 676 6663733",
+            "email": "booking@tourlytransfer.com",
+            "address": {
+              "@type": "PostalAddress",
+              "streetAddress": "Rennbahnweg 27/21",
+              "postalCode": "1220",
+              "addressLocality": "Wien",
+              "addressCountry": "AT"
+            }
+          },
+          "areaServed": {
+            "@type": "City",
+            "name": "Prague"
+          },
+          "offers": [
+            {
+              "@type": "Offer",
+              "name": "Mercedes-Benz E-Class",
+              "price": "440",
+              "priceCurrency": "EUR",
+              "url": "https://tourlytransfer.com/prague/day-kutna-hora/"
+            },
+            {
+              "@type": "Offer",
+              "name": "Mercedes-Benz V-Class",
+              "price": "520",
+              "priceCurrency": "EUR",
+              "url": "https://tourlytransfer.com/prague/day-kutna-hora/"
+            },
+            {
+              "@type": "Offer",
+              "name": "Mercedes-Benz S-Class",
+              "price": "680",
+              "priceCurrency": "EUR",
+              "url": "https://tourlytransfer.com/prague/day-kutna-hora/"
+            }
+          ]
+        },
+        {
+          "@type": "WebPage",
+          "@id": "https://tourlytransfer.com/prague/day-kutna-hora/#webpage",
+          "url": "https://tourlytransfer.com/prague/day-kutna-hora/",
+          "name": "Kutná Hora Day from Prague with a Private Driver | €440",
+          "description": "Kutná Hora in one day from Prague with a private driver. Bone church tickets, St. Barbara’s, the silver mine, an hour-by-hour plan and prices.",
+          "about": {
+            "@id": "https://tourlytransfer.com/prague/day-kutna-hora/#service"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://tourlytransfer.com/prague/day-kutna-hora/#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://tourlytransfer.com/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Prague Chauffeur Service",
+              "item": "https://tourlytransfer.com/prague/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Kutná Hora",
+              "item": "https://tourlytransfer.com/prague/day-kutna-hora/"
+            }
+          ]
+        },
+        {
+          "@type": "FAQPage",
+          "@id": "https://tourlytransfer.com/prague/day-kutna-hora/#faq",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "How far is Kutná Hora from Prague?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "About 79 km. The drive takes around 1 hour and 10 minutes."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Is the bone church suitable for children?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Most older children find it interesting. It is quiet and not made to scare people. You know your child best."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Can we see Kutná Hora on the way to Vienna?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. It is one of the best stops on that route. Your luggage stays in the car."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "How long do we need for the visit?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Five to six hours with lunch. For Sedlec and the cathedral alone, half a day is enough."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "/prague/day-karlstejn-castle/": {
+    "title": "Karlštejn Castle from Prague by Private Driver | €275",
+    "description": "Visit Karlštejn Castle from Prague with a private driver. Which tour to book, the walk up, opening days and a half-day plan from €275 per car.",
+    "scripts": [
+      "site.js",
+      "data.js",
+      "app.js"
+    ],
+    "parts": [
+      {
+        "kind": "div",
+        "fragment": "35d7cdf31b1976ee0cd7"
+      },
+      {
+        "kind": "header",
+        "fragment": "38aeb547d855d427204c"
+      },
+      {
+        "kind": "main",
+        "fragment": "d6b1c61f0198acd42af5"
+      },
+      {
+        "kind": "footer",
+        "fragment": "1642ad044cef9d114ceb"
+      },
+      {
+        "kind": "button",
+        "fragment": "3bf4c051196f05499815"
+      },
+      {
+        "kind": "dialog",
+        "fragment": "adea026a3b8e2b4901fc"
+      },
+      {
+        "kind": "dialog",
+        "fragment": "332b177de40f86ce577d"
+      }
+    ],
+    "schema": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Service",
+          "@id": "https://tourlytransfer.com/prague/day-karlstejn-castle/#service",
+          "name": "Karlštejn Castle from Prague in Half a Day",
+          "serviceType": "Private chauffeur service",
+          "description": "Visit Karlštejn Castle from Prague with a private driver. Which tour to book, the walk up, opening days and a half-day plan from €275 per car.",
+          "url": "https://tourlytransfer.com/prague/day-karlstejn-castle/",
+          "image": "https://tourlytransfer.com/assets/karlstejn-castle.jpg",
+          "provider": {
+            "@type": "LocalBusiness",
+            "@id": "https://tourlytransfer.com/#business",
+            "name": "TourlyTransfer",
+            "url": "https://tourlytransfer.com/",
+            "telephone": "+43 676 6663733",
+            "email": "booking@tourlytransfer.com",
+            "address": {
+              "@type": "PostalAddress",
+              "streetAddress": "Rennbahnweg 27/21",
+              "postalCode": "1220",
+              "addressLocality": "Wien",
+              "addressCountry": "AT"
+            }
+          },
+          "areaServed": {
+            "@type": "City",
+            "name": "Prague"
+          },
+          "offers": [
+            {
+              "@type": "Offer",
+              "name": "Mercedes-Benz E-Class",
+              "price": "275",
+              "priceCurrency": "EUR",
+              "url": "https://tourlytransfer.com/prague/day-karlstejn-castle/"
+            },
+            {
+              "@type": "Offer",
+              "name": "Mercedes-Benz V-Class",
+              "price": "325",
+              "priceCurrency": "EUR",
+              "url": "https://tourlytransfer.com/prague/day-karlstejn-castle/"
+            },
+            {
+              "@type": "Offer",
+              "name": "Mercedes-Benz S-Class",
+              "price": "425",
+              "priceCurrency": "EUR",
+              "url": "https://tourlytransfer.com/prague/day-karlstejn-castle/"
+            }
+          ]
+        },
+        {
+          "@type": "WebPage",
+          "@id": "https://tourlytransfer.com/prague/day-karlstejn-castle/#webpage",
+          "url": "https://tourlytransfer.com/prague/day-karlstejn-castle/",
+          "name": "Karlštejn Castle from Prague by Private Driver | €275",
+          "description": "Visit Karlštejn Castle from Prague with a private driver. Which tour to book, the walk up, opening days and a half-day plan from €275 per car.",
+          "about": {
+            "@id": "https://tourlytransfer.com/prague/day-karlstejn-castle/#service"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://tourlytransfer.com/prague/day-karlstejn-castle/#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://tourlytransfer.com/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Prague Chauffeur Service",
+              "item": "https://tourlytransfer.com/prague/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Karlštejn Castle",
+              "item": "https://tourlytransfer.com/prague/day-karlstejn-castle/"
+            }
+          ]
+        },
+        {
+          "@type": "FAQPage",
+          "@id": "https://tourlytransfer.com/prague/day-karlstejn-castle/#faq",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "How far is Karlštejn from Prague?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "About 32 km southwest of the centre. The drive takes around 45 minutes."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Can we visit the Chapel of the Holy Cross?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes, on the second tour, in the season and only with a reservation. Places are limited, so book weeks ahead."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Karlštejn or Křivoklát, which castle is better?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Karlštejn looks more dramatic from outside. Křivoklát is quieter and has better preserved rooms. With a full day you can see both."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Is Karlštejn good with children?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. The walk up is an adventure, and the towers do the rest. A pushchair is hard work on the cobbles."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "/prague/day-terezin-melnik/": {
+    "title": "Terezín and Mělník from Prague with a Private Driver",
+    "description": "Visit the Terezín Memorial and Mělník Castle in one day from Prague. What is open now, how much time you need, an hourly plan and prices.",
+    "scripts": [
+      "site.js",
+      "data.js",
+      "app.js"
+    ],
+    "parts": [
+      {
+        "kind": "div",
+        "fragment": "35d7cdf31b1976ee0cd7"
+      },
+      {
+        "kind": "header",
+        "fragment": "38aeb547d855d427204c"
+      },
+      {
+        "kind": "main",
+        "fragment": "19a38f97bc9c96bbf2bc"
+      },
+      {
+        "kind": "footer",
+        "fragment": "1642ad044cef9d114ceb"
+      },
+      {
+        "kind": "button",
+        "fragment": "3bf4c051196f05499815"
+      },
+      {
+        "kind": "dialog",
+        "fragment": "adea026a3b8e2b4901fc"
+      },
+      {
+        "kind": "dialog",
+        "fragment": "332b177de40f86ce577d"
+      }
+    ],
+    "schema": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Service",
+          "@id": "https://tourlytransfer.com/prague/day-terezin-melnik/#service",
+          "name": "Terezín and Mělník in One Day from Prague",
+          "serviceType": "Private chauffeur service",
+          "description": "Visit the Terezín Memorial and Mělník Castle in one day from Prague. What is open now, how much time you need, an hourly plan and prices.",
+          "url": "https://tourlytransfer.com/prague/day-terezin-melnik/",
+          "image": "https://tourlytransfer.com/assets/melnik-castle.jpg",
+          "provider": {
+            "@type": "LocalBusiness",
+            "@id": "https://tourlytransfer.com/#business",
+            "name": "TourlyTransfer",
+            "url": "https://tourlytransfer.com/",
+            "telephone": "+43 676 6663733",
+            "email": "booking@tourlytransfer.com",
+            "address": {
+              "@type": "PostalAddress",
+              "streetAddress": "Rennbahnweg 27/21",
+              "postalCode": "1220",
+              "addressLocality": "Wien",
+              "addressCountry": "AT"
+            }
+          },
+          "areaServed": {
+            "@type": "City",
+            "name": "Prague"
+          },
+          "offers": [
+            {
+              "@type": "Offer",
+              "name": "Mercedes-Benz E-Class",
+              "price": "440",
+              "priceCurrency": "EUR",
+              "url": "https://tourlytransfer.com/prague/day-terezin-melnik/"
+            },
+            {
+              "@type": "Offer",
+              "name": "Mercedes-Benz V-Class",
+              "price": "520",
+              "priceCurrency": "EUR",
+              "url": "https://tourlytransfer.com/prague/day-terezin-melnik/"
+            },
+            {
+              "@type": "Offer",
+              "name": "Mercedes-Benz S-Class",
+              "price": "680",
+              "priceCurrency": "EUR",
+              "url": "https://tourlytransfer.com/prague/day-terezin-melnik/"
+            }
+          ]
+        },
+        {
+          "@type": "WebPage",
+          "@id": "https://tourlytransfer.com/prague/day-terezin-melnik/#webpage",
+          "url": "https://tourlytransfer.com/prague/day-terezin-melnik/",
+          "name": "Terezín and Mělník from Prague with a Private Driver",
+          "description": "Visit the Terezín Memorial and Mělník Castle in one day from Prague. What is open now, how much time you need, an hourly plan and prices.",
+          "about": {
+            "@id": "https://tourlytransfer.com/prague/day-terezin-melnik/#service"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://tourlytransfer.com/prague/day-terezin-melnik/#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://tourlytransfer.com/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Prague Chauffeur Service",
+              "item": "https://tourlytransfer.com/prague/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Terezín and Mělník",
+              "item": "https://tourlytransfer.com/prague/day-terezin-melnik/"
+            }
+          ]
+        },
+        {
+          "@type": "FAQPage",
+          "@id": "https://tourlytransfer.com/prague/day-terezin-melnik/#faq",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "How far is Terezín from Prague?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "About 63 km. The drive takes a little less than an hour."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "How much time do we need in Terezín?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Three to four hours. The memorial covers two places about 1 km apart, and your driver takes you from one to the other."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Is Terezín suitable for children?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "The memorial is a serious place. We recommend it for teenagers who have learned about the war, not for small children."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Can we visit only Terezín?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. Plan five to six hours from Prague and back. By the hour you pay from €55 in an E-Class."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "/prague/day-bohemian-switzerland/": {
+    "title": "Bohemian Switzerland Day from Prague by Private Driver",
+    "description": "Pravčická Gate, Hřensko and the Bastei Bridge in one day from Prague with a private driver. Trail opening times, how hard the walk is and a full plan.",
+    "scripts": [
+      "site.js",
+      "data.js",
+      "app.js"
+    ],
+    "parts": [
+      {
+        "kind": "div",
+        "fragment": "35d7cdf31b1976ee0cd7"
+      },
+      {
+        "kind": "header",
+        "fragment": "38aeb547d855d427204c"
+      },
+      {
+        "kind": "main",
+        "fragment": "e48634ba979f9a7ca8a0"
+      },
+      {
+        "kind": "footer",
+        "fragment": "1642ad044cef9d114ceb"
+      },
+      {
+        "kind": "button",
+        "fragment": "3bf4c051196f05499815"
+      },
+      {
+        "kind": "dialog",
+        "fragment": "adea026a3b8e2b4901fc"
+      },
+      {
+        "kind": "dialog",
+        "fragment": "332b177de40f86ce577d"
+      }
+    ],
+    "schema": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Service",
+          "@id": "https://tourlytransfer.com/prague/day-bohemian-switzerland/#service",
+          "name": "Bohemian Switzerland in One Day from Prague",
+          "serviceType": "Private chauffeur service",
+          "description": "Pravčická Gate, Hřensko and the Bastei Bridge in one day from Prague with a private driver. Trail opening times, how hard the walk is and a full plan.",
+          "url": "https://tourlytransfer.com/prague/day-bohemian-switzerland/",
+          "image": "https://tourlytransfer.com/assets/pravcicka-gate.jpg",
+          "provider": {
+            "@type": "LocalBusiness",
+            "@id": "https://tourlytransfer.com/#business",
+            "name": "TourlyTransfer",
+            "url": "https://tourlytransfer.com/",
+            "telephone": "+43 676 6663733",
+            "email": "booking@tourlytransfer.com",
+            "address": {
+              "@type": "PostalAddress",
+              "streetAddress": "Rennbahnweg 27/21",
+              "postalCode": "1220",
+              "addressLocality": "Wien",
+              "addressCountry": "AT"
+            }
+          },
+          "areaServed": {
+            "@type": "City",
+            "name": "Prague"
+          }
+        },
+        {
+          "@type": "WebPage",
+          "@id": "https://tourlytransfer.com/prague/day-bohemian-switzerland/#webpage",
+          "url": "https://tourlytransfer.com/prague/day-bohemian-switzerland/",
+          "name": "Bohemian Switzerland Day from Prague by Private Driver",
+          "description": "Pravčická Gate, Hřensko and the Bastei Bridge in one day from Prague with a private driver. Trail opening times, how hard the walk is and a full plan.",
+          "about": {
+            "@id": "https://tourlytransfer.com/prague/day-bohemian-switzerland/#service"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://tourlytransfer.com/prague/day-bohemian-switzerland/#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://tourlytransfer.com/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Prague Chauffeur Service",
+              "item": "https://tourlytransfer.com/prague/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Bohemian Switzerland",
+              "item": "https://tourlytransfer.com/prague/day-bohemian-switzerland/"
+            }
+          ]
+        },
+        {
+          "@type": "FAQPage",
+          "@id": "https://tourlytransfer.com/prague/day-bohemian-switzerland/#faq",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "How far is Bohemian Switzerland from Prague?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Hřensko is about 127 km away. The drive takes around 1 hour and 45 minutes."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "How hard is the walk to Pravčická Gate?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Medium. The path climbs about 300 m on a good trail with stairs at the end. Children from about six years manage it well."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Can we walk on top of the arch?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "No. The sandstone is protected, and nobody has been allowed on it since the 1980s. The terraces beside it have the best view anyway."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Can we finish in Dresden?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes, and it saves time. Dresden is only about an hour from Hřensko. Your luggage travels with you."
+              }
+            }
+          ]
+        }
+      ]
+    }
   }
 }

@@ -202,6 +202,8 @@ export const CANONICAL_BOOKING_LOCATIONS = [
   "Salzburg Airport (SZG)",
   "Budapest Airport (BUD)",
   "Munich Airport (MUC)",
+  "Prague Airport (PRG)",
+  "Prague, Czechia",
 ];
 
 export interface GeoPoint {
@@ -236,6 +238,23 @@ export const KNOWN_LOCATIONS: Record<string, GeoPoint> = {
   "eger, hungary": { lat: 47.9025, lon: 20.3772, country: "hu" },
   "brno, czechia": { lat: 49.1951, lon: 16.6068, country: "cz" },
   "zagreb, croatia": { lat: 45.815, lon: 15.9819, country: "hr" },
+  "prague airport (prg)": { lat: 50.1008, lon: 14.26, country: "cz" },
+  "prague airport": { lat: 50.1008, lon: 14.26, country: "cz" },
+  "karlštejn, czechia": { lat: 49.936, lon: 14.188, country: "cz" },
+  "mělník, czechia": { lat: 50.3505, lon: 14.4741, country: "cz" },
+  "terezín, czechia": { lat: 50.511, lon: 14.1505, country: "cz" },
+  "kutná hora, czechia": { lat: 49.9484, lon: 15.2682, country: "cz" },
+  "plzeň, czechia": { lat: 49.7475, lon: 13.3776, country: "cz" },
+  "hřensko, czechia": { lat: 50.8759, lon: 14.2425, country: "cz" },
+  "karlovy vary, czechia": { lat: 50.231, lon: 12.8715, country: "cz" },
+  "mariánské lázně, czechia": { lat: 49.9646, lon: 12.7012, country: "cz" },
+  "české budějovice, czechia": { lat: 48.9747, lon: 14.4746, country: "cz" },
+  "dresden, germany": { lat: 51.0504, lon: 13.7373, country: "de" },
+  "vilshofen an der donau, germany": { lat: 48.637, lon: 13.187, country: "de" },
+  "leipzig, germany": { lat: 51.3397, lon: 12.3731, country: "de" },
+  "regensburg, germany": { lat: 49.0134, lon: 12.1016, country: "de" },
+  "nuremberg, germany": { lat: 49.4521, lon: 11.0767, country: "de" },
+  "berlin, germany": { lat: 52.52, lon: 13.405, country: "de" },
   "salzburg airport (szg)": { lat: 47.7933, lon: 13.0043, country: "at" },
   "salzburg airport": { lat: 47.7933, lon: 13.0043, country: "at" },
   "budapest airport (bud)": { lat: 47.4337, lon: 19.2611, country: "hu" },
@@ -442,6 +461,15 @@ function isSalzburgAreaTrip(pickup: string, dropoff: string): boolean {
   return !isVienna(pickup) && !isVienna(dropoff);
 }
 
+/** Trips from and to Prague, except the published Vienna fare and rides to Budapest. */
+function isPragueAreaTrip(pickup: string, dropoff: string): boolean {
+  const isPrague = (v: string) => /\b(prague|praha|prag|prg)\b/i.test(v);
+  if (!isPrague(pickup) && !isPrague(dropoff)) return false;
+  if (/\b(budapest|bud)\b/i.test(`${pickup} ${dropoff}`)) return false;
+  const isVienna = (v: string) => !isPrague(v) && (isAirportText(v) || isViennaCityText(v));
+  return !isVienna(pickup) && !isVienna(dropoff);
+}
+
 export const DAY_TRIP_PRICES: Record<string, Record<string, number | null>> = CATALOG_DAY_TRIP_MAP;
 
 const fleetMap = Object.fromEntries(pricingCatalog.fleet.map((f) => [f.key, f]));
@@ -493,6 +521,20 @@ export function lookupPublishedIntercityFare(
             ? bratislava.fares["S-Class"]
             : bratislava.fares["E-Class"];
       return { routeKey: "vienna_bratislava", fare };
+    }
+  }
+  // Salzburg has one published fare for Vienna city and Vienna Airport, in both directions
+  if (/\bsalzburg\b/i.test(`${pu} ${dr}`)) {
+    const isViennaSide = (s: string) => !/\b(salzburg|szg)\b/i.test(s) && (isViennaCityText(s) || isAirportText(s));
+    const salzburg = pricingCatalog.intercity_routes.find((r) => r.route_key === "vienna_salzburg");
+    if (salzburg && canonVehicle !== "sprinter_vip" && isViennaSide(pu) !== isViennaSide(dr)) {
+      const fare =
+        canonVehicle === "van_business"
+          ? salzburg.fares["V-Class"]
+          : canonVehicle === "sedan_first"
+            ? salzburg.fares["S-Class"]
+            : salzburg.fares["E-Class"];
+      return { routeKey: "vienna_salzburg", fare };
     }
   }
   const puVienna = isViennaCityText(pu) && !isAirportText(pu);
@@ -1094,7 +1136,7 @@ export function bookingFareBreakdown(
       if (surcharge) surcharge = { ...surcharge, included: true };
     } else {
       const kmRate =
-        quoteData && isSalzburgAreaTrip(quoteData.pickup ?? "", quoteData.dropoff ?? "")
+        quoteData && (isSalzburgAreaTrip(quoteData.pickup ?? "", quoteData.dropoff ?? "") || isPragueAreaTrip(quoteData.pickup ?? "", quoteData.dropoff ?? ""))
           ? (SALZBURG_KM_RATES[canonVehicle] ?? null)
           : PER_KM_RATES[canonVehicle];
       if (!quoteData || kmRate === null || kmRate === undefined) return null;
