@@ -12,12 +12,30 @@ import { getPublicSeoForRoute } from "@/lib/public-seo";
 import { getRequestLocale, localizeMarkupTree, prefixInternalHref, translateUiLabel } from "@/lib/i18n";
 import { isTranslatedRoute, languageAlternates, localizedUrl } from "@/lib/locale-routes";
 import { getPageDictionary, localizeSchemaJson, translatePageText } from "@/lib/page-translations";
+import { currentBlog, currentSchema, currentSeoText, firstImage } from "@/lib/current-prices";
 import "@/components/blog-article.css";
 
 type Props = { params: Promise<{ slug: string[] }> };
 
 export const dynamic = "force-dynamic";
 export const dynamicParams = true;
+
+const SITE_URL = "https://tourlytransfer.com";
+
+/** Picture at the top of a page. */
+function pageImage(page: { parts?: Array<{ kind?: string; fragment: string }> }): string | null {
+  const main = page.parts?.find((part) => part.kind === "main");
+  return main ? firstImage(trees[main.fragment]) : null;
+}
+
+/** Link preview for WhatsApp, Facebook, LinkedIn and X. */
+function preview(url: string, title: string, description: string, image: string | null | undefined, article = false) {
+  const images = [image || "/assets/vienna-state-opera.jpg"];
+  return {
+    openGraph: { type: article ? ("article" as const) : ("website" as const), siteName: "TourlyTransfer", url, title, description, images },
+    twitter: { card: "summary_large_image" as const, title, description, images },
+  };
+}
 
 function isBlogArticleSlug(slug: string[]): boolean {
   return slug.length === 1 && /^blog-[a-z0-9-]+(?:\.html)?$/i.test(slug[0]);
@@ -26,12 +44,17 @@ function isBlogArticleSlug(slug: string[]): boolean {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   if (isBlogArticleSlug(slug)) {
-    const { post, dbOnline } = await getPublishedPublicBlog(slug[0]);
-    if (post) {
+    const { post: savedPost, dbOnline } = await getPublishedPublicBlog(slug[0]);
+    if (savedPost) {
+      const post = currentBlog(savedPost);
+      const title = post.meta_title || `${post.title} | TourlyTransfer`;
+      const description = post.meta_desc || post.title;
+      const url = `${SITE_URL}/${post.slug}.html/`;
       return {
-        title: post.meta_title || `${post.title} | TourlyTransfer`,
-        description: post.meta_desc || post.title,
-        alternates: { canonical: `https://tourlytransfer.com/${post.slug}.html/` },
+        title,
+        description,
+        alternates: { canonical: url },
+        ...preview(url, title, description, post.image, true),
       };
     }
     if (dbOnline) return {};
@@ -54,10 +77,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     const direct = translatePageText(source, lang);
     return direct !== source ? direct : translatePageText(fallback, lang);
   };
+  const title = localize(currentSeoText(canonPath, seo?.title), page.title);
+  const description = localize(currentSeoText(canonPath, seo?.description), page.description);
   return {
-    title: localize(seo?.title, page.title),
-    description: localize(seo?.description, page.description),
+    title,
+    description,
     alternates: { canonical, languages: languageAlternates(canonPath) },
+    ...preview(canonical, title, description, pageImage(page)),
   };
 }
 
@@ -65,8 +91,9 @@ export default async function SiteRoute({ params }: Props) {
   const { slug } = await params;
 
   if (isBlogArticleSlug(slug)) {
-    const { post, dbOnline } = await getPublishedPublicBlog(slug[0]);
-    if (post) {
+    const { post: savedPost, dbOnline } = await getPublishedPublicBlog(slug[0]);
+    if (savedPost) {
+      const post = currentBlog(savedPost);
       const [schemaJson, relatedBlogs, { lang }] = await Promise.all([
         Promise.resolve(parseValidJsonLd(post.schema_json)),
         getRelatedPublicBlogs(post.slug, post.category, 5),
@@ -214,7 +241,11 @@ export default async function SiteRoute({ params }: Props) {
   ]);
   // The admin panel wins; pages without a saved schema use the one in content/pages.json.
   const builtIn = (page as { schema?: unknown }).schema;
-  const sourceSchema = seo?.schemaJson || (builtIn ? JSON.stringify(builtIn) : undefined);
+  const sourceSchema = currentSchema(
+    canonPath,
+    seo?.schemaJson || (builtIn ? JSON.stringify(builtIn) : undefined),
+    pageImage(page)
+  );
   const schemaJson = isTranslatedRoute(canonPath)
     ? localizeSchemaJson(sourceSchema, lang)
     : sourceSchema;

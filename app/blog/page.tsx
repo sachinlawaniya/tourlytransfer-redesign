@@ -9,6 +9,7 @@ import { listPublishedPublicBlogs } from "@/lib/public-blogs";
 import { buildMetadataForRoute, getPublicSeoForRoute } from "@/lib/public-seo";
 import { getRequestLocale, localizeMarkupTree, prefixInternalHref } from "@/lib/i18n";
 import { getPageDictionary, translatePageText } from "@/lib/page-translations";
+import { currentBlog } from "@/lib/current-prices";
 
 export const dynamic = "force-dynamic";
 
@@ -18,11 +19,12 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function BlogIndexPage() {
-  const [{ blogs, categories }, seo, { lang }] = await Promise.all([
+  const [{ blogs: savedBlogs, categories }, seo, { lang }] = await Promise.all([
     listPublishedPublicBlogs(),
     getPublicSeoForRoute("/blog/"),
     getRequestLocale(),
   ]);
+  const blogs = savedBlogs.map(currentBlog);
   const pageDict = getPageDictionary(lang);
 
   return (

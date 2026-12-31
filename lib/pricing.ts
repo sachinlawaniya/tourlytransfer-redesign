@@ -500,6 +500,18 @@ const PUBLISHED_INTERCITY_NEEDLES: Array<{ needle: RegExp; key: string }> = [
   { needle: /\bbratislava\b/i, key: "vienna_bratislava" },
 ];
 
+/** Fixed fares from or to Vienna Airport. The same numbers are printed on the route pages. */
+const VIENNA_AIRPORT_FARES: Record<string, { "E-Class": number; "V-Class": number; "S-Class": number }> = {
+  vienna_graz: { "E-Class": 390, "V-Class": 416, "S-Class": 554 },
+  vienna_linz: { "E-Class": 401, "V-Class": 428, "S-Class": 570 },
+  vienna_innsbruck: { "E-Class": 954, "V-Class": 1019, "S-Class": 1355 },
+  vienna_kitzbuhel: { "E-Class": 756, "V-Class": 808, "S-Class": 1075 },
+  vienna_zell_am_see: { "E-Class": 762, "V-Class": 814, "S-Class": 1083 },
+  vienna_semmering: { "E-Class": 196, "V-Class": 209, "S-Class": 278 },
+  vienna_budapest: { "E-Class": 517, "V-Class": 547, "S-Class": 701 },
+  vienna_prague: { "E-Class": 671, "V-Class": 715, "S-Class": 947 },
+};
+
 export function lookupPublishedIntercityFare(
   pickup: string,
   dropoff: string,
@@ -539,6 +551,22 @@ export function lookupPublishedIntercityFare(
   }
   const puVienna = isViennaCityText(pu) && !isAirportText(pu);
   const drVienna = isViennaCityText(dr) && !isAirportText(dr);
+  if (isAirportText(pu) !== isAirportText(dr) && canonVehicle !== "sprinter_vip") {
+    const place = isAirportText(pu) ? dr : pu;
+    const isOtherAirport = /airport|flughafen|\b(bud|prg)\b/i.test(place);
+    const isKaprunOnly = /\bkaprun\b/i.test(place) && !/zell am see/i.test(place);
+    const entry = PUBLISHED_INTERCITY_NEEDLES.find((e) => e.needle.test(place));
+    const fares = entry && VIENNA_AIRPORT_FARES[entry.key];
+    if (entry && fares && !isOtherAirport && !isKaprunOnly) {
+      const fare =
+        canonVehicle === "van_business"
+          ? fares["V-Class"]
+          : canonVehicle === "sedan_first"
+            ? fares["S-Class"]
+            : fares["E-Class"];
+      return { routeKey: entry.key, fare };
+    }
+  }
   if (puVienna === drVienna) return null;
   const other = puVienna ? dr : pu;
   const match = PUBLISHED_INTERCITY_NEEDLES.find((entry) => entry.needle.test(other));

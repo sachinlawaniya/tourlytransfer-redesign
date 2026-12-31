@@ -10,6 +10,16 @@ export const metadata: Metadata = {
   title: "Vienna Chauffeur Service & Private Transfers | TourlyTransfer",
   description:
     "Book a private chauffeur in Vienna for airport transfers, hourly hire, corporate travel and private day tours in Mercedes-Benz vehicles with fixed pricing.",
+  icons: {
+    icon: [
+      { url: "/assets/images/favicon-48.png", sizes: "48x48", type: "image/png" },
+      { url: "/assets/images/logo.png", sizes: "256x256", type: "image/png" },
+    ],
+    apple: "/assets/images/apple-touch-icon.png",
+  },
+  // Link preview for WhatsApp, Facebook, LinkedIn and X. Title and text come from each page.
+  openGraph: { type: "website", siteName: "TourlyTransfer", images: ["/assets/vienna-state-opera.jpg"] },
+  twitter: { card: "summary_large_image", images: ["/assets/vienna-state-opera.jpg"] },
 };
 
 export default async function RootLayout({ children }: { children: ReactNode }) {
