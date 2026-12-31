@@ -512,6 +512,180 @@ const VIENNA_AIRPORT_FARES: Record<string, { "E-Class": number; "V-Class": numbe
   vienna_prague: { "E-Class": 671, "V-Class": 715, "S-Class": 947 },
 };
 
+/** Fares printed in the Salzburg, Budapest and Prague price tables: E-Class, V-Class, S-Class. */
+const HUB_FARES: Record<string, Record<string, [number, number, number]>> = {
+  salzburg: {
+    "salzburg airport (szg)": [55, 60, 75],
+    "berchtesgaden, germany": [80, 93, 119],
+    "berchtesgaden": [80, 93, 119],
+    "mondsee, austria": [70, 84, 112],
+    "mondsee": [70, 84, 112],
+    "schönau am königssee, germany": [88, 102, 131],
+    "schönau am königssee": [88, 102, 131],
+    "st. wolfgang im salzkammergut, austria": [123, 147, 196],
+    "st. wolfgang im salzkammergut": [123, 147, 196],
+    "bad ischl, austria": [133, 159, 212],
+    "bad ischl": [133, 159, 212],
+    "hallstatt, austria": [183, 219, 292],
+    "hallstatt": [183, 219, 292],
+    "kitzbühel, austria": [203, 243, 324],
+    "kitzbühel": [203, 243, 324],
+    "zell am see, austria": [210, 252, 336],
+    "zell am see": [210, 252, 336],
+    "schladming, austria": [223, 267, 356],
+    "schladming": [223, 267, 356],
+    "obertauern, austria": [228, 273, 364],
+    "obertauern": [228, 273, 364],
+    "saalbach, austria": [235, 282, 376],
+    "saalbach": [235, 282, 376],
+    "bad gastein, austria": [255, 306, 408],
+    "bad gastein": [255, 306, 408],
+    "passau, germany": [325, 387, 511],
+    "passau": [325, 387, 511],
+    "linz, austria": [338, 405, 540],
+    "linz": [338, 405, 540],
+    "munich, germany": [373, 444, 587],
+    "munich": [373, 444, 587],
+    "munich airport (muc)": [475, 567, 751],
+    "innsbruck, austria": [463, 555, 740],
+    "innsbruck": [463, 555, 740],
+    "český krumlov, czechia": [555, 663, 879],
+    "český krumlov": [555, 663, 879],
+    "klagenfurt, austria": [543, 651, 868],
+    "klagenfurt": [543, 651, 868],
+    "bled, slovenia": [590, 705, 935],
+    "bled": [590, 705, 935],
+    "ljubljana, slovenia": [708, 846, 1123],
+    "ljubljana": [708, 846, 1123],
+    "graz, austria": [695, 834, 1112],
+    "graz": [695, 834, 1112],
+    "prague, czechia": [948, 1134, 1507],
+    "prague": [948, 1134, 1507],
+    "bratislava, slovakia": [970, 1161, 1543],
+    "bratislava": [970, 1161, 1543],
+    "venice, italy": [1108, 1326, 1763],
+    "venice": [1108, 1326, 1763],
+  },
+  budapest: {
+    "budapest airport (bud)": [55, 60, 75],
+    "szentendre, hungary": [55, 60, 75],
+    "szentendre": [55, 60, 75],
+    "visegrád, hungary": [80, 86, 114],
+    "visegrád": [80, 86, 114],
+    "esztergom, hungary": [92, 98, 130],
+    "esztergom": [92, 98, 130],
+    "siófok, hungary": [204, 218, 289],
+    "siófok": [204, 218, 289],
+    "győr, hungary": [230, 246, 327],
+    "győr": [230, 246, 327],
+    "tihany, hungary": [232, 248, 330],
+    "tihany": [232, 248, 330],
+    "eger, hungary": [251, 268, 357],
+    "eger": [251, 268, 357],
+    "bratislava, slovakia": [464, 491, 626],
+    "bratislava": [464, 491, 626],
+    "vienna airport (vie)": [517, 547, 701],
+    "brno, czechia": [700, 742, 961],
+    "brno": [700, 742, 961],
+    "zagreb, croatia": [736, 781, 1012],
+    "zagreb": [736, 781, 1012],
+    "graz, austria": [740, 785, 1017],
+    "graz": [740, 785, 1017],
+    "ljubljana, slovenia": [958, 1018, 1328],
+    "ljubljana": [958, 1018, 1328],
+    "prague, czechia": [1080, 1148, 1501],
+    "prague": [1080, 1148, 1501],
+    "salzburg, austria": [1118, 1189, 1555],
+    "salzburg": [1118, 1189, 1555],
+  },
+  prague: {
+    "prague airport (prg)": [55, 60, 75],
+    "karlštejn, czechia": [80, 96, 128],
+    "karlštejn": [80, 96, 128],
+    "mělník, czechia": [120, 144, 192],
+    "mělník": [120, 144, 192],
+    "terezín, czechia": [158, 189, 252],
+    "terezín": [158, 189, 252],
+    "kutná hora, czechia": [198, 237, 316],
+    "kutná hora": [198, 237, 316],
+    "plzeň, czechia": [230, 276, 368],
+    "plzeň": [230, 276, 368],
+    "hřensko, czechia": [318, 381, 508],
+    "hřensko": [318, 381, 508],
+    "karlovy vary, czechia": [320, 384, 512],
+    "karlovy vary": [320, 384, 512],
+    "české budějovice, czechia": [368, 441, 588],
+    "české budějovice": [368, 441, 588],
+    "dresden, germany": [383, 456, 603],
+    "dresden": [383, 456, 603],
+    "český krumlov, czechia": [430, 516, 688],
+    "český krumlov": [430, 516, 688],
+    "mariánské lázně, czechia": [433, 519, 692],
+    "mariánské lázně": [433, 519, 692],
+    "brno, czechia": [515, 618, 824],
+    "brno": [515, 618, 824],
+    "passau, germany": [573, 684, 907],
+    "passau": [573, 684, 907],
+    "vilshofen an der donau, germany": [600, 717, 951],
+    "vilshofen an der donau": [600, 717, 951],
+    "linz, austria": [618, 738, 979],
+    "linz": [618, 738, 979],
+    "leipzig, germany": [653, 780, 1035],
+    "leipzig": [653, 780, 1035],
+    "regensburg, germany": [678, 810, 1075],
+    "regensburg": [678, 810, 1075],
+    "nuremberg, germany": [760, 909, 1207],
+    "nuremberg": [760, 909, 1207],
+    "bratislava, slovakia": [845, 1011, 1343],
+    "bratislava": [845, 1011, 1343],
+    "berlin, germany": [883, 1056, 1403],
+    "berlin": [883, 1056, 1403],
+    "munich airport (muc)": [918, 1098, 1459],
+    "hallstatt, austria": [930, 1113, 1479],
+    "hallstatt": [930, 1113, 1479],
+    "salzburg, austria": [948, 1134, 1507],
+    "salzburg": [948, 1134, 1507],
+    "munich, germany": [973, 1164, 1547],
+    "munich": [973, 1164, 1547],
+    "budapest, hungary": [1080, 1148, 1501],
+    "budapest": [1080, 1148, 1501],
+  },
+  vienna: {
+    "munich": [781, 833, 1103],
+    "munich, germany": [781, 833, 1103],
+    "český krumlov": [408, 435, 574],
+    "český krumlov, czechia": [408, 435, 574],
+  },
+};
+
+const HUB_NAMES: Record<string, string> = {
+  "salzburg": "salzburg",
+  "salzburg, austria": "salzburg",
+  "budapest": "budapest",
+  "budapest, hungary": "budapest",
+  "prague": "prague",
+  "prague, czechia": "prague",
+  "prague, czech republic": "prague",
+  "vienna city center": "vienna",
+  "vienna": "vienna",
+};
+
+/** Places with the same printed fare from Salzburg Airport. */
+const SALZBURG_AIRPORT_PLACES = /^(st\. wolfgang|hallstatt|kitzbühel|zell am see|bad gastein)/;
+
+/** A named place from the price tables always costs the printed fare, in both directions. */
+function lookupHubFare(pickup: string, dropoff: string): [number, number, number] | null {
+  const pu = normalizedBookingLocation(pickup);
+  const dr = normalizedBookingLocation(dropoff);
+  const find = (hub: string, place: string) => {
+    if (hub === "salzburg airport (szg)" && SALZBURG_AIRPORT_PLACES.test(place)) {
+      return HUB_FARES.salzburg[place];
+    }
+    return HUB_NAMES[hub] ? HUB_FARES[HUB_NAMES[hub]]?.[place] : undefined;
+  };
+  return find(pu, dr) ?? find(dr, pu) ?? null;
+}
+
 export function lookupPublishedIntercityFare(
   pickup: string,
   dropoff: string,
@@ -520,6 +694,12 @@ export function lookupPublishedIntercityFare(
   const pu = pickup.trim();
   const dr = dropoff.trim();
   if (!pu || !dr) return null;
+  const hubFare = canonVehicle === "sprinter_vip" ? null : lookupHubFare(pu, dr);
+  if (hubFare) {
+    const [business, van, first] = hubFare;
+    const fare = canonVehicle === "van_business" ? van : canonVehicle === "sedan_first" ? first : business;
+    return { routeKey: "hub_published", fare };
+  }
   // Bratislava has one published fare for Vienna city and Vienna Airport, in both directions
   if (/\bbratislava\b/i.test(`${pu} ${dr}`)) {
     const isViennaSide = (s: string) =>
@@ -1161,6 +1341,11 @@ export function bookingFareBreakdown(
       surcharge =
         quoteData?.surcharge ??
         detectCrossBorderSurcharge(quoteData?.pickup ?? "", quoteData?.dropoff ?? "");
+      // Rides inside one country have no border fee. A return trip pays the fee once.
+      if (published.routeKey === "hub_published") {
+        if (quoteData?.domestic) surcharge = null;
+        else if (surcharge && tripType === "return") basePrice -= surcharge.amount;
+      }
       if (surcharge) surcharge = { ...surcharge, included: true };
     } else {
       const kmRate =
